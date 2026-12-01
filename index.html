@@ -138,6 +138,164 @@
   @media (prefers-reduced-motion: reduce) {
     .logo, .bg i, .listen .ico { animation: none !important; }
   }
+
+  /* ---------- added: nav, schedule, languages, contact, footer ---------- */
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+  /* nav sits in the status bar; the clock stays centred */
+  .bar { flex-direction: column; gap: .15rem; padding-block: .9rem .4rem; }
+  .nav { display: flex; gap: 1.4rem; }
+  .nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .nav a:hover { color: var(--text); }
+  @media (min-width: 720px) {
+    .bar { display: grid; grid-template-columns: 1fr auto 1fr; padding-block: .6rem; }
+    .clock { grid-column: 2; }
+    .nav { grid-column: 3; justify-self: end; }
+  }
+
+  .join {
+    display: inline-flex; align-items: center; gap: .55rem; min-height: 44px;
+    font: 800 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color .2s;
+  }
+  .join:hover { color: var(--text); }
+  .join b { color: var(--red); font-weight: 800; }
+
+  .more, .site-foot { position: relative; z-index: 1; max-width: 72rem; margin: 0 auto; }
+  .sec { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
+  .kicker { margin: 0 0 .9rem; font: 800 .74rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .kicker::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .6rem; border-radius: 50%; background: var(--red); box-shadow: 0 0 .75rem var(--red-glow); vertical-align: .05em; }
+  h2 {
+    margin: 0; max-width: 22ch;
+    font: 800 clamp(1.5rem, 4.2vw, 2.6rem)/1.05 var(--display);
+    font-stretch: 125%; font-variation-settings: "wdth" 125;
+    letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance;
+  }
+  h2 em { font-style: normal; color: var(--red); }
+  .sub { margin: 1rem 0 0; max-width: 60ch; color: var(--muted); }
+  .sub strong { color: var(--text); font-weight: 500; }
+  .sample { display: inline-block; margin-top: 1rem; padding: .4rem .7rem; border: 1px dashed rgba(255,255,255,.3); border-radius: 8px; font: 500 .7rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+  /* schedule: day tabs on small screens, 7-column week on wide screens */
+  .days { display: flex; gap: .4rem; margin: 1.75rem calc(-1 * clamp(16px, 4vw, 40px)) 1rem; padding: 0 clamp(16px, 4vw, 40px) .25rem; overflow-x: auto; scrollbar-width: none; }
+  .days::-webkit-scrollbar { display: none; }
+  .days button {
+    flex: 1 0 auto; min-width: 3.4rem; min-height: 44px; padding: 0 .9rem;
+    border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); color: var(--muted);
+    font: 800 .74rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+  }
+  .days button:hover { border-color: rgba(255,255,255,.3); color: var(--text); }
+  .days button[aria-selected="true"] { background: var(--text); border-color: var(--text); color: var(--void); }
+  .days button.today::after { content: ""; display: inline-block; width: .35rem; height: .35rem; margin-left: .4rem; border-radius: 50%; background: var(--green); vertical-align: .1em; }
+  .day h3 { margin: 0 0 .75rem; font: 800 .74rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .day.today h3 { color: var(--text); }
+  .slots { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .slot { display: grid; gap: .2rem; padding: .9rem 1rem; border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); }
+  .slot .when { font: 800 .76rem/1.2 var(--mono); letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .slot .show { font: 700 1.05rem/1.25 var(--display); font-variation-settings: "wdth" 105; }
+  .slot .who { color: var(--muted); font-size: .95rem; line-height: 1.35; }
+  .slot .lang { justify-self: start; margin-top: .35rem; padding: .32rem .55rem; border: 1px solid var(--rule); border-radius: 999px; font: 500 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .slot.now { border-color: var(--green); box-shadow: 0 0 1.5rem var(--green-glow); }
+  .onair { justify-self: start; display: inline-flex; align-items: center; gap: .4rem; font: 800 .64rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+  .onair::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--green); }
+  .empty { margin: 0; padding: .9rem 1rem; border: 1px dashed var(--rule); border-radius: 14px; color: var(--muted); font-size: .95rem; }
+  @media (min-width: 1000px) {
+    .days { display: none; }
+    .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .75rem; margin-top: 2rem; }
+    .day[hidden] { display: block; }
+    .day h3 { padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
+    .day.today h3 { border-bottom-color: var(--green); }
+    .slot { padding: .75rem; border-radius: 12px; }
+    .slot .show { font-size: .95rem; }
+    .slot .who { font-size: .85rem; }
+  }
+  @media (max-width: 999px) { .day h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+
+  /* languages */
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.75rem 0 0; padding: 0; }
+  .tags li {
+    display: inline-flex; align-items: baseline; gap: .6rem; padding: .7rem 1.15rem;
+    border: 1px solid var(--rule); border-radius: 999px; background: var(--panel);
+    font: 800 .95rem/1.2 var(--display); font-variation-settings: "wdth" 112; letter-spacing: .05em; text-transform: uppercase;
+  }
+  .tags li:nth-child(odd) { border-color: rgba(227,22,29,.5); }
+  .tags li:nth-child(even) { border-color: rgba(23,164,71,.55); }
+  .tags .native { font: 500 1.05rem/1.2 var(--body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+
+  /* contact */
+  .contact-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: 2.25rem; }
+  @media (min-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
+  .form { display: grid; gap: 1.15rem; position: relative; }
+  .row2 { display: grid; gap: 1.15rem; }
+  @media (min-width: 600px) { .row2 { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: .45rem; align-content: start; }
+  .field label { font: 800 .72rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  .field label .opt { font-weight: 500; color: var(--muted); }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 50px; padding: .8rem .95rem;
+    font: 400 1rem/1.4 var(--body); color: var(--text);
+    background: rgba(255,255,255,.05); border: 1px solid var(--rule); border-radius: 12px;
+    transition: border-color .2s, background .2s;
+  }
+  .field textarea { min-height: 9rem; resize: vertical; }
+  .field select { appearance: none; -webkit-appearance: none; padding-right: 2.6rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23a19d98' stroke-width='1.8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .95rem center; background-size: 16px; }
+  .field select option { background: #141418; color: var(--text); }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(255,255,255,.25); }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--text); background: rgba(255,255,255,.07); }
+  .field [aria-invalid="true"] { border-color: var(--red); }
+  .err { margin: 0; color: #ff7b7f; font-size: .92rem; line-height: 1.35; }
+  .err:empty, .hint:empty { display: none; }
+  .hint { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+  .hint a { color: var(--text); }
+  .hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .privacy { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.45; }
+  .privacy a { color: var(--text); }
+  .send {
+    justify-self: start; display: inline-flex; align-items: center; gap: .6rem;
+    height: 52px; padding: 0 1.75rem; border: 0; border-radius: 999px;
+    background: var(--red); color: #fff; cursor: pointer;
+    font: 800 .9rem/1 var(--display); font-variation-settings: "wdth" 115; letter-spacing: .12em; text-transform: uppercase;
+    transition: box-shadow .2s, opacity .2s;
+  }
+  .send:hover { box-shadow: 0 0 2rem var(--red-glow); }
+  .send[disabled] { opacity: .6; cursor: progress; }
+  .status { padding: 1rem 1.1rem; border: 1px solid var(--rule); border-radius: 12px; line-height: 1.45; }
+  .status:empty { display: none; }
+  .status.bad { border-color: var(--red); background: rgba(227,22,29,.08); }
+  .status a { color: var(--text); }
+  .done { padding: 1.5rem; border: 1px solid var(--green); border-radius: 16px; background: rgba(23,164,71,.07); box-shadow: 0 0 2rem var(--green-glow); }
+  .done h3 { margin: 0 0 .5rem; font: 800 1.2rem/1.2 var(--display); font-variation-settings: "wdth" 120; text-transform: uppercase; }
+  .done p { margin: 0 0 1rem; color: var(--muted); }
+  .done button { min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); color: var(--text); font: 800 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+
+  .reach h3 { margin: 0 0 .9rem; font: 800 .74rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .direct { list-style: none; margin: 0 0 2.25rem; padding: 0; display: grid; gap: .6rem; }
+  .direct a { display: flex; align-items: center; gap: .85rem; padding: .8rem 1rem; border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); text-decoration: none; overflow-wrap: anywhere; transition: border-color .2s; }
+  .direct a:hover { border-color: rgba(255,255,255,.3); }
+  .direct .i { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.07); }
+  .direct .i svg { width: 18px; height: 18px; }
+  .direct small { display: block; font: 800 .66rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+  .socials a { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; background: var(--panel); transition: background .2s, color .2s, border-color .2s; }
+  .socials a:hover { background: var(--text); border-color: var(--text); color: var(--void); }
+  .socials svg { width: 20px; height: 20px; }
+  .socials:empty, .direct:empty { display: none; }
+
+  /* footer */
+  .site-foot { display: grid; gap: 1.5rem; padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
+  @media (min-width: 800px) { .site-foot { grid-template-columns: 1fr auto; align-items: center; } .legal { grid-column: 1 / -1; } }
+  .foot-brand { margin: 0 0 .75rem; }
+  .foot-brand strong { display: block; font: 800 1rem/1.2 var(--display); font-variation-settings: "wdth" 125; letter-spacing: -.01em; text-transform: uppercase; }
+  .foot-brand span { color: var(--muted); font-size: .95rem; }
+  .foot-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+  .foot-contact a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .foot-contact a:hover { text-decoration-color: var(--text); }
+  .site-foot .socials a { width: 44px; height: 44px; }
+  .legal { margin: 0; font: 500 .7rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 </style>
 
 </head>
@@ -146,6 +304,11 @@
   <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <header class="bar">
     <span class="clock" id="clock">--:--:--</span>
+    <nav class="nav" aria-label="Main">
+      <a href="#schedule">Schedule</a>
+      <a href="#languages">Languages</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
   <main>
@@ -166,12 +329,170 @@
         </button>
         <div class="listen-note" id="listen-note" role="status" aria-live="polite"></div>
         <audio id="radio" preload="none"></audio>
+        <a class="join" href="#contact">Join our community <b aria-hidden="true">&darr;</b></a>
       </div>
     </section>
   </main>
 </div>
 
+<div class="more">
+  <section class="sec" id="schedule" aria-labelledby="schedule-h">
+    <p class="kicker">Programme schedule</p>
+    <h2 id="schedule-h">What's on <em>this week</em></h2>
+    <p class="sub">All times are UK time. <span id="on-now"></span></p>
+    <p class="sample" id="sample-note" hidden>Sample line-up. Real shows coming soon.</p>
+    <div class="days" id="day-tabs" role="tablist" aria-label="Day of the week"></div>
+    <div class="week" id="week"></div>
+  </section>
+
+  <section class="sec" id="languages" aria-labelledby="languages-h">
+    <p class="kicker">Broadcast languages</p>
+    <h2 id="languages-h">One station, <em>many voices</em></h2>
+    <ul class="tags" id="lang-tags"></ul>
+  </section>
+
+  <section class="sec" id="contact" aria-labelledby="contact-h">
+    <p class="kicker">Get involved</p>
+    <h2 id="contact-h">Be part of our <em>radio family</em></h2>
+    <p class="sub">Volunteer, present a show, sponsor a programme, send a request or just say hello. We read every message.</p>
+
+    <div class="contact-grid">
+      <div id="form-wrap">
+        <form class="form" id="contact-form" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="f-name-err">
+              <p class="err" id="f-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="f-email-err">
+              <p class="err" id="f-email-err"></p>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" aria-describedby="f-phone-err">
+              <p class="err" id="f-phone-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-subject">Subject</label>
+              <select id="f-subject" name="subject" required aria-describedby="f-subject-hint f-subject-err">
+                <option value="">Choose one</option>
+                <option>General enquiry</option>
+                <option>Volunteering</option>
+                <option>Advertising/Sponsorship</option>
+                <option>Song request</option>
+                <option>Other</option>
+              </select>
+              <p class="hint" id="f-subject-hint"></p>
+              <p class="err" id="f-subject-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" required maxlength="5000" aria-describedby="f-message-err"></textarea>
+            <p class="err" id="f-message-err"></p>
+          </div>
+          <!-- spam trap: real people never see or fill this -->
+          <div class="hp" aria-hidden="true">
+            <label for="f-gotcha">Leave this empty</label>
+            <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="privacy" id="privacy">We only use your details to reply to this message. We won't add you to a mailing list or share them.</p>
+          <div class="status" id="form-status" role="alert"></div>
+          <button class="send" id="send" type="submit">Send message</button>
+        </form>
+      </div>
+
+      <aside class="reach" aria-label="Contact details and social media">
+        <h3>Reach the studio</h3>
+        <ul class="direct" id="direct"></ul>
+        <h3 id="stay-connected">Stay connected</h3>
+        <ul class="socials" id="socials-main" aria-labelledby="stay-connected"></ul>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<footer class="site-foot">
+  <div>
+    <p class="foot-brand"><strong>Radio Aapki Awaaz</strong><span>The Voice of Our Community, Birmingham</span></p>
+    <ul class="foot-contact" id="foot-contact"></ul>
+  </div>
+  <ul class="socials" id="socials-foot" aria-label="Radio Aapki Awaaz on social media"></ul>
+  <p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz</p>
+</footer>
+
 <script>
+  /* =====================================================================
+     SITE SETTINGS: edit this block only.
+
+     Placeholders: any value containing REPLACE shows on preview links so
+     you can see the layout, but is hidden automatically on the live site
+     (radioaapkiawaaz.co.uk). Set a value to '' to hide it everywhere.
+     ===================================================================== */
+  window.SITE_CONFIG = {
+
+    // Public contact details, shown as clickable links in Contact and the footer.
+    CONTACT_EMAIL: 'REPLACE@radioaapkiawaaz.co.uk',
+    CONTACT_PHONE: '0121 000 0000 REPLACE',      // write it how you want it shown; UK 0... numbers are dialled as +44
+
+    // WhatsApp studio line for live requests and dedications (opens a chat).
+    // Digits with country code, no + or spaces, e.g. '447700900123'.
+    WHATSAPP_NUMBER: '447700900000 REPLACE',
+
+    // Where the contact form sends to.
+    //  '/api/contact' = this site's own Vercel function (api/contact.js), which emails CONTACT_TO
+    //                   via Resend. Set RESEND_API_KEY, CONTACT_TO and CONTACT_FROM in Vercel.
+    //  A Formspree form URL (https://formspree.io/f/xxxxxxx) also works if you'd rather use that.
+    FORM_ENDPOINT: '/api/contact',
+
+    // Optional link to a privacy notice page, shown under the form.
+    PRIVACY_URL: '',
+
+    // Social profiles. Leave any blank ('') to hide that icon.
+    SOCIAL_LINKS: {
+      facebook:  'https://www.facebook.com/REPLACE',
+      instagram: 'https://www.instagram.com/REPLACE',
+      youtube:   'https://www.youtube.com/@REPLACE',
+      tiktok:    'https://www.tiktok.com/@REPLACE',
+      x:         'https://x.com/REPLACE',
+      whatsapp:  'https://whatsapp.com/channel/REPLACE'   // a WhatsApp Channel (one-way updates); the chat number goes in WHATSAPP_NUMBER
+    },
+
+    // Broadcast languages, shown as tags. `native` is optional (the name in its own script).
+    // CONFIRM this list. Add e.g. { name: 'Pahari-Pothwari' } or Punjabi's script
+    // (Gurmukhi ਪੰਜਾਬੀ and/or Shahmukhi پنجابی) as suits your audience.
+    LANGUAGES: [
+      { name: 'English' },
+      { name: 'Urdu',    native: 'اردو',   lang: 'ur', dir: 'rtl' },
+      { name: 'Punjabi' },
+      { name: 'Hindi',   native: 'हिन्दी', lang: 'hi' }
+    ],
+
+    // Weekly programme schedule. Times are UK local time (24h), so they stay right through GMT/BST.
+    // day: 'Mon'..'Sun', a range like 'Mon-Fri', 'Daily', or a list like ['Sat', 'Sun'].
+    // A show that ends after midnight is fine, e.g. start '22:00', end '01:00'.
+    SAMPLE_SCHEDULE: true,   // shows a "sample line-up" note; set to false once the real schedule is in
+    SCHEDULE: [
+      { day: 'Mon-Fri', start: '07:00', end: '10:00', show: 'Breakfast Show',        presenter: 'Presenter TBC', language: 'English & Urdu' },
+      { day: 'Mon-Fri', start: '10:00', end: '13:00', show: 'Mid-Morning Mehfil',    presenter: 'Presenter TBC', language: 'Hindi & Urdu' },
+      { day: 'Mon-Fri', start: '13:00', end: '16:00', show: 'Community Hour',        presenter: 'Presenter TBC', language: 'Punjabi' },
+      { day: 'Mon-Fri', start: '16:00', end: '19:00', show: 'Drive Time',            presenter: 'Presenter TBC', language: 'English' },
+      { day: 'Mon-Fri', start: '19:00', end: '22:00', show: 'Evening Show',          presenter: 'Presenter TBC', language: 'Urdu' },
+      { day: 'Sat',     start: '09:00', end: '12:00', show: 'Weekend Breakfast',     presenter: 'Presenter TBC', language: 'Punjabi' },
+      { day: 'Sat',     start: '12:00', end: '15:00', show: 'Bollywood Classics',    presenter: 'Presenter TBC', language: 'Hindi' },
+      { day: 'Sat',     start: '20:00', end: '00:00', show: 'Saturday Night Bhangra', presenter: 'Presenter TBC', language: 'Punjabi' },
+      { day: 'Sun',     start: '08:00', end: '10:00', show: 'Sunday Spiritual Hour', presenter: 'Presenter TBC', language: 'Urdu & Punjabi' },
+      { day: 'Sun',     start: '10:00', end: '13:00', show: 'Family Request Show',   presenter: 'Presenter TBC', language: 'English & Urdu' },
+      { day: 'Sun',     start: '18:00', end: '21:00', show: 'Ghazal Night',          presenter: 'Presenter TBC', language: 'Urdu' }
+    ]
+  };
+  /* ======================= end of site settings ======================= */
+
   // Birmingham studio clock
   (function () {
     var el = document.getElementById('clock');
@@ -267,6 +588,274 @@
     size();
     window.addEventListener('resize', size);
     if (still) { for (var k = 0; k < 60; k++) draw(1200 + k * 16); } else requestAnimationFrame(draw);
+  })();
+
+  // Contact details, socials, languages, schedule and contact form (all driven by SITE_CONFIG)
+  (function () {
+    var C = window.SITE_CONFIG || {};
+    var LIVE = /(^|\.)radioaapkiawaaz\.co\.uk$/.test(location.hostname);
+    function val(v) { v = v == null ? '' : String(v).trim(); return LIVE && /REPLACE/i.test(v) ? '' : v; }
+    function $(id) { return document.getElementById(id); }
+    function h(tag, props, kids) {
+      var n = document.createElement(tag);
+      for (var k in props || {}) {
+        if (k === 'text') n.textContent = props[k];
+        else if (k === 'html') n.innerHTML = props[k]; // only ever used with the fixed icon strings below
+        else if (k === 'class') n.className = props[k];
+        else if (props[k] != null) n.setAttribute(k, props[k]);
+      }
+      (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+      return n;
+    }
+
+    // icons: brand marks from Simple Icons (CC0), line icons drawn here
+    var ICON = {
+      facebook: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z',
+      instagram: 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077',
+      youtube: 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+      tiktok: 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z',
+      x: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z',
+      whatsapp: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'
+    };
+    function brand(key) { return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="' + ICON[key] + '"/></svg>'; }
+    var LINE = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+    var MAIL = '<svg ' + LINE + '><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+    var PHONE = '<svg ' + LINE + '><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+
+    // ---- contact details ----
+    var email = val(C.CONTACT_EMAIL);
+    var phone = val(C.CONTACT_PHONE);
+    var wa = val(C.WHATSAPP_NUMBER);
+    var phoneShown = phone;
+    var telHref = 'tel:' + phone.replace(/[^\d+]/g, '').replace(/^0/, '+44');
+    var waHref = 'https://wa.me/' + wa.replace(/\D/g, '');
+
+    var direct = $('direct'), foot = $('foot-contact');
+    function item(href, icon, small, text, ext) {
+      return h('li', {}, [h('a', ext ? { href: href, target: '_blank', rel: 'noopener' } : { href: href }, [
+        h('span', { class: 'i', html: icon }),
+        h('span', {}, [h('small', { text: small }), text])
+      ])]);
+    }
+    if (email) {
+      direct.appendChild(item('mailto:' + email, MAIL, 'Email', email));
+      foot.appendChild(h('li', {}, [h('a', { href: 'mailto:' + email, text: email })]));
+    }
+    if (phone) {
+      direct.appendChild(item(telHref, PHONE, 'Call the studio', phoneShown));
+      foot.appendChild(h('li', {}, [h('a', { href: telHref, text: phoneShown })]));
+    }
+    if (wa) direct.appendChild(item(waHref, brand('whatsapp'), 'Live requests and dedications', 'WhatsApp the studio', true));
+
+    // ---- socials (open in a new tab so the live stream keeps playing) ----
+    var NETS = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['x', 'X (formerly Twitter)'], ['whatsapp', 'our WhatsApp channel']];
+    var links = C.SOCIAL_LINKS || {};
+    ['socials-main', 'socials-foot'].forEach(function (id) {
+      var ul = $(id);
+      NETS.forEach(function (n) {
+        var url = val(links[n[0]]);
+        if (!/^https:\/\//i.test(url)) return;
+        var label = n[0] === 'whatsapp' ? 'Follow ' + n[1] : 'Radio Aapki Awaaz on ' + n[1];
+        ul.appendChild(h('li', {}, [h('a', { href: url, target: '_blank', rel: 'noopener', 'aria-label': label + ' (opens in a new tab)', title: n[1].replace(/^our /, ''), html: brand(n[0]) })]));
+      });
+    });
+    if (!$('socials-main').children.length) $('stay-connected').hidden = true;
+    if (!direct.children.length) direct.previousElementSibling.hidden = true;
+    if (!direct.children.length && !$('socials-main').children.length) document.querySelector('.reach').hidden = true;
+
+    // ---- languages ----
+    var tags = $('lang-tags');
+    (C.LANGUAGES || []).forEach(function (l) {
+      if (typeof l === 'string') l = { name: l };
+      if (!val(l.name)) return;
+      tags.appendChild(h('li', {}, [l.name, l.native ? h('span', { class: 'native', lang: l.lang || null, dir: l.dir || null, text: l.native }) : null]));
+    });
+    if (!tags.children.length) $('languages').hidden = true;
+
+    // ---- schedule (UK time) ----
+    var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    var FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+    function days(d) {
+      if (Array.isArray(d)) return d.map(function (x) { return String(x).slice(0, 3); });
+      d = String(d || '').trim();
+      if (/^daily$/i.test(d)) return DAYS.slice();
+      var m = d.match(/^(\w{3})\w*\s*[-–]\s*(\w{3})\w*$/);
+      if (m) { var a = DAYS.indexOf(cap(m[1])), b = DAYS.indexOf(cap(m[2])); if (a > -1 && b > -1) return a <= b ? DAYS.slice(a, b + 1) : DAYS.slice(a).concat(DAYS.slice(0, b + 1)); }
+      return [cap(d.slice(0, 3))];
+    }
+    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1, 3).toLowerCase(); }
+    function mins(t) { var p = String(t).split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+    var ukFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    function ukNow() {
+      var o = {}; ukFmt.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+      return { day: o.weekday, m: (+o.hour % 24) * 60 + (+o.minute) };
+    }
+    function onAir(s, now) {
+      var a = mins(s.start), b = mins(s.end); if (b <= a) b += 1440;
+      if (s.day === now.day && now.m >= a && now.m < b) return true;
+      var prev = DAYS[(DAYS.indexOf(now.day) + 6) % 7];
+      return s.day === prev && now.m + 1440 < b;
+    }
+
+    var byDay = {}; DAYS.forEach(function (d) { byDay[d] = []; });
+    (C.SCHEDULE || []).forEach(function (s) {
+      days(s.day).forEach(function (d) { if (byDay[d]) byDay[d].push({ day: d, start: s.start, end: s.end, show: s.show, presenter: s.presenter, language: s.language }); });
+    });
+    DAYS.forEach(function (d) { byDay[d].sort(function (x, y) { return mins(x.start) - mins(y.start); }); });
+    if (C.SAMPLE_SCHEDULE) $('sample-note').hidden = false;
+
+    var now = ukNow(), selected = now.day;
+    var tabs = $('day-tabs'), week = $('week'), slotEls = [];
+    DAYS.forEach(function (d) {
+      var tab = h('button', { type: 'button', role: 'tab', id: 'tab-' + d, 'aria-controls': 'day-' + d }, [
+        h('span', { 'aria-hidden': 'true', text: d }), h('span', { class: 'sr-only', text: FULL[d] })
+      ]);
+      tab.addEventListener('click', function () { select(d); });
+      tabs.appendChild(tab);
+
+      var panel = h('div', { class: 'day', id: 'day-' + d }, [h('h3', { text: FULL[d] })]);
+      if (!byDay[d].length) panel.appendChild(h('p', { class: 'empty', text: 'No shows listed yet.' }));
+      else {
+        var ol = h('ol', { class: 'slots' });
+        byDay[d].forEach(function (s) {
+          var li = h('li', { class: 'slot' }, [
+            h('div', { class: 'when', text: s.start + ' – ' + s.end }),
+            h('div', { class: 'show', text: s.show || 'Show TBC' }),
+            s.presenter ? h('div', { class: 'who', text: 'with ' + s.presenter }) : null,
+            s.language ? h('span', { class: 'lang', text: s.language }) : null
+          ]);
+          slotEls.push({ el: li, s: s });
+          ol.appendChild(li);
+        });
+        panel.appendChild(ol);
+      }
+      week.appendChild(panel);
+    });
+    tabs.addEventListener('keydown', function (e) {
+      var i = DAYS.indexOf(selected), k = e.key;
+      if (k === 'ArrowRight') i = (i + 1) % 7; else if (k === 'ArrowLeft') i = (i + 6) % 7;
+      else if (k === 'Home') i = 0; else if (k === 'End') i = 6; else return;
+      e.preventDefault(); select(DAYS[i]); $('tab-' + DAYS[i]).focus();
+    });
+    var wide = window.matchMedia('(min-width: 1000px)');
+    function select(d) {
+      selected = d;
+      DAYS.forEach(function (x) {
+        var t = $('tab-' + x), p = $('day-' + x), on = x === d;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (wide.matches) { p.hidden = false; p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); p.removeAttribute('tabindex'); }
+        else { p.hidden = !on; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'tab-' + x); p.tabIndex = 0; }
+      });
+      if (!wide.matches) { var t = $('tab-' + d); if (t.scrollIntoView && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = t.offsetLeft - tabs.clientWidth / 2 + t.offsetWidth / 2; }
+    }
+    if (wide.addEventListener) wide.addEventListener('change', function () { select(selected); }); else if (wide.addListener) wide.addListener(function () { select(selected); });
+
+    function refresh() {
+      now = ukNow();
+      var current = null;
+      slotEls.forEach(function (x) {
+        var live = onAir(x.s, now), badge = x.el.querySelector('.onair');
+        x.el.classList.toggle('now', live);
+        if (live && !badge) x.el.insertBefore(h('span', { class: 'onair', text: 'On air' }), x.el.firstChild);
+        if (!live && badge) badge.remove();
+        if (live) current = x.s;
+      });
+      DAYS.forEach(function (d) { var on = d === now.day; $('tab-' + d).classList.toggle('today', on); $('day-' + d).classList.toggle('today', on); });
+      var line = $('on-now'); line.textContent = '';
+      if (current) { line.appendChild(document.createTextNode('On air now: ')); line.appendChild(h('strong', { text: current.show + (current.presenter ? ' with ' + current.presenter : '') })); line.appendChild(document.createTextNode('.')); }
+    }
+    select(selected);
+    refresh();
+    setInterval(refresh, 60000);
+
+    // ---- contact form ----
+    var form = $('contact-form'), status = $('form-status'), send = $('send'), wrap = $('form-wrap');
+    var opened = Date.now(), tried = false;
+    var ORDER = ['name', 'email', 'phone', 'subject', 'message'];
+    var F = {}; ORDER.forEach(function (n) { F[n] = form.elements[n]; });
+    var RULES = {
+      name: function (v) { return v ? '' : 'Please enter your name.'; },
+      email: function (v) { return !v ? 'Please enter your email address so we can reply.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'That email address doesn\'t look right. Please check it.'; },
+      phone: function (v) { return !v || /^[+()\d\s-]{7,20}$/.test(v) ? '' : 'Please use numbers only, for example 07700 900123.'; },
+      subject: function (v) { return v ? '' : 'Please choose a subject.'; },
+      message: function (v) { return !v ? 'Please write a message.' : v.length < 10 ? 'Please add a little more detail.' : ''; }
+    };
+    function check(n) {
+      var msg = RULES[n](F[n].value.trim());
+      $('f-' + n + '-err').textContent = msg;
+      F[n].setAttribute('aria-invalid', msg ? 'true' : 'false');
+      return !msg;
+    }
+    ORDER.forEach(function (n) {
+      // check on blur only after a first submit attempt, and never when moving to the send button:
+      // a message appearing mid-click would shift the button away from the pointer
+      F[n].addEventListener('blur', function (e) { if (tried && e.relatedTarget !== send) check(n); });
+      F[n].addEventListener(n === 'subject' ? 'change' : 'input', function () { if (F[n].getAttribute('aria-invalid') === 'true') check(n); });
+    });
+
+    var HINTS = {
+      'Song request': wa ? 'Want it played while we\'re on air? Message the studio on WhatsApp for live requests.' : 'Tell us the song, the artist and who it\'s for.',
+      'Volunteering': 'Tell us what you\'d like to help with: presenting, production, events, social media or something else.',
+      'Advertising/Sponsorship': 'Tell us a little about your business and what you have in mind.'
+    };
+    F.subject.addEventListener('change', function () {
+      var hint = $('f-subject-hint'); hint.textContent = '';
+      var t = HINTS[F.subject.value]; if (!t) return;
+      if (F.subject.value === 'Song request' && wa) { hint.appendChild(document.createTextNode('Want it played while we\'re on air? ')); hint.appendChild(h('a', { href: waHref, target: '_blank', rel: 'noopener', text: 'WhatsApp the studio' })); hint.appendChild(document.createTextNode(' for live requests.')); }
+      else hint.textContent = t;
+    });
+
+    var privacy = val(C.PRIVACY_URL);
+    if (privacy) { var pv = $('privacy'); pv.appendChild(document.createTextNode(' ')); pv.appendChild(h('a', { href: privacy, text: 'Read our privacy notice.' })); }
+
+    function fail(msg) {
+      status.className = 'status bad'; status.textContent = '';
+      status.appendChild(document.createTextNode((msg || 'Sorry, your message didn\'t send.') + ' '));
+      if (email) { status.appendChild(document.createTextNode('Please try again, or email us at ')); status.appendChild(h('a', { href: 'mailto:' + email, text: email })); status.appendChild(document.createTextNode('.')); }
+      else status.appendChild(document.createTextNode('Please try again in a moment.'));
+    }
+    function done(name, addr) {
+      form.hidden = true;
+      var box = h('div', { class: 'done', tabindex: '-1', role: 'status' }, [
+        h('h3', { text: 'Message sent' }),
+        h('p', { text: 'Thanks' + (name ? ', ' + name.split(' ')[0] : '') + '. We\'ve got your message and will reply to ' + (addr || 'you') + ' soon.' })
+      ]);
+      var again = h('button', { type: 'button', text: 'Send another message' });
+      again.addEventListener('click', function () { box.remove(); form.reset(); $('f-subject-hint').textContent = ''; tried = false; opened = Date.now(); form.hidden = false; F.name.focus(); });
+      box.appendChild(again);
+      wrap.appendChild(box);
+      box.focus();
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      tried = true; status.textContent = ''; status.className = 'status';
+      var first = null;
+      ORDER.forEach(function (n) { if (!check(n) && !first) first = F[n]; });
+      if (first) { first.focus(); return; }
+
+      var data = { name: F.name.value.trim(), email: F.email.value.trim(), phone: F.phone.value.trim(), subject: F.subject.value, message: F.message.value.trim() };
+      if (form.elements._gotcha.value) { done(data.name, data.email); return; } // bot: pretend it worked
+
+      var endpoint = val(C.FORM_ENDPOINT);
+      if (!endpoint) { fail('The form isn\'t connected yet.'); return; }
+      var body = { name: data.name, email: data.email, phone: data.phone, subject: data.subject, message: data.message, _gotcha: '', elapsed: Date.now() - opened };
+      if (/formspree\.io/.test(endpoint)) body._subject = 'Website: ' + data.subject + ' from ' + data.name;
+
+      send.disabled = true; send.textContent = 'Sending…'; form.setAttribute('aria-busy', 'true');
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+          if (r.ok && j.ok !== false) done(data.name, data.email);
+          else fail(typeof j.error === 'string' && j.error.length < 160 ? j.error : null);
+        }); })
+        .catch(function () { fail(); })
+        .then(function () { clearTimeout(timer); send.disabled = false; send.textContent = 'Send message'; form.removeAttribute('aria-busy'); });
+    });
+
+    $('year').textContent = new Date().getFullYear();
   })();
 </script>
 </body>
