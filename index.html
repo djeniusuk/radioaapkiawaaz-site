@@ -166,8 +166,6 @@
 
   .more, .site-foot { position: relative; z-index: 1; max-width: 72rem; margin: 0 auto; }
   .sec { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
-  .kicker { margin: 0 0 .9rem; font: 800 .74rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .kicker::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .6rem; border-radius: 50%; background: var(--red); box-shadow: 0 0 .75rem var(--red-glow); vertical-align: .05em; }
   h2 {
     margin: 0; max-width: 22ch;
     font: 800 clamp(1.5rem, 4.2vw, 2.6rem)/1.05 var(--display);
@@ -337,7 +335,6 @@
 
 <div class="more">
   <section class="sec" id="schedule" aria-labelledby="schedule-h">
-    <p class="kicker">Programme schedule</p>
     <h2 id="schedule-h">What's on <em>this week</em></h2>
     <p class="sub">All times are UK time. <span id="on-now"></span></p>
     <p class="sample" id="sample-note" hidden>Sample line-up. Real shows coming soon.</p>
@@ -346,13 +343,11 @@
   </section>
 
   <section class="sec" id="languages" aria-labelledby="languages-h">
-    <p class="kicker">Broadcast languages</p>
     <h2 id="languages-h">One station, <em>many voices</em></h2>
     <ul class="tags" id="lang-tags"></ul>
   </section>
 
   <section class="sec" id="contact" aria-labelledby="contact-h">
-    <p class="kicker">Get involved</p>
     <h2 id="contact-h">Be part of our <em>radio family</em></h2>
     <p class="sub">Volunteer, present a show, sponsor a programme, send a request or just say hello. We read every message.</p>
 
