@@ -290,7 +290,8 @@
   .slot[hidden], .empty[hidden] { display: none; }
   .tags li:nth-child(odd) { border-color: rgba(227,22,29,.5); }
   .tags li:nth-child(even) { border-color: rgba(23,164,71,.55); }
-  .tags .native { font: 500 1.05rem/1.2 var(--body); letter-spacing: 0; text-transform: none; color: var(--muted); }
+  /* native scripts use the phone's own fonts (Noto, Kohinoor, Segoe), which skips a 70 KB Devanagari web font */
+  .tags .native { font: 500 1.05rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
 
   /* contact */
   .contact-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: 2.25rem; }
@@ -414,7 +415,9 @@
   <main>
     <section class="hero">
       <div class="stage">
-        <img class="logo" src="logo.webp" width="1400" height="870" alt="Radio Aapki Awaaz, The Voice of Our Community">
+        <img class="logo" src="logo.webp" srcset="logo-640.webp 640w, logo-800.webp 800w, logo-1100.webp 1100w, logo.webp 1400w"
+             sizes="(min-width: 720px) 640px, 92vw" width="1400" height="870" fetchpriority="high"
+             alt="Radio Aapki Awaaz, The Voice of Our Community">
         <canvas class="spectrum" id="spectrum" aria-hidden="true"></canvas>
       </div>
 
