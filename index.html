@@ -289,6 +289,8 @@
   .foot-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
   .foot-contact a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; overflow-wrap: anywhere; }
   .foot-contact a:hover { text-decoration-color: var(--text); }
+  .foot-contact li { display: inline-flex; align-items: center; gap: .5rem; }
+  .foot-contact .lbl { font: 800 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .site-foot .socials a { width: 44px; height: 44px; }
   .legal { margin: 0; font: 500 .7rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 </style>
@@ -428,8 +430,13 @@
   window.SITE_CONFIG = {
 
     // Public contact details, shown as clickable links in Contact and the footer.
-    CONTACT_EMAIL: 'REPLACE@radioaapkiawaaz.co.uk',
-    CONTACT_PHONE: '0121 000 0000 REPLACE',      // write it how you want it shown; UK 0... numbers are dialled as +44
+    CONTACT_EMAIL: 'shabir@radioapniawaz.com',
+    // Phone lines, in the order shown. Write numbers how you want them shown; UK 0... numbers are dialled as +44.
+    CONTACT_PHONES: [
+      { label: 'Studio',      number: '0121 682 8142' },
+      { label: 'Enquiries',   number: '01274 053336' },
+      { label: 'Advertising', number: '07944 808141' }
+    ],
 
     // WhatsApp studio line for live requests and dedications (opens a chat).
     // Digits with country code, no + or spaces, e.g. '447700900123'.
@@ -446,7 +453,7 @@
 
     // Social profiles. Leave any blank ('') to hide that icon.
     SOCIAL_LINKS: {
-      facebook:  'https://www.facebook.com/REPLACE',
+      facebook:  'https://www.facebook.com/0vasilicaIkramFirdous',
       instagram: 'https://www.instagram.com/REPLACE',
       youtube:   'https://www.youtube.com/@REPLACE',
       tiktok:    'https://www.tiktok.com/@REPLACE',
@@ -607,10 +614,11 @@
 
     // ---- contact details ----
     var email = val(C.CONTACT_EMAIL);
-    var phone = val(C.CONTACT_PHONE);
     var wa = val(C.WHATSAPP_NUMBER);
-    var phoneShown = phone;
-    var telHref = 'tel:' + phone.replace(/[^\d+]/g, '').replace(/^0/, '+44');
+    function tel(n) { return 'tel:' + n.replace(/[^\d+]/g, '').replace(/^0/, '+44'); }
+    var phones = (C.CONTACT_PHONES || []).map(function (p) {
+      return typeof p === 'string' ? { label: '', number: val(p) } : { label: val(p.label), number: val(p.number) };
+    }).filter(function (p) { return p.number; });
     var waHref = 'https://wa.me/' + wa.replace(/\D/g, '');
 
     var direct = $('direct'), foot = $('foot-contact');
@@ -624,10 +632,10 @@
       direct.appendChild(item('mailto:' + email, MAIL, 'Email', email));
       foot.appendChild(h('li', {}, [h('a', { href: 'mailto:' + email, text: email })]));
     }
-    if (phone) {
-      direct.appendChild(item(telHref, PHONE, 'Call the studio', phoneShown));
-      foot.appendChild(h('li', {}, [h('a', { href: telHref, text: phoneShown })]));
-    }
+    phones.forEach(function (p) {
+      direct.appendChild(item(tel(p.number), PHONE, p.label || 'Call us', p.number));
+      foot.appendChild(h('li', {}, [p.label ? h('span', { class: 'lbl', text: p.label }) : null, h('a', { href: tel(p.number), text: p.number, 'aria-label': (p.label ? p.label + ': ' : '') + p.number })]));
+    });
     if (wa) direct.appendChild(item(waHref, brand('whatsapp'), 'Live requests and dedications', 'WhatsApp the studio', true));
 
     // ---- socials (open in a new tab so the live stream keeps playing) ----
@@ -777,6 +785,7 @@
       F[n].addEventListener(n === 'subject' ? 'change' : 'input', function () { if (F[n].getAttribute('aria-invalid') === 'true') check(n); });
     });
 
+    var adLine = phones.filter(function (p) { return /advert/i.test(p.label); })[0];
     var HINTS = {
       'Song request': wa ? 'Want it played while we\'re on air? Message the studio on WhatsApp for live requests.' : 'Tell us the song, the artist and who it\'s for.',
       'Volunteering': 'Tell us what you\'d like to help with: presenting, production, events, social media or something else.',
@@ -786,6 +795,7 @@
       var hint = $('f-subject-hint'); hint.textContent = '';
       var t = HINTS[F.subject.value]; if (!t) return;
       if (F.subject.value === 'Song request' && wa) { hint.appendChild(document.createTextNode('Want it played while we\'re on air? ')); hint.appendChild(h('a', { href: waHref, target: '_blank', rel: 'noopener', text: 'WhatsApp the studio' })); hint.appendChild(document.createTextNode(' for live requests.')); }
+      else if (F.subject.value === 'Advertising/Sponsorship' && adLine) { hint.appendChild(document.createTextNode(t + ' Or call our advertising line on ')); hint.appendChild(h('a', { href: tel(adLine.number), text: adLine.number })); hint.appendChild(document.createTextNode('.')); }
       else hint.textContent = t;
     });
 
