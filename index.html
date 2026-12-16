@@ -139,6 +139,17 @@
   }
 
   /* ---------- added: nav, schedule, languages, contact, footer ---------- */
+  /* on now / up next, under the headline */
+  .nownext {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.25rem;
+    margin-top: calc(-1 * clamp(.3rem, 1vw, .6rem));
+    font: 500 .74rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+  }
+  .nownext[hidden] { display: none; }
+  .nownext b { color: var(--text); font-weight: 800; }
+  .nownext .air::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .5rem; border-radius: 50%; background: var(--green); box-shadow: 0 0 .6rem var(--green-glow); vertical-align: .05em; }
+  .nownext:hover b { text-decoration: underline; text-underline-offset: 3px; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   a { color: inherit; }
@@ -317,6 +328,7 @@
 
       <div class="foot">
         <h1>Birmingham, we're <em>live</em>.</h1>
+        <a class="nownext" id="now-next" href="#schedule" hidden></a>
         <button class="listen" id="listen" type="button" aria-pressed="false">
           <span class="ico" aria-hidden="true">
             <svg class="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>
@@ -691,7 +703,8 @@
 
     var byDay = {}; DAYS.forEach(function (d) { byDay[d] = []; });
     (C.SCHEDULE || []).forEach(function (s) {
-      days(s.day).forEach(function (d) { if (byDay[d]) byDay[d].push({ day: d, start: s.start, end: s.end, show: s.show, presenter: s.presenter, language: s.language }); });
+      var all = days(s.day).filter(function (d) { return byDay[d]; });
+      all.forEach(function (d) { byDay[d].push({ day: d, days: all, start: s.start, end: s.end, show: s.show, presenter: s.presenter, language: s.language }); });
     });
     DAYS.forEach(function (d) { byDay[d].sort(function (x, y) { return mins(x.start) - mins(y.start); }); });
     if (C.SAMPLE_SCHEDULE) $('sample-note').hidden = false;
@@ -743,6 +756,21 @@
     }
     if (wide.addEventListener) wide.addEventListener('change', function () { select(selected); }); else if (wide.addListener) wide.addListener(function () { select(selected); });
 
+    // the next show to start after now (today later, or the next day that has one)
+    function upNext(now) {
+      var di = DAYS.indexOf(now.day);
+      for (var o = 0; o < 8; o++) {
+        var d = DAYS[(di + o) % 7];
+        for (var i = 0; i < byDay[d].length; i++) {
+          var s = byDay[d][i];
+          if (o > 0 || mins(s.start) > now.m) return { s: s, when: o === 0 ? s.start : o === 1 ? 'Tomorrow ' + s.start : d + ' ' + s.start };
+        }
+      }
+      return null;
+    }
+    // a sample line-up never claims to be "on air" on the live site
+    var showNames = !(C.SAMPLE_SCHEDULE && LIVE);
+
     function refresh() {
       now = ukNow();
       var current = null;
@@ -756,6 +784,15 @@
       DAYS.forEach(function (d) { var on = d === now.day; $('tab-' + d).classList.toggle('today', on); $('day-' + d).classList.toggle('today', on); });
       var line = $('on-now'); line.textContent = '';
       if (current) { line.appendChild(document.createTextNode('On air now: ')); line.appendChild(h('strong', { text: current.show + (current.presenter ? ' with ' + current.presenter : '') })); line.appendChild(document.createTextNode('.')); }
+
+      var next = upNext(now), nn = $('now-next');
+      nn.textContent = '';
+      if (showNames && current) nn.appendChild(h('span', { class: 'air' }, ['On air ', h('b', { text: current.show })]));
+      if (showNames && next) nn.appendChild(h('span', {}, ['Next ' + next.when + ' ', h('b', { text: next.s.show })]));
+      nn.hidden = !nn.children.length;
+      nn.setAttribute('aria-label', (current ? 'On air now: ' + current.show + '. ' : '') + (next ? 'Next at ' + next.when + ': ' + next.s.show + '. ' : '') + 'See the full schedule');
+      window.RAA_ONAIR = { current: showNames ? current : null, next: showNames ? next : null };
+      document.dispatchEvent(new CustomEvent('raa:onair', { detail: window.RAA_ONAIR }));
     }
     select(selected);
     refresh();
