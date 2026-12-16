@@ -228,7 +228,26 @@
     display: inline-flex; align-items: baseline; gap: .6rem; padding: .7rem 1.15rem;
     border: 1px solid var(--rule); border-radius: 999px; background: var(--panel);
     font: 800 .95rem/1.2 var(--display); font-variation-settings: "wdth" 112; letter-spacing: .05em; text-transform: uppercase;
+    transition: background .2s;
   }
+  .tags li:has(a) { padding: 0; }
+  .tags li:has(a):hover { background: rgba(255,255,255,.09); }
+  .tags a { display: inline-flex; align-items: baseline; gap: .6rem; padding: .7rem 1.15rem; border-radius: inherit; color: inherit; text-decoration: none; }
+
+  /* language filter on the schedule */
+  .filters { display: flex; align-items: center; gap: .4rem; margin: 1.5rem calc(-1 * clamp(16px, 4vw, 40px)) 0; padding: 0 clamp(16px, 4vw, 40px); overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters::before { content: "Language"; flex: none; margin-right: .35rem; font: 800 .66rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .filters[hidden] { display: none; }
+  .filters button {
+    position: relative; flex: none; min-height: 40px; padding: 0 .9rem; border: 1px solid var(--rule); border-radius: 999px;
+    background: transparent; color: var(--muted); cursor: pointer;
+    font: 800 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+    transition: color .2s, border-color .2s, background .2s;
+  }
+  .filters button:hover { color: var(--text); border-color: rgba(255,255,255,.3); }
+  .filters button[aria-pressed="true"] { color: var(--text); border-color: var(--red); background: rgba(227,22,29,.16); }
+  .slot[hidden], .empty[hidden] { display: none; }
   .tags li:nth-child(odd) { border-color: rgba(227,22,29,.5); }
   .tags li:nth-child(even) { border-color: rgba(23,164,71,.55); }
   .tags .native { font: 500 1.05rem/1.2 var(--body); letter-spacing: 0; text-transform: none; color: var(--muted); }
@@ -376,6 +395,8 @@
     <h2 id="schedule-h">What's on <em>this week</em></h2>
     <p class="sub">All times are UK time. <span id="on-now"></span></p>
     <p class="sample" id="sample-note" hidden>Sample line-up. Real shows coming soon.</p>
+    <div class="filters" id="lang-filter" role="group" aria-label="Show programmes in" hidden></div>
+    <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
     <div class="days" id="day-tabs" role="tablist" aria-label="Day of the week"></div>
     <div class="week" id="week"></div>
   </section>
@@ -712,7 +733,8 @@
     (C.LANGUAGES || []).forEach(function (l) {
       if (typeof l === 'string') l = { name: l };
       if (!val(l.name)) return;
-      tags.appendChild(h('li', {}, [l.name, l.native ? h('span', { class: 'native', lang: l.lang || null, dir: l.dir || null, text: l.native }) : null]));
+      var bits = [l.name, l.native ? h('span', { class: 'native', lang: l.lang || null, dir: l.dir || null, text: l.native }) : null];
+      tags.appendChild(h('li', { 'data-lang': l.name }, bits));
     });
     if (!tags.children.length) $('languages').hidden = true;
 
@@ -837,6 +859,42 @@
     select(selected);
     refresh();
     setInterval(refresh, 60000);
+
+    // ---- filter the schedule by language ----
+    function esc(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function speaks(s, lang) { return new RegExp('\\b' + esc(lang) + '\\b', 'i').test(s.language || ''); }
+    var langs = (C.LANGUAGES || []).map(function (l) { return val(typeof l === 'string' ? l : l.name); })
+      .filter(function (n) { return n && slotEls.some(function (x) { return speaks(x.s, n); }); });
+    var fbox = $('lang-filter'), fbtns = {};
+    function setFilter(lang) {
+      Object.keys(fbtns).forEach(function (k) { fbtns[k].setAttribute('aria-pressed', k === (lang || '') ? 'true' : 'false'); });
+      slotEls.forEach(function (x) { x.el.hidden = !!lang && !speaks(x.s, lang); });
+      DAYS.forEach(function (d) {
+        var p = $('day-' + d), note = p.querySelector('.empty.filtered');
+        var none = lang && byDay[d].length && !p.querySelector('.slot:not([hidden])');
+        if (none && !note) { note = h('p', { class: 'empty filtered' }); p.appendChild(note); }
+        if (note) { note.hidden = !none; if (none) note.textContent = 'No ' + lang + ' shows on ' + FULL[d] + '.'; }
+      });
+      $('filter-status').textContent = lang ? 'Showing ' + lang + ' shows only.' : 'Showing all shows.';
+    }
+    if (langs.length > 1) {
+      [''].concat(langs).forEach(function (n) {
+        var b = h('button', { type: 'button', 'aria-pressed': n ? 'false' : 'true', text: n || 'All' });
+        b.addEventListener('click', function () { setFilter(n); });
+        fbtns[n] = b; fbox.appendChild(b);
+      });
+      fbox.hidden = false;
+      // tapping a language in "One station, many voices" jumps to its shows
+      Array.prototype.forEach.call(tags.children, function (li) {
+        var n = li.getAttribute('data-lang');
+        if (langs.indexOf(n) < 0) return;
+        var a = h('a', { href: '#schedule' });
+        while (li.firstChild) a.appendChild(li.firstChild);
+        a.appendChild(h('span', { class: 'sr-only', text: ': see these shows in the schedule' }));
+        a.addEventListener('click', function () { setFilter(n); });
+        li.appendChild(a);
+      });
+    }
 
     // ---- contact form ----
     var form = $('contact-form'), status = $('form-status'), send = $('send'), wrap = $('form-wrap');
