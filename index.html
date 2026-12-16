@@ -292,8 +292,35 @@
   .socials svg { width: 20px; height: 20px; }
   .socials:empty, .direct:empty { display: none; }
 
+  /* mini player */
+  .mini {
+    position: fixed; z-index: 20; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
+    width: min(calc(100% - 24px), 30rem);
+    display: flex; align-items: center; gap: .8rem; padding: .45rem .5rem .45rem .45rem;
+    border: 1px solid var(--rule); border-radius: 999px;
+    background: rgba(16,16,20,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 .75rem 2.5rem rgba(0,0,0,.55);
+    transform: translate(-50%, calc(100% + 24px)); visibility: hidden;
+    transition: transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s, border-color .2s, box-shadow .2s;
+  }
+  .mini.show { transform: translate(-50%, 0); visibility: visible; transition: transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s, border-color .2s, box-shadow .2s; }
+  .mini.on { border-color: var(--green); box-shadow: 0 .75rem 2.5rem rgba(0,0,0,.55), 0 0 1.5rem var(--green-glow); }
+  .mini-btn { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--green); cursor: pointer; }
+  .mini-btn svg { width: 16px; height: 16px; fill: #fff; }
+  .mini-btn .pause, .mini.on .mini-btn .play { display: none; }
+  .mini.on .mini-btn .pause { display: block; }
+  .mini.on .mini-btn, .mini.wait .mini-btn { animation: pulse 1.6s ease-out infinite; }
+  .mini-info { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
+  .mini-info strong { font: 800 .8rem/1.3 var(--display); font-variation-settings: "wdth" 115; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-live { margin-left: .35rem; padding: .1rem .4rem; border-radius: 4px; background: var(--red); color: #fff; font: 800 .6rem/1 var(--mono); letter-spacing: .1em; vertical-align: .1em; }
+  #mini-show { color: var(--muted); font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-top { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); transition: color .2s, background .2s; }
+  .mini-top:hover { color: var(--text); background: rgba(255,255,255,.07); }
+  .mini-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: reduce) { .mini, .mini.show { transition: none; } .mini .mini-btn { animation: none !important; } }
+
   /* footer */
-  .site-foot { display: grid; gap: 1.5rem; padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
+  .site-foot { display: grid; gap: 1.5rem; padding-block: 2.5rem calc(6.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
   @media (min-width: 800px) { .site-foot { grid-template-columns: 1fr auto; align-items: center; } .legal { grid-column: 1 / -1; } }
   .foot-brand { margin: 0 0 .75rem; }
   .foot-brand strong { display: block; font: 800 1rem/1.2 var(--display); font-variation-settings: "wdth" 125; letter-spacing: -.01em; text-transform: uppercase; }
@@ -309,7 +336,7 @@
 
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="top">
   <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <header class="bar">
     <nav class="nav" aria-label="Main">
@@ -431,6 +458,19 @@
   <ul class="socials" id="socials-foot" aria-label="Radio Aapki Awaaz on social media"></ul>
   <p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz</p>
 </footer>
+
+<!-- mini player: appears once the main Listen Live button scrolls out of view -->
+<div class="mini" id="mini">
+  <button class="mini-btn" id="mini-btn" type="button" aria-pressed="false" aria-label="Listen live">
+    <svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+    <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
+  </button>
+  <div class="mini-info">
+    <strong>Radio Aapki Awaaz <span class="mini-live">Live</span></strong>
+    <span id="mini-show">Listen live from Birmingham</span>
+  </div>
+  <a class="mini-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+</div>
 
 <script>
   /* =====================================================================
@@ -887,6 +927,34 @@
     });
 
     $('year').textContent = new Date().getFullYear();
+  })();
+
+  // Mini player: mirrors the main Listen Live button (the player itself is unchanged)
+  (function () {
+    var main = document.getElementById('listen'), mini = document.getElementById('mini');
+    var btn = document.getElementById('mini-btn'), show = document.getElementById('mini-show');
+    if (!main || !mini || !('IntersectionObserver' in window)) return;
+    btn.addEventListener('click', function () { main.click(); });
+    function sync() {
+      var on = main.classList.contains('on'), wait = main.classList.contains('wait');
+      mini.classList.toggle('on', on); mini.classList.toggle('wait', wait);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Pause' : wait ? 'Connecting' : 'Listen live');
+    }
+    new MutationObserver(sync).observe(main, { attributes: true, attributeFilter: ['class'] });
+    sync();
+    function label(d) {
+      d = d || {};
+      show.textContent = d.current ? 'On air: ' + d.current.show + (d.current.presenter ? ' with ' + d.current.presenter : '')
+        : d.next ? 'Next: ' + d.next.s.show + ', ' + d.next.when : 'Listen live from Birmingham';
+    }
+    label(window.RAA_ONAIR);
+    document.addEventListener('raa:onair', function (e) { label(e.detail); });
+    // show once the main button has scrolled up out of view
+    new IntersectionObserver(function (entries) {
+      var e = entries[0];
+      mini.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(main);
   })();
 </script>
 </body>
