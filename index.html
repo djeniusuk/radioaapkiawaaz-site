@@ -3,9 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Radio Aapki Awaaz</title>
-<meta name="description" content="Radio Aapki Awaaz, Birmingham. The Voice of Our Community. Listen live at radioaapkiawaaz.co.uk.">
+<title>Radio Aapki Awaaz | Live community radio from Birmingham</title>
+<meta name="description" content="Radio Aapki Awaaz, Birmingham. The Voice of Our Community. Listen live, see the weekly schedule and get in touch.">
 <meta name="theme-color" content="#07070a">
+<link rel="canonical" href="https://radioaapkiawaaz.co.uk/">
+<!-- Share preview (WhatsApp, Facebook, X, iMessage). The image must be a full https URL. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Radio Aapki Awaaz">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://radioaapkiawaaz.co.uk/">
+<meta property="og:title" content="Radio Aapki Awaaz: Birmingham, we're live">
+<meta property="og:description" content="The Voice of Our Community. Tap to listen live, see the schedule and get in touch.">
+<meta property="og:image" content="https://radioaapkiawaaz.co.uk/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Radio Aapki Awaaz logo, The Voice of Our Community. Live at radioaapkiawaaz.co.uk">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hind:wght@400;500&family=JetBrains+Mono:wght@500;800&display=swap">
@@ -771,6 +785,36 @@
       tags.appendChild(h('li', { 'data-lang': l.name }, bits));
     });
     if (!tags.children.length) $('languages').hidden = true;
+
+    // ---- station details for search engines (Google reads this; built from the settings above) ----
+    (function () {
+      var SITE = 'https://radioaapkiawaaz.co.uk/';
+      function intl(n) { return n.replace(/[^\d+]/g, '').replace(/^0/, '+44'); }
+      var spoken = (C.LANGUAGES || []).map(function (l) { return val(typeof l === 'string' ? l : l.name); }).filter(Boolean);
+      var sameAs = NETS.map(function (n) { return val(links[n[0]]); }).filter(function (u) { return /^https:\/\//i.test(u); });
+      var data = {
+        '@context': 'https://schema.org',
+        '@type': 'RadioStation',
+        name: 'Radio Aapki Awaaz',
+        slogan: 'The Voice of Our Community',
+        url: SITE,
+        logo: SITE + 'logo.webp',
+        image: SITE + 'og.jpg',
+        address: { '@type': 'PostalAddress', addressLocality: 'Birmingham', addressCountry: 'GB' },
+        areaServed: 'Birmingham'
+      };
+      if (email) data.email = email;
+      if (phones.length) {
+        data.telephone = intl(phones[0].number);
+        data.contactPoint = phones.map(function (p) {
+          var cp = { '@type': 'ContactPoint', contactType: (p.label || 'enquiries').toLowerCase(), telephone: intl(p.number), areaServed: 'GB' };
+          if (spoken.length) cp.availableLanguage = spoken;
+          return cp;
+        });
+      }
+      if (sameAs.length) data.sameAs = sameAs;
+      document.head.appendChild(h('script', { type: 'application/ld+json', text: JSON.stringify(data) }));
+    })();
 
     // ---- schedule (UK time) ----
     var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
