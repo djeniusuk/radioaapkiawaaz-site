@@ -205,7 +205,28 @@
   .slot .when { font: 800 .76rem/1.2 var(--mono); letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; }
   .slot .show { font: 700 1.05rem/1.25 var(--display); font-variation-settings: "wdth" 105; }
   .slot .who { color: var(--muted); font-size: .95rem; line-height: 1.35; }
-  .slot .lang { justify-self: start; margin-top: .35rem; padding: .32rem .55rem; border: 1px solid var(--rule); border-radius: 999px; font: 500 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .slot-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .35rem; }
+  .remind { flex: none; margin-left: auto; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
+  .remind:hover { color: var(--text); border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); }
+  .remind svg { width: 16px; height: 16px; }
+  @media (max-width: 999px) { .remind { width: 44px; height: 44px; } }
+  .remind-dlg {
+    width: min(calc(100% - 32px), 26rem); padding: 1.6rem 1.5rem 1.4rem; border: 1px solid var(--rule); border-radius: 20px;
+    background: #121216; color: var(--text); box-shadow: 0 1.5rem 4rem rgba(0,0,0,.6);
+  }
+  .remind-dlg::backdrop { background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .remind-dlg h3 { margin: 0 2.5rem .5rem 0; font: 800 1.25rem/1.15 var(--display); font-variation-settings: "wdth" 120; text-transform: uppercase; }
+  .remind-dlg p { margin: 0; color: var(--muted); }
+  #remind-what { color: var(--text); }
+  .remind-actions { display: grid; gap: .6rem; margin: 1.25rem 0 1rem; }
+  .r-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.1rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); color: var(--text); text-decoration: none; cursor: pointer; font: 800 .74rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; text-align: center; transition: border-color .2s, background .2s; }
+  .r-btn:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.07); }
+  #remind-google { background: var(--text); border-color: var(--text); color: var(--void); }
+  .remind-note { font-size: .9rem; line-height: 1.4; }
+  .r-close { position: absolute; top: .75rem; right: .75rem; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+  .r-close:hover { color: var(--text); background: rgba(255,255,255,.07); }
+  .r-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .slot .lang { justify-self: start; padding: .32rem .55rem; border: 1px solid var(--rule); border-radius: 999px; font: 500 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .slot.now { border-color: var(--green); box-shadow: 0 0 1.5rem var(--green-glow); }
   .onair { justify-self: start; display: inline-flex; align-items: center; gap: .4rem; font: 800 .64rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
   .onair::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--green); }
@@ -479,6 +500,19 @@
   <ul class="socials" id="socials-foot" aria-label="Radio Aapki Awaaz on social media"></ul>
   <p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz</p>
 </footer>
+
+<dialog class="remind-dlg" id="remind-dlg" aria-labelledby="remind-h">
+  <form method="dialog">
+    <h3 id="remind-h">Never miss it</h3>
+    <p id="remind-what"></p>
+    <div class="remind-actions">
+      <a class="r-btn" id="remind-google" href="#" target="_blank" rel="noopener">Google Calendar</a>
+      <button class="r-btn" id="remind-ics" type="button">Apple, Outlook or other calendar</button>
+    </div>
+    <p class="remind-note">Adds a weekly event to your calendar with an alert 10 minutes before it starts.</p>
+    <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+</dialog>
 
 <!-- mini player: appears once the main Listen Live button scrolls out of view -->
 <div class="mini" id="mini">
@@ -771,6 +805,77 @@
     DAYS.forEach(function (d) { byDay[d].sort(function (x, y) { return mins(x.start) - mins(y.start); }); });
     if (C.SAMPLE_SCHEDULE) $('sample-note').hidden = false;
 
+    // ---- "remind me": weekly calendar event with a 10-minute alert ----
+    var SITE = 'https://radioaapkiawaaz.co.uk/';
+    var BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+    var CODE = { Mon: 'MO', Tue: 'TU', Wed: 'WE', Thu: 'TH', Fri: 'FR', Sat: 'SA', Sun: 'SU' };
+    var ukDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' });
+    function dayWords(ds) {
+      var k = ds.join();
+      if (ds.length === 7) return 'every day';
+      if (k === 'Mon,Tue,Wed,Thu,Fri') return 'weekdays';
+      if (k === 'Sat,Sun') return 'weekends';
+      return ds.map(function (d) { return FULL[d] + 's'; }).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    }
+    function firstDate(ds) { // the next UK date that falls on one of these days
+      var o = {}; ukDate.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+      var base = Date.UTC(+o.year, +o.month - 1, +o.day), wi = DAYS.indexOf(o.weekday);
+      for (var k = 0; k < 7; k++) if (ds.indexOf(DAYS[(wi + k) % 7]) > -1) return new Date(base + k * 864e5);
+      return new Date(base);
+    }
+    function stamp(d, hm) { var p = String(hm).split(':'); return d.toISOString().slice(0, 10).replace(/-/g, '') + 'T' + ('0' + (+p[0] || 0)).slice(-2) + ('0' + (+p[1] || 0)).slice(-2) + '00'; }
+    function eventOf(s) {
+      var d0 = firstDate(s.days), d1 = mins(s.end) <= mins(s.start) ? new Date(d0.getTime() + 864e5) : d0;
+      var slug = String(s.show || 'show').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      return {
+        slug: slug, start: stamp(d0, s.start), end: stamp(d1, s.end),
+        rule: 'FREQ=WEEKLY;BYDAY=' + s.days.map(function (d) { return CODE[d]; }).join(','),
+        title: (s.show || 'Show') + ' on Radio Aapki Awaaz',
+        details: (s.presenter ? 'With ' + s.presenter + '. ' : '') + 'Listen live at ' + SITE
+      };
+    }
+    function icsText(t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+    function fold(line) { var out = []; while (line.length > 74) { out.push(line.slice(0, 74)); line = ' ' + line.slice(74); } out.push(line); return out.join('\r\n'); }
+    function ics(s) {
+      var e = eventOf(s), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+      return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radio Aapki Awaaz//Schedule//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+        'BEGIN:VTIMEZONE', 'TZID:Europe/London',
+        'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0000', 'TZOFFSETTO:+0100', 'TZNAME:BST', 'DTSTART:19700329T010000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+        'BEGIN:STANDARD', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0000', 'TZNAME:GMT', 'DTSTART:19701025T020000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD',
+        'END:VTIMEZONE',
+        'BEGIN:VEVENT', 'UID:' + e.slug + '-' + s.days.join('').toLowerCase() + '@radioaapkiawaaz.co.uk', 'DTSTAMP:' + now,
+        'DTSTART;TZID=Europe/London:' + e.start, 'DTEND;TZID=Europe/London:' + e.end, 'RRULE:' + e.rule,
+        'SUMMARY:' + icsText(e.title), 'DESCRIPTION:' + icsText(e.details), 'URL:' + SITE,
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText((s.show || 'Your show') + ' starts in 10 minutes'), 'TRIGGER:-PT10M', 'END:VALARM',
+        'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+    }
+    function googleLink(s) {
+      var e = eventOf(s), q = encodeURIComponent;
+      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + q(e.title) + '&dates=' + e.start + '/' + e.end +
+        '&ctz=Europe/London&details=' + q(e.details) + '&location=' + q(SITE) + '&recur=' + q('RRULE:' + e.rule);
+    }
+    function downloadIcs(s) {
+      var url = URL.createObjectURL(new Blob([ics(s)], { type: 'text/calendar;charset=utf-8' }));
+      var a = h('a', { href: url, download: eventOf(s).slug + '.ics' }); document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+    }
+    var dlg = $('remind-dlg'), remindFor = null;
+    $('remind-ics').addEventListener('click', function () { if (remindFor) downloadIcs(remindFor); dlg.close(); });
+    $('remind-google').addEventListener('click', function () { setTimeout(function () { dlg.close(); }, 0); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // tap outside to close
+    function remindButton(s) {
+      if (C.SAMPLE_SCHEDULE && LIVE) return null; // no calendar events for made-up shows on the live site
+      var b = h('button', { type: 'button', class: 'remind', title: 'Remind me', 'aria-label': 'Remind me about ' + (s.show || 'this show'), html: BELL });
+      b.addEventListener('click', function () {
+        remindFor = s;
+        if (!dlg.showModal) { downloadIcs(s); return; }
+        $('remind-what').textContent = (s.show || 'This show') + ', ' + dayWords(s.days) + ' ' + s.start + '–' + s.end + ' UK time.';
+        $('remind-google').href = googleLink(s);
+        dlg.showModal();
+      });
+      return b;
+    }
+
     var now = ukNow(), selected = now.day;
     var tabs = $('day-tabs'), week = $('week'), slotEls = [];
     DAYS.forEach(function (d) {
@@ -789,7 +894,10 @@
             h('div', { class: 'when', text: s.start + ' – ' + s.end }),
             h('div', { class: 'show', text: s.show || 'Show TBC' }),
             s.presenter ? h('div', { class: 'who', text: 'with ' + s.presenter }) : null,
-            s.language ? h('span', { class: 'lang', text: s.language }) : null
+            h('div', { class: 'slot-foot' }, [
+              s.language ? h('span', { class: 'lang', text: s.language }) : null,
+              remindButton(s)
+            ])
           ]);
           slotEls.push({ el: li, s: s });
           ol.appendChild(li);
