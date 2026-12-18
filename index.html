@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radio Aapki Awaaz | Live community radio from Birmingham</title>
-<meta name="description" content="Radio Aapki Awaaz, Birmingham. The Voice of Our Community. Listen live, see the weekly schedule and get in touch.">
+<meta name="description" content="Radio Aapki Awaaz, Birmingham. The Voice of Our Community. Listen live online or on DAB+ via Radio Apni Awaz, see photos from the community and get in touch.">
 <meta name="theme-color" content="#07070a">
 <link rel="canonical" href="https://radioaapkiawaaz.co.uk/">
 <!-- Share preview (WhatsApp, Facebook, X, iMessage). The image must be a full https URL. -->
@@ -198,6 +198,8 @@
   @media (min-width: 720px) {
     .bar { justify-content: flex-end; }
   }
+  /* five menu links need a little less room on small phones */
+  @media (max-width: 479px) { .nav { gap: .9rem; letter-spacing: .08em; } }
 
   .join {
     display: inline-flex; align-items: center; gap: .55rem; min-height: 44px;
@@ -336,6 +338,32 @@
   .award-dlg p b { color: var(--text); font-weight: 500; }
   .award-dlg .r-close { top: auto; bottom: .35rem; right: .35rem; }
 
+  /* also on DAB+, under Listen Live */
+  .also-on { display: inline-flex; align-items: center; gap: .55rem; margin: calc(-1 * clamp(.2rem, .8vw, .5rem)) 0 0; font: 500 .74rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; }
+  .also-on[hidden] { display: none; }
+  .also-on svg { flex: none; width: 1rem; height: 1rem; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .also-on b { color: var(--text); font-weight: 800; }
+
+  /* photo gallery */
+  .photos { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 12.5rem), 1fr)); gap: clamp(.5rem, 1.5vw, .9rem); margin: 2rem 0 0; padding: 0; }
+  .photo[hidden] { display: none; }
+  .photo > a { position: relative; display: block; aspect-ratio: 4 / 3; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #0c0c0f; color: inherit; }
+  .photo > a:hover { border-color: rgba(255,255,255,.3); }
+  .photo > a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .35s ease; }
+  @media (prefers-reduced-motion: no-preference) { .photo > a:hover img { transform: scale(1.04); } }
+  .more-photos { display: block; min-height: 44px; margin: 1.5rem auto 0; padding: 0 1.5rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); color: var(--text); font: 800 .78rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
+  .more-photos:hover { border-color: rgba(255,255,255,.3); }
+  .more-photos[hidden] { display: none; }
+  .photo-dlg { width: min(calc(100% - 24px), 46rem); }
+  .photo-dlg p { min-height: 3.2rem; padding-left: 7.25rem; }
+  .photo-dlg .p-num { margin-right: .6rem; font: 500 .72rem/1 var(--mono); letter-spacing: .08em; color: var(--muted); }
+  .p-nav { position: absolute; bottom: .35rem; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+  .p-nav:hover { color: var(--text); background: rgba(255,255,255,.07); }
+  .p-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .p-prev { left: .35rem; }
+  .p-next { left: 3.35rem; }
+
   /* contact */
   .contact-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: 2.25rem; }
   @media (min-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
@@ -455,6 +483,7 @@
       <a href="#schedule">Schedule</a>
       <a href="#languages">Languages</a>
       <a href="#awards">Awards</a>
+      <a href="#photos">Photos</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -479,6 +508,7 @@
           <span id="listen-label">Listen Live</span>
         </button>
         <div class="listen-note" id="listen-note" role="status" aria-live="polite"></div>
+        <p class="also-on" id="also-on" hidden></p>
         <audio id="radio" preload="none"></audio>
         <a class="join" href="#contact">Join our community <b aria-hidden="true">&darr;</b></a>
       </div>
@@ -506,6 +536,13 @@
     <h2 id="awards-h">Recognised by <em>our community</em></h2>
     <p class="sub">Certificates of thanks from the charities, broadcasters and events we've supported. Tap one to see it full size.</p>
     <ul class="awards" id="award-list"></ul>
+  </section>
+
+  <section class="sec" id="photos" aria-labelledby="photos-h">
+    <h2 id="photos-h">Out in <em>the community</em></h2>
+    <p class="sub">Interviews, awards, charity drives and events with the people we serve. Tap a photo to see it bigger.</p>
+    <ul class="photos" id="photo-list"></ul>
+    <button class="more-photos" id="more-photos" type="button" hidden></button>
   </section>
 
   <section class="sec" id="contact" aria-labelledby="contact-h">
@@ -602,6 +639,16 @@
   </form>
 </dialog>
 
+<dialog class="remind-dlg award-dlg photo-dlg" id="photo-dlg" aria-label="Photo">
+  <form method="dialog">
+    <img id="photo-img" src="data:," alt="">
+    <p id="photo-cap"></p>
+    <button class="p-nav p-prev" id="photo-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="p-nav p-next" id="photo-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+</dialog>
+
 <dialog class="remind-dlg award-dlg" id="award-dlg" aria-label="Certificate">
   <form method="dialog">
     <img id="award-img" src="data:," alt="">
@@ -640,6 +687,9 @@
       { label: 'Enquiries',   number: '01274 053336' },
       { label: 'Advertising', number: '07944 808141' }
     ],
+
+    // Another way to listen, shown under the Listen Live button. Blank ('') hides it.
+    ALSO_ON: 'DAB+ via Radio Apni Awaz',
 
     // WhatsApp studio line for live requests and dedications (opens a chat).
     // Digits with country code, no + or spaces, e.g. '447700900123'.
@@ -688,6 +738,53 @@
         image: 'awards/nusrat-tribute-2023.webp', w: 900, h: 635 },
       { year: '2020', title: 'Minhaj Welfare Foundation', what: 'Certificate of Appreciation to Ikram Mirza for supporting the Qurbani Campaign 2020.',
         image: 'awards/minhaj-welfare-2020.webp', w: 610, h: 900 }
+    ],
+
+    // Photo gallery ("Out in the community"). Each picture is in the photos folder, with a smaller
+    // copy of the same name in photos/sm for the grid. w and h are the big picture's size in pixels.
+    // caption is optional. The first 12 show straight away; the rest behind "Show all photos".
+    // Remove them all ([]) to hide the section and its menu link.
+    PHOTOS: [
+      { image: 'photos/lord-mayor-2026.webp', w: 833, h: 1100, caption: 'Receiving an award from the Lord Mayor of Birmingham' },
+      { image: 'photos/bhangra-awards-2025.webp', w: 405, h: 535, caption: 'UK Bhangra Awards 2025' },
+      { image: 'photos/mmi-ambassador.webp', w: 359, h: 400, caption: 'Ikram Mirza named brand ambassador for Melody Masters International' },
+      { image: 'photos/sandwell-times.webp', w: 622, h: 682, caption: 'In the Sandwell Times: Ikram Mirza, the voice behind Alum Rock\'s community radio success' },
+      { image: 'photos/cricket-league.webp', w: 451, h: 418, caption: 'With the Birmingham Cricket League' },
+      { image: 'photos/charity-collection.webp', w: 507, h: 229, caption: 'Collecting for charity' },
+      { image: 'photos/interview-1.webp', w: 615, h: 373, caption: 'Interviews for Radio Aapki Awaaz' },
+      { image: 'photos/interview-2.webp', w: 615, h: 375, caption: 'Interviews for Radio Aapki Awaaz' },
+      { image: 'photos/interview-3.webp', w: 626, h: 370, caption: 'Interviews for Radio Aapki Awaaz' },
+      { image: 'photos/interview-4.webp', w: 611, h: 349, caption: 'Interviews for Radio Aapki Awaaz' },
+      { image: 'photos/raheem-shah-2023.webp', w: 265, h: 299, caption: 'Ikram Mirza with Raheem Shah, 7 April 2023' },
+      { image: 'photos/certificate-1.webp', w: 440, h: 306, caption: '' },
+      { image: 'photos/certificate-2.webp', w: 310, h: 233, caption: '' },
+      { image: 'photos/certificate-3.webp', w: 336, h: 423, caption: '' },
+      { image: 'photos/presentation-frame.webp', w: 296, h: 363, caption: '' },
+      { image: 'photos/flag-event.webp', w: 301, h: 363, caption: '' },
+      { image: 'photos/trophy.webp', w: 206, h: 353, caption: '' },
+      { image: 'photos/clock-award.webp', w: 362, h: 224, caption: '' },
+      { image: 'photos/bhangra-festival.webp', w: 400, h: 235, caption: 'At the Bhangra Festival' },
+      { image: 'photos/mmi-awards.webp', w: 374, h: 223, caption: 'MMI Awards' },
+      { image: 'photos/melody-masters-1.webp', w: 355, h: 201, caption: 'Melody Masters International' },
+      { image: 'photos/melody-masters-2.webp', w: 361, h: 206, caption: 'Melody Masters International' },
+      { image: 'photos/volunteers.webp', w: 359, h: 265, caption: 'Volunteering in the community' },
+      { image: 'photos/street-collection.webp', w: 470, h: 220, caption: 'Collecting for charity' },
+      { image: 'photos/community-meeting.webp', w: 662, h: 433, caption: 'Meeting the community' },
+      { image: 'photos/group.webp', w: 470, h: 212, caption: '' },
+      { image: 'photos/guests-1.webp', w: 634, h: 308, caption: '' },
+      { image: 'photos/guests-2.webp', w: 355, h: 203, caption: '' },
+      { image: 'photos/guests-3.webp', w: 470, h: 215, caption: '' },
+      { image: 'photos/guests-4.webp', w: 470, h: 247, caption: '' },
+      { image: 'photos/guests-5.webp', w: 352, h: 254, caption: '' },
+      { image: 'photos/guests-7.webp', w: 363, h: 282, caption: '' },
+      { image: 'photos/guests-8.webp', w: 335, h: 275, caption: '' },
+      { image: 'photos/guests-9.webp', w: 410, h: 329, caption: '' },
+      { image: 'photos/guests-10.webp', w: 416, h: 324, caption: '' },
+      { image: 'photos/guests-11.webp', w: 359, h: 421, caption: '' },
+      { image: 'photos/guests-12.webp', w: 423, h: 437, caption: '' },
+      { image: 'photos/guests-13.webp', w: 733, h: 426, caption: '' },
+      { image: 'photos/guests-14.webp', w: 405, h: 352, caption: '' },
+      { image: 'photos/guests-15.webp', w: 352, h: 299, caption: '' }
     ],
 
     // Weekly programme schedule. Times are UK local time (24h), so they stay right through GMT/BST.
@@ -934,6 +1031,69 @@
       var awardsNav = document.querySelector('.nav a[href="#awards"]'); if (awardsNav) awardsNav.remove();
     }
 
+    // ---- also on DAB+ (under Listen Live) ----
+    var alsoOn = val(C.ALSO_ON), alsoEl = $('also-on');
+    if (alsoOn && alsoEl) {
+      var m = alsoOn.match(/^(\S+)(.*)$/);
+      alsoEl.appendChild(h('span', { html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><circle cx="12" cy="12" r="1.6"/></svg>' }).firstChild);
+      alsoEl.appendChild(h('span', {}, ['Also on ', h('b', { text: m[1] }), m[2]]));
+      alsoEl.hidden = false;
+    }
+
+    // ---- photo gallery ----
+    var photos = (C.PHOTOS || []).filter(function (p) { return val(p.image); });
+    var photoList = $('photo-list'), photoDlg = $('photo-dlg'), morePhotos = $('more-photos'), SHOW_FIRST = 12, cur = 0;
+    function photoAlt(p) { return val(p.caption) || 'Radio Aapki Awaaz out in the community'; }
+    function showPhoto(i) {
+      cur = (i + photos.length) % photos.length;
+      var p = photos[cur], img = $('photo-img');
+      img.src = p.image; img.alt = photoAlt(p); img.width = p.w || 0; img.height = p.h || 0;
+      var cap = $('photo-cap'); cap.textContent = '';
+      cap.appendChild(h('span', { class: 'p-num', text: (cur + 1) + ' / ' + photos.length }));
+      if (val(p.caption)) cap.appendChild(document.createTextNode(p.caption));
+    }
+    photos.forEach(function (p, i) {
+      var thumb = p.image.replace(/([^\/]+)$/, 'sm/$1');
+      var link = h('a', { href: p.image, target: '_blank', rel: 'noopener', 'aria-label': photoAlt(p) + ': view bigger' }, [
+        h('img', { src: thumb, alt: photoAlt(p), loading: 'lazy', decoding: 'async' })
+      ]);
+      // open it on the page (keeps the stream playing); falls back to the picture in a new tab
+      if (photoDlg && typeof photoDlg.showModal === 'function') link.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault(); showPhoto(i); photoDlg.showModal();
+      });
+      photoList.appendChild(h('li', { class: 'photo', hidden: i >= SHOW_FIRST ? '' : null }, [link]));
+    });
+    if (photos.length > SHOW_FIRST) {
+      morePhotos.textContent = 'Show all ' + photos.length + ' photos';
+      morePhotos.hidden = false;
+      morePhotos.addEventListener('click', function () {
+        var first = photoList.children[SHOW_FIRST];
+        Array.prototype.forEach.call(photoList.children, function (li) { li.hidden = false; });
+        morePhotos.hidden = true;
+        if (first) first.querySelector('a').focus({ preventScroll: true });
+      });
+    }
+    if (photoDlg) {
+      $('photo-prev').addEventListener('click', function () { showPhoto(cur - 1); });
+      $('photo-next').addEventListener('click', function () { showPhoto(cur + 1); });
+      photoDlg.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); showPhoto(cur - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); showPhoto(cur + 1); }
+      });
+      var sx = null;
+      photoDlg.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+      photoDlg.addEventListener('touchend', function (e) {
+        if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+        if (Math.abs(dx) > 50) showPhoto(cur + (dx < 0 ? 1 : -1));
+      });
+      photoDlg.addEventListener('click', function (e) { if (e.target === photoDlg) photoDlg.close(); });
+    }
+    if (!photos.length) {
+      $('photos').hidden = true;
+      var photosNav = document.querySelector('.nav a[href="#photos"]'); if (photosNav) photosNav.remove();
+    }
+
     // ---- station details for search engines (Google reads this; built from the settings above) ----
     (function () {
       var SITE = 'https://radioaapkiawaaz.co.uk/';
@@ -951,6 +1111,7 @@
         address: { '@type': 'PostalAddress', addressLocality: 'Birmingham', addressCountry: 'GB' },
         areaServed: 'Birmingham'
       };
+      if (alsoOn) data.description = 'Community radio from Birmingham. Listen live online, or on ' + alsoOn + '.';
       if (email) data.email = email;
       if (phones.length) {
         data.telephone = intl(phones[0].number);
