@@ -461,6 +461,7 @@
   .foot-contact a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; overflow-wrap: anywhere; }
   .foot-contact a:hover { text-decoration-color: var(--text); }
   .foot-contact li { display: inline-flex; align-items: center; gap: .5rem; }
+  .foot-contact li[hidden] { display: none; }
   .foot-contact .lbl { font: 800 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .site-foot .socials a { width: 44px; height: 44px; }
   .install { margin-top: 1rem; }
@@ -963,11 +964,11 @@
         h('span', {}, [h('small', { text: small }), text])
       ])]);
     }
-    var directEmail = null;
+    var directEmail = null, footEmail = null;
     if (email) {
-      // in "Reach the studio" only while the contact form is hidden (the form already sends to this inbox)
+      // shown in "Reach the studio" and the footer only while the contact form is hidden (the form already sends to this inbox)
       directEmail = direct.appendChild(item('mailto:' + email, MAIL, 'Email', email));
-      foot.appendChild(h('li', {}, [h('a', { href: 'mailto:' + email, text: email })]));
+      footEmail = foot.appendChild(h('li', {}, [h('a', { href: 'mailto:' + email, text: email })]));
     }
     phones.forEach(function (p) {
       direct.appendChild(item(tel(p.number), PHONE, p.label || 'Call us', p.number));
@@ -1375,8 +1376,8 @@
 
     // ---- contact form ----
     var form = $('contact-form'), status = $('form-status'), send = $('send'), wrap = $('form-wrap');
-    // the email address stays in the footer; in "Reach the studio" the form takes its place
-    function showForm() { wrap.hidden = false; if (directEmail) directEmail.hidden = true; }
+    // while the form shows, it takes the place of the email address (in "Reach the studio" and the footer)
+    function showForm() { wrap.hidden = false; if (directEmail) directEmail.hidden = true; if (footEmail) footEmail.hidden = true; }
     // On the live site, keep the form hidden until this site's email sending is set up in Vercel,
     // so visitors never fill in a form that can't send. Email and phone links still show.
     if (LIVE && val(C.FORM_ENDPOINT) === '/api/contact') {
