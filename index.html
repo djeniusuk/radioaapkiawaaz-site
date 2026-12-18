@@ -963,8 +963,10 @@
         h('span', {}, [h('small', { text: small }), text])
       ])]);
     }
+    var directEmail = null;
     if (email) {
-      direct.appendChild(item('mailto:' + email, MAIL, 'Email', email));
+      // in "Reach the studio" only while the contact form is hidden (the form already sends to this inbox)
+      directEmail = direct.appendChild(item('mailto:' + email, MAIL, 'Email', email));
       foot.appendChild(h('li', {}, [h('a', { href: 'mailto:' + email, text: email })]));
     }
     phones.forEach(function (p) {
@@ -1368,15 +1370,17 @@
 
     // ---- contact form ----
     var form = $('contact-form'), status = $('form-status'), send = $('send'), wrap = $('form-wrap');
+    // the email address stays in the footer; in "Reach the studio" the form takes its place
+    function showForm() { wrap.hidden = false; if (directEmail) directEmail.hidden = true; }
     // On the live site, keep the form hidden until this site's email sending is set up in Vercel,
     // so visitors never fill in a form that can't send. Email and phone links still show.
     if (LIVE && val(C.FORM_ENDPOINT) === '/api/contact') {
       wrap.hidden = true;
       fetch('/api/contact', { headers: { Accept: 'application/json' }, cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : {}; })
-        .then(function (d) { if (d && d.ready === true) wrap.hidden = false; })
+        .then(function (d) { if (d && d.ready === true) showForm(); })
         .catch(function () {});
-    }
+    } else showForm();
     var opened = Date.now(), tried = false;
     var ORDER = ['name', 'email', 'phone', 'subject', 'message'];
     var F = {}; ORDER.forEach(function (n) { F[n] = form.elements[n]; });
