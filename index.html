@@ -68,6 +68,43 @@
   @keyframes driftB { to { transform: translate(-30vw, -24vh) scale(1.2); } }
   @keyframes driftC { from { transform: translate(-25vw, 10vh) scale(.8); } to { transform: translate(20vw, -20vh) scale(1.25); } }
   @keyframes driftD { to { transform: translate(-35vw, 40vh) scale(.9); } }
+  /* the lights answer the scroll (prototype: ?scroll=0..3 on preview links). --p is how far down the page you are (0 to 1),
+     --v is how fast you're scrolling (0 to 1). translate/scale stack on top of the slow drift above. */
+  .bg { --p: 0; --v: 0; }
+  /* 1 Travel: the lights glide across as you scroll, so red and green trade places by the bottom */
+  [data-scroll="1"] .bg i:nth-child(1) { translate: calc(var(--p) * 48vw) calc(var(--p) * 72vh); }
+  [data-scroll="1"] .bg i:nth-child(2) { translate: calc(var(--p) * -52vw) calc(var(--p) * -68vh); }
+  [data-scroll="1"] .bg i:nth-child(3) { translate: calc(var(--p) * 28vw) calc(var(--p) * -45vh); scale: calc(1 + var(--p) * .45); }
+  [data-scroll="1"] .bg i:nth-child(4) { translate: calc(var(--p) * -30vw) calc(var(--p) * 60vh); scale: calc(1 + var(--p) * .3); }
+  /* 2 Scenes: each section has its own lighting, and the lights sweep into place as it arrives */
+  [data-scroll="2"] .bg i { transition: translate 1.8s cubic-bezier(.45,0,.2,1), scale 1.8s cubic-bezier(.45,0,.2,1), opacity 1.8s ease; }
+  [data-scroll="2"] .bg[data-scene="schedule"] i:nth-child(1) { translate: 62vw 4vh; }
+  [data-scroll="2"] .bg[data-scene="schedule"] i:nth-child(2) { translate: -58vw -6vh; }
+  [data-scroll="2"] .bg[data-scene="schedule"] i:nth-child(3) { translate: -20vw 25vh; scale: .8; }
+  [data-scroll="2"] .bg[data-scene="languages"] i:nth-child(1) { translate: 8vw 75vh; scale: 1.1; }
+  [data-scroll="2"] .bg[data-scene="languages"] i:nth-child(2) { translate: -12vw -72vh; scale: 1.1; }
+  [data-scroll="2"] .bg[data-scene="languages"] i:nth-child(3) { translate: 25vw -30vh; scale: 1.3; }
+  [data-scroll="2"] .bg[data-scene="languages"] i:nth-child(4) { translate: -55vw 55vh; }
+  [data-scroll="2"] .bg[data-scene="awards"] i:nth-child(1) { translate: 38vw 42vh; scale: .85; }
+  [data-scroll="2"] .bg[data-scene="awards"] i:nth-child(2) { translate: -42vw -38vh; scale: .85; }
+  [data-scroll="2"] .bg[data-scene="awards"] i:nth-child(3) { translate: -8vw -12vh; scale: 1.6; }
+  [data-scroll="2"] .bg[data-scene="awards"] i:nth-child(4) { translate: -30vw 30vh; scale: 1.3; }
+  [data-scroll="2"] .bg[data-scene="contact"] i:nth-child(1) { translate: -6vw -4vh; scale: .7; }
+  [data-scroll="2"] .bg[data-scene="contact"] i:nth-child(2) { translate: -30vw -42vh; scale: 1.35; }
+  [data-scroll="2"] .bg[data-scene="contact"] i:nth-child(3) { translate: 20vw 30vh; scale: .7; }
+  [data-scroll="2"] .bg[data-scene="contact"] i:nth-child(4) { translate: -25vw 55vh; scale: 1.5; }
+  /* 3 Orbit: the lights circle as you scroll, and swell brighter the faster you go */
+  [data-scroll="3"] .bg { opacity: calc(.8 + var(--v) * .2); }
+  [data-scroll="3"] .bg i:nth-child(1) { translate: calc((cos(var(--p) * 1turn) - 1) * -32vw) calc(sin(var(--p) * 1turn) * 38vh); scale: calc(1 + var(--v) * .5); }
+  [data-scroll="3"] .bg i:nth-child(2) { translate: calc((cos(var(--p) * 1turn) - 1) * 32vw) calc(sin(var(--p) * 1turn) * -38vh); scale: calc(1 + var(--v) * .5); }
+  [data-scroll="3"] .bg i:nth-child(3) { translate: calc(sin(var(--p) * 1.5turn) * 30vw) calc((cos(var(--p) * 1.5turn) - 1) * 25vh); scale: calc(1 + var(--v) * .8); }
+  [data-scroll="3"] .bg i:nth-child(4) { translate: calc(sin(var(--p) * 1.5turn) * -30vw) calc((cos(var(--p) * 1.5turn) - 1) * -25vh); scale: calc(1 + var(--v) * .8); }
+  /* preview-only switcher for trying the options */
+  .fx-pick { position: fixed; z-index: 30; bottom: calc(76px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .25rem; padding: .3rem .35rem .3rem .8rem; border: 1px solid var(--rule); border-radius: 999px; background: rgba(16,16,20,.85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.5); font: 800 .62rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .fx-pick[hidden] { display: none; }
+  .fx-pick a { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 .4rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .78rem; }
+  .fx-pick a:hover { color: var(--text); background: rgba(255,255,255,.08); }
+  .fx-pick a[aria-current] { color: var(--void); background: var(--text); }
   /* each section sits on its own frosted grey card, so the moving lights glow around the words, not behind them */
   .more .sec {
     margin-block: clamp(1rem, 3vw, 1.75rem); padding-inline: clamp(1.1rem, 4vw, 3rem);
@@ -163,6 +200,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .logo, .bg i, .listen .ico { animation: none !important; }
+    .bg, .bg i { translate: none !important; scale: none !important; opacity: 1 !important; }
   }
 
   /* ---------- added: nav, schedule, languages, contact, footer ---------- */
@@ -602,6 +640,10 @@
   </form>
 </dialog>
 
+<nav class="fx-pick" id="fx-pick" aria-label="Scroll effect options (preview only)" hidden>Scroll
+  <a href="?scroll=0">0</a><a href="?scroll=1">1</a><a href="?scroll=2">2</a><a href="?scroll=3">3</a>
+</nav>
+
 <!-- mini player: appears once the main Listen Live button scrolls out of view -->
 <div class="mini" id="mini">
   <button class="mini-btn" id="mini-btn" type="button" aria-pressed="false" aria-label="Listen live">
@@ -792,6 +834,50 @@
     size();
     window.addEventListener('resize', size);
     if (still) { for (var k = 0; k < 60; k++) draw(1200 + k * 16); } else requestAnimationFrame(draw);
+  })();
+
+  // The background lights answer the scroll: --p = how far down the page, --v = how fast you're scrolling
+  (function () {
+    var root = document.documentElement, bg = document.querySelector('.bg');
+    var live = /(^|\.)radioaapkiawaaz\.co\.uk$/.test(location.hostname);
+    var mode = '1', m = /[?&]scroll=([0-3])\b/.exec(location.search);
+    if (m && !live) mode = m[1];
+    root.setAttribute('data-scroll', mode);
+    if (!live) {
+      var pick = document.getElementById('fx-pick');
+      pick.querySelectorAll('a').forEach(function (a) {
+        a.setAttribute('aria-label', 'Option ' + a.textContent + (a.textContent === '0' ? ', no scroll effect' : ''));
+        if (a.textContent === mode) a.setAttribute('aria-current', 'true');
+      });
+      pick.hidden = false;
+    }
+    if (!bg || mode === '0' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    if (mode === '2') {
+      // whichever section crosses the middle of the screen sets the lighting
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) bg.setAttribute('data-scene', e.target.id); });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      ['top', 'schedule', 'languages', 'awards', 'contact'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+      return;
+    }
+
+    var lastY = scrollY, lastT = 0, v = 0, ticking = false;
+    function frame(t) {
+      var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      var y = scrollY, dt = lastT ? Math.max(8, t - lastT) : 16;
+      var speed = Math.abs(y - lastY) / dt * 1000;           // px per second
+      v += (Math.min(1, speed / 2600) - v) * (speed > v * 2600 ? .25 : .06); // quick to swell, slow to settle
+      lastY = y; lastT = t;
+      bg.style.setProperty('--p', Math.min(1, Math.max(0, y / max)).toFixed(4));
+      bg.style.setProperty('--v', v.toFixed(3));
+      if (v > .003) requestAnimationFrame(frame); else { v = 0; bg.style.setProperty('--v', '0'); ticking = false; lastT = 0; }
+    }
+    function kick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    kick();
   })();
 
   // Contact details, socials, languages, schedule and contact form (all driven by SITE_CONFIG)
