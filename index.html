@@ -28,14 +28,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hind:wght@400;500&family=JetBrains+Mono:wght@500;800&display=swap">
-<script>
-  /* backdrop layer: 2 is the default. Preview links can try the others with ?veil=0..4 (0 = no layer, as now). */
-  (function (d) {
-    var v = '2', m = /[?&]veil=([0-4])\b/.exec(location.search);
-    if (m && !/(^|\.)radioaapkiawaaz\.co\.uk$/.test(location.hostname)) v = m[1];
-    d.setAttribute('data-veil', v);
-  })(document.documentElement);
-</script>
 <style>
   /* Layout: a dark broadcast control room. Status bar, logo over a live spectrum, one big line. Deliberately single dark look. */
   :root {
@@ -76,31 +68,14 @@
   @keyframes driftB { to { transform: translate(-30vw, -24vh) scale(1.2); } }
   @keyframes driftC { from { transform: translate(-25vw, 10vh) scale(.8); } to { transform: translate(20vw, -20vh) scale(1.25); } }
   @keyframes driftD { to { transform: translate(-35vw, 40vh) scale(.9); } }
-  /* grey layer between the moving lights and the page, so the colour sits behind the words, not on them */
-  .veil { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: none; }
-  [data-veil="1"] .veil { display: block; background: rgba(30,30,34,.58); }
-  [data-veil="2"] .veil { display: block; background: rgba(44,44,50,.46); -webkit-backdrop-filter: blur(12px) saturate(.85); backdrop-filter: blur(12px) saturate(.85); }
-  [data-veil="3"] .veil {
-    display: block; -webkit-backdrop-filter: blur(32px) saturate(.6); backdrop-filter: blur(32px) saturate(.6);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), rgba(88,88,96,.26);
-  }
-  /* 4: no full-screen layer. Each section sits on its own frosted grey card and the lights stay bright around them */
-  [data-veil="4"] .more .sec {
+  /* each section sits on its own frosted grey card, so the moving lights glow around the words, not behind them */
+  .more .sec {
     margin-block: clamp(1rem, 3vw, 1.75rem); padding-inline: clamp(1.1rem, 4vw, 3rem);
     border: 1px solid var(--rule); border-radius: clamp(16px, 2.5vw, 24px);
     background: rgba(38,38,44,.55); -webkit-backdrop-filter: blur(16px) saturate(.85); backdrop-filter: blur(16px) saturate(.85);
   }
-  [data-veil="4"] .more .sec .days, [data-veil="4"] .more .sec .filters { margin-inline: calc(-1 * clamp(1.1rem, 4vw, 3rem)); padding-inline: clamp(1.1rem, 4vw, 3rem); }
-  @media (prefers-reduced-transparency: reduce) {
-    [data-veil] .veil, [data-veil="4"] .more .sec { -webkit-backdrop-filter: none; backdrop-filter: none; }
-    [data-veil="2"] .veil, [data-veil="3"] .veil { background: rgba(36,36,40,.72); }
-  }
-  /* preview-only switcher for trying the backdrop options */
-  .veil-pick { position: fixed; z-index: 30; bottom: calc(76px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: .25rem; padding: .3rem .35rem .3rem .8rem; border: 1px solid var(--rule); border-radius: 999px; background: rgba(16,16,20,.85); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.5); font: 800 .62rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .veil-pick[hidden] { display: none; }
-  .veil-pick a { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 .4rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-size: .78rem; }
-  .veil-pick a:hover { color: var(--text); background: rgba(255,255,255,.08); }
-  .veil-pick a[aria-current] { color: var(--void); background: var(--text); }
+  .more .sec .days, .more .sec .filters { margin-inline: calc(-1 * clamp(1.1rem, 4vw, 3rem)); padding-inline: clamp(1.1rem, 4vw, 3rem); }
+  @media (prefers-reduced-transparency: reduce) { .more .sec { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(30,30,35,.9); } }
   body::after {
     content: "";
     position: fixed; inset: 0;
@@ -344,7 +319,7 @@
       margin-inline: calc(-1 * clamp(16px, 4vw, 40px)); padding: 0 clamp(16px, 4vw, 40px) .25rem; scroll-padding-inline: clamp(16px, 4vw, 40px); }
     .awards::-webkit-scrollbar { display: none; }
     .award { scroll-snap-align: start; }
-    [data-veil="4"] .more .sec .awards { margin-inline: calc(-1 * clamp(1.1rem, 4vw, 3rem)); padding-inline: clamp(1.1rem, 4vw, 3rem); scroll-padding-inline: clamp(1.1rem, 4vw, 3rem); }
+    .more .sec .awards { margin-inline: calc(-1 * clamp(1.1rem, 4vw, 3rem)); padding-inline: clamp(1.1rem, 4vw, 3rem); scroll-padding-inline: clamp(1.1rem, 4vw, 3rem); }
   }
   .award-dlg { width: min(calc(100% - 24px), 60rem); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--rule); border-radius: 18px; background: #121216; color: var(--text); box-shadow: 0 1.5rem 4rem rgba(0,0,0,.6); overflow: auto; }
   .award-dlg::backdrop { background: rgba(0,0,0,.75); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
@@ -467,7 +442,6 @@
 <body>
 <div class="wrap" id="top">
   <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <div class="veil" aria-hidden="true"></div>
   <header class="bar">
     <nav class="nav" aria-label="Main">
       <a href="#schedule">Schedule</a>
@@ -627,10 +601,6 @@
     <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </form>
 </dialog>
-
-<nav class="veil-pick" id="veil-pick" aria-label="Backdrop options (preview only)" hidden>Backdrop
-  <a href="?veil=0">0</a><a href="?veil=1">1</a><a href="?veil=2">2</a><a href="?veil=3">3</a><a href="?veil=4">4</a>
-</nav>
 
 <!-- mini player: appears once the main Listen Live button scrolls out of view -->
 <div class="mini" id="mini">
@@ -938,17 +908,6 @@
     if (!awardList.children.length) {
       $('awards').hidden = true;
       var awardsNav = document.querySelector('.nav a[href="#awards"]'); if (awardsNav) awardsNav.remove();
-    }
-
-    // ---- backdrop options switcher (preview links only, never on the live site) ----
-    if (!LIVE) {
-      var pick = $('veil-pick'), cur = document.documentElement.getAttribute('data-veil');
-      pick.querySelectorAll('a').forEach(function (a) {
-        a.setAttribute('aria-label', 'Option ' + a.textContent + (a.textContent === '0' ? ', no layer' : ''));
-        if (a.textContent === cur) a.setAttribute('aria-current', 'true');
-        a.href = '?veil=' + a.textContent + location.hash;
-      });
-      pick.hidden = false;
     }
 
     // ---- station details for search engines (Google reads this; built from the settings above) ----
