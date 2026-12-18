@@ -68,6 +68,14 @@
   @keyframes driftB { to { transform: translate(-30vw, -24vh) scale(1.2); } }
   @keyframes driftC { from { transform: translate(-25vw, 10vh) scale(.8); } to { transform: translate(20vw, -20vh) scale(1.25); } }
   @keyframes driftD { to { transform: translate(-35vw, 40vh) scale(.9); } }
+  /* each section sits on its own frosted grey card, so the moving lights glow around the words, not behind them */
+  .more .sec {
+    margin-block: clamp(1rem, 3vw, 1.75rem); padding-inline: clamp(1.1rem, 4vw, 3rem);
+    border: 1px solid var(--rule); border-radius: clamp(16px, 2.5vw, 24px);
+    background: rgba(38,38,44,.55); -webkit-backdrop-filter: blur(16px) saturate(.85); backdrop-filter: blur(16px) saturate(.85);
+  }
+  .more .sec .days, .more .sec .filters { margin-inline: calc(-1 * clamp(1.1rem, 4vw, 3rem)); padding-inline: clamp(1.1rem, 4vw, 3rem); }
+  @media (prefers-reduced-transparency: reduce) { .more .sec { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(30,30,35,.9); } }
   body::after {
     content: "";
     position: fixed; inset: 0;
@@ -293,6 +301,33 @@
   /* native scripts use the phone's own fonts (Noto, Kohinoor, Segoe), which skips a 70 KB Devanagari web font */
   .tags .native { font: 500 1.05rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
 
+  /* awards */
+  .awards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: clamp(1rem, 2.5vw, 1.5rem); margin: 2rem 0 0; padding: 0; }
+  .award > a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--rule); border-radius: 16px; background: var(--panel); color: inherit; text-decoration: none; overflow: hidden; transition: border-color .2s, background .2s; }
+  .award > a:hover { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.07); }
+  .award > a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .award .frame { position: relative; aspect-ratio: 4 / 3; background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent); }
+  .award .frame img { position: absolute; inset: 1rem; width: calc(100% - 2rem); height: calc(100% - 2rem); object-fit: contain; filter: drop-shadow(0 .6rem 1.2rem rgba(0,0,0,.55)); transition: transform .3s ease; }
+  @media (prefers-reduced-motion: no-preference) { .award > a:hover .frame img { transform: scale(1.03); } }
+  .award .cap { display: grid; gap: .35rem; padding: 1rem 1.15rem 1.2rem; border-top: 1px solid var(--rule); }
+  .award .yr { font: 800 .68rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+  .award .ttl { font: 800 1rem/1.2 var(--display); font-variation-settings: "wdth" 112; letter-spacing: .03em; text-transform: uppercase; }
+  .award .what { font-size: .93rem; line-height: 1.45; color: var(--muted); }
+  /* phones: one swipeable row instead of four tall cards */
+  @media (max-width: 599px) {
+    .awards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+      margin-inline: calc(-1 * clamp(16px, 4vw, 40px)); padding: 0 clamp(16px, 4vw, 40px) .25rem; scroll-padding-inline: clamp(16px, 4vw, 40px); }
+    .awards::-webkit-scrollbar { display: none; }
+    .award { scroll-snap-align: start; }
+    .more .sec .awards { margin-inline: calc(-1 * clamp(1.1rem, 4vw, 3rem)); padding-inline: clamp(1.1rem, 4vw, 3rem); scroll-padding-inline: clamp(1.1rem, 4vw, 3rem); }
+  }
+  .award-dlg { width: min(calc(100% - 24px), 60rem); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--rule); border-radius: 18px; background: #121216; color: var(--text); box-shadow: 0 1.5rem 4rem rgba(0,0,0,.6); overflow: auto; }
+  .award-dlg::backdrop { background: rgba(0,0,0,.75); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .award-dlg img { display: block; width: 100%; height: auto; max-height: calc(100vh - 9rem); max-height: calc(100svh - 9rem); object-fit: contain; background: #0c0c0f; }
+  .award-dlg p { margin: 0; padding: .9rem 3.75rem 1rem 1.15rem; color: var(--muted); font-size: .95rem; line-height: 1.4; }
+  .award-dlg p b { color: var(--text); font-weight: 500; }
+  .award-dlg .r-close { top: auto; bottom: .35rem; right: .35rem; }
+
   /* contact */
   .contact-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: 2.25rem; }
   @media (min-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
@@ -411,6 +446,7 @@
     <nav class="nav" aria-label="Main">
       <a href="#schedule">Schedule</a>
       <a href="#languages">Languages</a>
+      <a href="#awards">Awards</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -456,6 +492,12 @@
   <section class="sec" id="languages" aria-labelledby="languages-h">
     <h2 id="languages-h">One station, <em>many voices</em></h2>
     <ul class="tags" id="lang-tags"></ul>
+  </section>
+
+  <section class="sec" id="awards" aria-labelledby="awards-h">
+    <h2 id="awards-h">Recognised by <em>our community</em></h2>
+    <p class="sub">Certificates of thanks from the charities, broadcasters and events we've supported. Tap one to see it full size.</p>
+    <ul class="awards" id="award-list"></ul>
   </section>
 
   <section class="sec" id="contact" aria-labelledby="contact-h">
@@ -552,6 +594,14 @@
   </form>
 </dialog>
 
+<dialog class="remind-dlg award-dlg" id="award-dlg" aria-label="Certificate">
+  <form method="dialog">
+    <img id="award-img" src="data:," alt="">
+    <p id="award-cap"></p>
+    <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+</dialog>
+
 <!-- mini player: appears once the main Listen Live button scrolls out of view -->
 <div class="mini" id="mini">
   <button class="mini-btn" id="mini-btn" type="button" aria-pressed="false" aria-label="Listen live">
@@ -615,7 +665,21 @@
       { name: 'English' },
       { name: 'Urdu',    native: 'اردو',   lang: 'ur', dir: 'rtl' },
       { name: 'Punjabi' },
-      { name: 'Hindi',   native: 'हिन्दी', lang: 'hi' }
+      { name: 'Hindi',   native: 'हिन्दी', lang: 'hi' },
+      { name: 'Bulgarian', native: 'Български', lang: 'bg' }
+    ],
+
+    // Awards and thank-you certificates, newest first. Each picture lives in the awards folder;
+    // w and h are its size in pixels. Remove them all ([]) to hide the section and its menu link.
+    AWARDS: [
+      { year: '2026', title: 'Pak Watan TV', what: 'Certificate thanking Radio Aapki Awaaz for its support, 25 September 2026.',
+        image: 'awards/pak-watan-tv-2026.webp', w: 800, h: 596 },
+      { year: '2026', title: 'Melody Masters International', what: 'Certificate of Appreciation for supporting Melody Masters International CIC.',
+        image: 'awards/melody-masters-2026.webp', w: 900, h: 611 },
+      { year: '2023', title: 'Nusrat Fateh Ali Khan Tribute Concert', what: 'Presented to broadcaster Ikram Mirza for taking part in the tribute concert.',
+        image: 'awards/nusrat-tribute-2023.webp', w: 900, h: 635 },
+      { year: '2020', title: 'Minhaj Welfare Foundation', what: 'Certificate of Appreciation to Ikram Mirza for supporting the Qurbani Campaign 2020.',
+        image: 'awards/minhaj-welfare-2020.webp', w: 610, h: 900 }
     ],
 
     // Weekly programme schedule. Times are UK local time (24h), so they stay right through GMT/BST.
@@ -814,6 +878,38 @@
     });
     if (!tags.children.length) $('languages').hidden = true;
 
+    // ---- awards ----
+    var awardList = $('award-list'), awardDlg = $('award-dlg');
+    (C.AWARDS || []).forEach(function (a) {
+      if (!val(a.image) || !val(a.title)) return;
+      var alt = 'Certificate from ' + a.title + (a.year ? ', ' + a.year : '');
+      var link = h('a', { href: a.image, target: '_blank', rel: 'noopener', 'aria-label': a.title + (a.year ? ', ' + a.year : '') + ': view certificate full size' }, [
+        h('span', { class: 'frame' }, [h('img', { src: a.image, alt: alt, width: a.w || null, height: a.h || null, loading: 'lazy', decoding: 'async' })]),
+        h('span', { class: 'cap' }, [
+          a.year ? h('span', { class: 'yr', text: a.year }) : null,
+          h('span', { class: 'ttl', text: a.title }),
+          a.what ? h('span', { class: 'what', text: a.what }) : null
+        ])
+      ]);
+      // open the certificate on the page (keeps the stream playing); falls back to the picture in a new tab
+      if (awardDlg && typeof awardDlg.showModal === 'function') link.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        var img = $('award-img');
+        img.src = a.image; img.alt = alt; img.width = a.w || 0; img.height = a.h || 0;
+        var cap = $('award-cap'); cap.textContent = '';
+        cap.appendChild(h('b', { text: a.title + (a.year ? ' (' + a.year + ')' : '') }));
+        if (a.what) cap.appendChild(document.createTextNode('. ' + a.what.replace(/\.$/, '') + '.'));
+        awardDlg.showModal();
+      });
+      awardList.appendChild(h('li', { class: 'award' }, [link]));
+    });
+    if (awardDlg) awardDlg.addEventListener('click', function (e) { if (e.target === awardDlg) awardDlg.close(); });
+    if (!awardList.children.length) {
+      $('awards').hidden = true;
+      var awardsNav = document.querySelector('.nav a[href="#awards"]'); if (awardsNav) awardsNav.remove();
+    }
+
     // ---- station details for search engines (Google reads this; built from the settings above) ----
     (function () {
       var SITE = 'https://radioaapkiawaaz.co.uk/';
@@ -841,6 +937,8 @@
         });
       }
       if (sameAs.length) data.sameAs = sameAs;
+      var awards = (C.AWARDS || []).filter(function (a) { return val(a.title) && val(a.image); }).map(function (a) { return a.title + (a.year ? ' (' + a.year + ')' : ''); });
+      if (awards.length) data.award = awards;
       document.head.appendChild(h('script', { type: 'application/ld+json', text: JSON.stringify(data) }));
     })();
 
