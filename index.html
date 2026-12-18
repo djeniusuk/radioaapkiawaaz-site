@@ -296,6 +296,7 @@
   /* contact */
   .contact-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: 2.25rem; }
   @media (min-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
+  @media (min-width: 900px) { .contact-grid:has(> #form-wrap[hidden]) { grid-template-columns: minmax(0, 1fr); max-width: 40rem; } }
   .form { display: grid; gap: 1.15rem; position: relative; }
   .row2 { display: grid; gap: 1.15rem; }
   @media (min-width: 600px) { .row2 { grid-template-columns: 1fr 1fr; } }
@@ -381,7 +382,7 @@
 
   /* footer */
   .site-foot { display: grid; gap: 1.5rem; padding-block: 2.5rem calc(6.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
-  @media (min-width: 800px) { .site-foot { grid-template-columns: 1fr auto; align-items: center; } .legal { grid-column: 1 / -1; } }
+  @media (min-width: 800px) { .site-foot { grid-template-columns: 1fr auto; align-items: center; } .foot-end { grid-column: 1 / -1; } }
   .foot-brand { margin: 0 0 .75rem; }
   .foot-brand strong { display: block; font: 800 1rem/1.2 var(--display); font-variation-settings: "wdth" 125; letter-spacing: -.01em; text-transform: uppercase; }
   .foot-brand span { color: var(--muted); font-size: .95rem; }
@@ -397,6 +398,8 @@
   .install-hint { max-width: 26rem; margin: .75rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
   .install-hint strong { color: var(--text); font-weight: 500; }
   .install-hint svg { width: 1.1em; height: 1.1em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+  .foot-logo { display: block; width: clamp(120px, 30vw, 150px); height: auto; }
   .legal { margin: 0; font: 500 .7rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 </style>
 
@@ -530,7 +533,10 @@
     </div>
   </div>
   <ul class="socials" id="socials-foot" aria-label="Radio Aapki Awaaz on social media"></ul>
-  <p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz</p>
+  <div class="foot-end">
+    <p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz</p>
+    <img class="foot-logo" src="sq-digital-media.webp" width="480" height="313" alt="SQ Digital Media" loading="lazy" decoding="async">
+  </div>
 </footer>
 
 <dialog class="remind-dlg" id="remind-dlg" aria-labelledby="remind-h">
@@ -563,9 +569,8 @@
   /* =====================================================================
      SITE SETTINGS: edit this block only.
 
-     Placeholders: any value containing REPLACE shows on preview links so
-     you can see the layout, but is hidden automatically on the live site
-     (radioaapkiawaaz.co.uk). Set a value to '' to hide it everywhere.
+     Anything left blank ('') is simply not shown. (A value containing
+     REPLACE would show on preview links only, never on the live site.)
      ===================================================================== */
   window.SITE_CONFIG = {
 
@@ -580,11 +585,13 @@
 
     // WhatsApp studio line for live requests and dedications (opens a chat).
     // Digits with country code, no + or spaces, e.g. '447700900123'.
-    WHATSAPP_NUMBER: '447700900000 REPLACE',
+    WHATSAPP_NUMBER: '',
 
     // Where the contact form sends to.
     //  '/api/contact' = this site's own Vercel function (api/contact.js), which emails CONTACT_TO
     //                   via Resend. Set RESEND_API_KEY, CONTACT_TO and CONTACT_FROM in Vercel.
+    //                   Until those are set, the live site hides the form and shows only the
+    //                   email and phone numbers; the form appears by itself once they are set.
     //  A Formspree form URL (https://formspree.io/f/xxxxxxx) also works if you'd rather use that.
     FORM_ENDPOINT: '/api/contact',
 
@@ -594,11 +601,11 @@
     // Social profiles. Leave any blank ('') to hide that icon.
     SOCIAL_LINKS: {
       facebook:  'https://www.facebook.com/0vasilicaIkramFirdous',
-      instagram: 'https://www.instagram.com/REPLACE',
-      youtube:   'https://www.youtube.com/@REPLACE',
-      tiktok:    'https://www.tiktok.com/@REPLACE',
-      x:         'https://x.com/REPLACE',
-      whatsapp:  'https://whatsapp.com/channel/REPLACE'   // a WhatsApp Channel (one-way updates); the chat number goes in WHATSAPP_NUMBER
+      instagram: '',   // e.g. 'https://www.instagram.com/yourname'
+      youtube:   '',   // e.g. 'https://www.youtube.com/@yourname'
+      tiktok:    '',   // e.g. 'https://www.tiktok.com/@yourname'
+      x:         '',   // e.g. 'https://x.com/yourname'
+      whatsapp:  ''    // a WhatsApp Channel link (one-way updates); the chat number goes in WHATSAPP_NUMBER
     },
 
     // Broadcast languages, shown as tags. `native` is optional (the name in its own script).
@@ -614,7 +621,10 @@
     // Weekly programme schedule. Times are UK local time (24h), so they stay right through GMT/BST.
     // day: 'Mon'..'Sun', a range like 'Mon-Fri', 'Daily', or a list like ['Sat', 'Sun'].
     // A show that ends after midnight is fine, e.g. start '22:00', end '01:00'.
-    SAMPLE_SCHEDULE: true,   // shows a "sample line-up" note; set to false once the real schedule is in
+    // While SAMPLE_SCHEDULE is true the shows below are made up: the live site hides the whole
+    // schedule (and its menu link), and preview links show it with a "sample line-up" note.
+    // Put the real shows in and set it to false to switch the schedule on.
+    SAMPLE_SCHEDULE: true,
     SCHEDULE: [
       { day: 'Mon-Fri', start: '07:00', end: '10:00', show: 'Breakfast Show',        presenter: 'Presenter TBC', language: 'English & Urdu' },
       { day: 'Mon-Fri', start: '10:00', end: '13:00', show: 'Mid-Morning Mehfil',    presenter: 'Presenter TBC', language: 'Hindi & Urdu' },
@@ -835,6 +845,13 @@
     })();
 
     // ---- schedule (UK time) ----
+    // the made-up sample line-up never appears on the live site: hide the section and its menu link
+    var hideSchedule = !!(C.SAMPLE_SCHEDULE && LIVE);
+    if (hideSchedule) {
+      $('schedule').hidden = true;
+      var navLink = document.querySelector('.nav a[href="#schedule"]');
+      if (navLink) navLink.remove();
+    }
     var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     var FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
     function days(d) {
@@ -1047,7 +1064,7 @@
       });
       $('filter-status').textContent = lang ? 'Showing ' + lang + ' shows only.' : 'Showing all shows.';
     }
-    if (langs.length > 1) {
+    if (langs.length > 1 && !hideSchedule) {
       [''].concat(langs).forEach(function (n) {
         var b = h('button', { type: 'button', 'aria-pressed': n ? 'false' : 'true', text: n || 'All' });
         b.addEventListener('click', function () { setFilter(n); });
@@ -1068,6 +1085,15 @@
 
     // ---- contact form ----
     var form = $('contact-form'), status = $('form-status'), send = $('send'), wrap = $('form-wrap');
+    // On the live site, keep the form hidden until this site's email sending is set up in Vercel,
+    // so visitors never fill in a form that can't send. Email and phone links still show.
+    if (LIVE && val(C.FORM_ENDPOINT) === '/api/contact') {
+      wrap.hidden = true;
+      fetch('/api/contact', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (d) { if (d && d.ready === true) wrap.hidden = false; })
+        .catch(function () {});
+    }
     var opened = Date.now(), tried = false;
     var ORDER = ['name', 'email', 'phone', 'subject', 'message'];
     var F = {}; ORDER.forEach(function (n) { F[n] = form.elements[n]; });

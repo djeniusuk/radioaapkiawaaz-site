@@ -20,8 +20,15 @@ function oneLine(v) {
 }
 
 module.exports = async function handler(req, res) {
+  // GET tells the page whether email sending is set up, so it can hide the form until it is.
+  // It only says yes or no; it never reveals the settings themselves.
+  if (req.method === 'GET') {
+    res.setHeader('Cache-Control', 'no-store');
+    const ready = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO && process.env.CONTACT_FROM);
+    return res.status(200).json({ ok: true, ready });
+  }
   if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
+    res.setHeader('Allow', 'GET, POST');
     return res.status(405).json({ ok: false, error: 'Method not allowed.' });
   }
 
