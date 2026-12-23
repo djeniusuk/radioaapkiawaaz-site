@@ -2,7 +2,7 @@
 // Quiet until the radio plays, then it swells. Drawn, not measured from the audio.
 (function () {
   var c = document.getElementById('spectrum'), mic = document.querySelector('.mic');
-  var STYLES = ['silk', 'glow', 'dust'];
+  var STYLES = ['silk', 'glow', 'dust', 'aurora', 'ripple', 'chrome'];
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var gl = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
   if (!gl) { c.hidden = true; return; }
@@ -15,6 +15,9 @@ uniform vec2 res; uniform float mic, dpr, t, level; uniform int style;
 out vec4 o;
 const vec3 RED = vec3(1., .07, .10), GREEN = vec3(.05, .80, .30), HOT = vec3(1., .95, .92);
 float hash(vec2 q) { q = fract(q * vec2(123.34, 456.21)); q += dot(q, q + 45.32); return fract(q.x * q.y); }
+float noise(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+// what polished metal sees when it faces angle a: a bright strip light, a softer one, and the coloured lamp
+vec3 metal(float a, vec3 lamp) { return HOT * (1.5 * pow(max(0., cos(a - .75)), 60.) + .5 * pow(max(0., cos(a + .95)), 22.) + .02) + lamp * (1.1 * pow(max(0., cos(a - 1.75)), 9.) + .9 * pow(max(0., cos(a + 2.2)), 10.) + .05); }
 // loudness leaves the mic and rolls outwards, like speech: s is the distance from the mic
 float loud(float s) { float a = t - s * 1.5; return .62 + .24 * sin(a * 2.3) * sin(a * .71 + 1.) + .20 * sin(a * 4.9 + 2. * sin(a * .9)); }
 void main() {
@@ -49,6 +52,43 @@ void main() {
     float line = smoothstep(1.7 * unit, .2 * unit, d) + .55 * exp(-d * 95.);
     col = tint * (b2 * .42 + b1 * .55) + mix(tint, HOT, .7) * (line * .85 + b1 * b1 * .22);
     col *= smoothstep(0., .22, env);
+  } else if (style == 3) { // aurora: curtains of light standing on the wave
+    for (int j = 0; j < 3; j++) {
+      float f = float(j), yb = -amp * (.05 + .05 * f) + amp * .13 * sin(s * (6.5 + f * 1.7) - t * (1.1 + .25 * f) + f * 2.1 + side * .4);
+      float u = s * (7. + 3. * f) - t * (.55 + .12 * f) + f * 11. + side * 5., fold = u + 1.1 * noise(vec2(u * .6, t * .22 + f));
+      float broad = noise(vec2(fold, f * 3.)), fine = noise(vec2(fold * 7. + y * 2.5, t * .5 + f * 9.));
+      float ray = pow(broad, 1.5) * (.55 + .75 * fine);
+      float h = amp * (.10 + .34 * broad) + .004, up = y - yb;
+      float body = up > 0. ? exp(-up / h * 1.55) : exp(up / (h * .10 + .002));
+      vec3 hue = mix(tint, side < 0. ? vec3(1., .16, .42) : vec3(.05, .75, .78), clamp(up / (h * 2.2), 0., .75));
+      col += hue * body * ray * (1.25 - .2 * f) + mix(tint, HOT, .6) * exp(-abs(up) / (.006 + h * .05)) * ray * .40;
+    }
+    col *= smoothstep(0., .25, env);
+  } else if (style == 4) { // ripple: arcs that spread from the mic, like the ones round the microphone in the logo
+    float d = length(vec2(s, y * 1.08)), k = 7.2, ph = d * k - t * 1.25, id = floor(ph), f = fract(ph);
+    float loudness = .55 + .75 * hash(vec2(id, side + 3.));
+    float bend = abs(y) / mix(.15, .245, level), arc = exp(-pow(bend, 3.));
+    float near = smoothstep(.22, .36, d) * pow(max(0., 1. - e), 1.15);
+    float w = fwidth(ph), edge = smoothstep(1., 1. - 2.2 * w, f), tail = exp(-(1. - f) * 5.5), crest = exp(-(1. - f) * 34.);
+    float a = arc * near * loudness * mix(.35, 1., level);
+    col = tint * tail * edge * a * 1.5 + mix(tint, HOT, .72) * crest * edge * a * 1.5;
+    col += tint * exp(-abs(y) * 26.) * env * .16;
+  } else if (style == 5) { // chrome: ribbons of liquid metal turning over, like the mic's own
+    float glowSum = 0.;
+    for (int j = 0; j < 3; j++) {
+      float f = float(j), turn = s * (6.2 + 1.3 * f) - t * (1.15 + .2 * f) + f * 2.1 + side * .35 + .5 * sin(s * 3.1 - t * .5 + f);
+      float yc = amp * (.13 * sin(s * 7.4 - t * 1.5 + f * 1.25) + .05 * sin(s * 13. - t * 2.3 + f * 2.));
+      float half_ = amp * (.085 - .014 * f) * sin(turn), hw = abs(half_) + 1.1 * unit;
+      float rise = amp * (.962 * cos(s * 7.4 - t * 1.5 + f * 1.25) + .65 * cos(s * 13. - t * 2.3 + f * 2.)); // slope of the ribbon
+      float slope = length(vec2(1., rise)), q = (y - yc) / slope, k = clamp(q / hw, -1., 1.) * sign(half_);
+      float cover = smoothstep(hw + unit, hw - unit * .6, abs(q));
+      vec3 lamp = mix(side < 0. ? RED : GREEN, HOT, .12), m = metal(turn + k * 1.5 + rise * .7, lamp);
+      m = mix(lamp * .45 + HOT * .12, m, smoothstep(1.5, 6., hw / unit)) // seen edge on it is a plain thread, or it would sparkle
+        * mix(.55, 1.15, level) * smoothstep(0., .16, env);
+      col = mix(col, m, cover);
+      glowSum += exp(-max(0., abs(q) - hw) * 30.);
+    }
+    col += tint * glowSum * .07 * smoothstep(0., .4, env);
   } else { // dust: thousands of points of light, thickest along the wave
     float sp = 5.5 * unit; 
     for (int j = 0; j < 2; j++) {

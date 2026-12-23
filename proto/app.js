@@ -74,22 +74,22 @@ window.SITE_CONFIG = {
   // no caption (for screen readers). Past 16 pictures, the rest go behind "Show all photos".
   // Remove them all ([]) to hide the section and its menu link.
   PHOTOS: [
-    { image: 'photos/bhangra-awards-2025-a.jpg', w: 1080, h: 805, caption: 'UK Bhangra Awards 2025' },
-    { image: 'photos/bhangra-awards-2025-b.jpg', w: 1080, h: 820, caption: 'UK Bhangra Awards 2025' },
     { image: 'photos/trophy-shelf.jpg', w: 1600, h: 1200, caption: 'Trophies and certificates, including Chief Guest at the Birmingham Mega Mela 2025' },
-    { image: 'photos/portrait.jpg', w: 2048, h: 1623, caption: '', alt: 'Printed photo of a man and a woman standing side by side' },
     { image: 'photos/board-01.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: interviews with guests, a community meeting and the MMI ambassador announcement' },
-    { image: 'photos/board-02.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: award and certificate presentations' },
-    { image: 'photos/board-03.jpg', w: 1530, h: 1678, caption: '', alt: 'Photo board: nights at the Bhangra Awards and with guests' },
-    { image: 'photos/board-04.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: charity collections, studio guests and community events' },
-    { image: 'photos/board-05.jpg', w: 1451, h: 2040, caption: '', alt: 'Photo board: studio guests, presentations and street visits' },
-    { image: 'photos/board-06.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: guests in the studio' },
     { image: 'photos/board-07.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: musicians, guests and community gatherings' },
-    { image: 'photos/board-08.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: studio guests and certificates' },
-    { image: 'photos/board-09.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: dinners, awards and Melody Masters events' },
+    { image: 'photos/board-05.jpg', w: 1451, h: 2040, caption: '', alt: 'Photo board: studio guests, presentations and street visits' },
+    { image: 'photos/board-02.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: award and certificate presentations' },
     { image: 'photos/board-10.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: Bhangra Awards, MMI Awards and Melody Masters' },
+    { image: 'photos/board-12.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: interviews, awards and community events' },
+    { image: 'photos/board-04.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: charity collections, studio guests and community events' },
     { image: 'photos/board-11.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: awards, dinners and community events' },
-    { image: 'photos/board-12.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: interviews, awards and community events' }
+    { image: 'photos/board-09.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: dinners, awards and Melody Masters events' },
+    { image: 'photos/board-08.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: studio guests and certificates' },
+    { image: 'photos/board-06.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: guests in the studio' },
+    { image: 'photos/board-03.jpg', w: 1530, h: 1678, caption: '', alt: 'Photo board: nights at the Bhangra Awards and with guests' },
+    { image: 'photos/portrait.jpg', w: 2048, h: 1623, caption: '', alt: 'Printed photo of a man and a woman standing side by side' },
+    { image: 'photos/bhangra-awards-2025-b.jpg', w: 1080, h: 820, caption: 'UK Bhangra Awards 2025' },
+    { image: 'photos/bhangra-awards-2025-a.jpg', w: 1080, h: 805, caption: 'UK Bhangra Awards 2025' }
   ],
 
   // Weekly programme schedule. Times are UK local time (24h), so they stay right through GMT/BST.
