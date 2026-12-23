@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Blend look | Radio Aapki Awaaz</title>
+<meta name="description" content="Design prototype for Radio Aapki Awaaz, Birmingham.">
+<meta name="theme-color" content="#060608">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,200..900&display=swap">
+<link rel="stylesheet" href="proto/base.css">
+<style>
+/* BLEND: halfway between the live site and Studio. The live site's travelling lights, sound wave, wide headline and grey cards, around Studio's chrome microphone. */
+:root { color-scheme: dark; --bg: #060608; --ink: #f4f4f2; --soft: #adadb4; --line: rgba(255,255,255,.14); --red: #e3161d; --green: #17a447; --font: "Mona Sans", "Segoe UI", system-ui, sans-serif; --disp: var(--font); --pad: clamp(20px, 5vw, 84px); --card: clamp(22px, 4.4vw, 68px); }
+h1, h2, .done h3, .remind-dlg h3 { font-stretch: 125%; }
+
+/* the live site's red and green lights: they drift, and trade places as you scroll. Dim until the radio plays. */
+.bg { --p: 0; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; opacity: .72; transition: opacity .9s ease-out; }
+.live .bg { opacity: 1; } .tuning .bg { opacity: .45; }
+.bg i { position: absolute; border-radius: 50%; will-change: transform; background: radial-gradient(closest-side, rgb(var(--c) / var(--a)), rgb(var(--c) / calc(var(--a) * .62)) 30%, rgb(var(--c) / calc(var(--a) * .24)) 58%, rgb(var(--c) / calc(var(--a) * .06)) 80%, transparent); }
+.bg i:nth-child(1) { --c: 227 22 29; --a: .58; width: 80vmax; height: 66vmax; left: -46vmax; top: -2vmax; translate: calc(var(--p) * 60vw) calc(var(--p) * 40vh); }
+.bg i:nth-child(2) { --c: 23 164 71; --a: .5; width: 80vmax; height: 64vmax; right: -30vmax; bottom: -28vmax; translate: calc(var(--p) * -52vw) calc(var(--p) * -68vh); }
+.bg i:nth-child(3) { --c: 227 22 29; --a: .2; width: 50vmax; height: 50vmax; left: 6%; top: 52%; translate: calc(var(--p) * 28vw) calc(var(--p) * -45vh); }
+.bg i:nth-child(4) { --c: 23 164 71; --a: .26; width: 52vmax; height: 42vmax; right: -6%; top: -14vmax; translate: calc(var(--p) * -30vw) calc(var(--p) * 60vh); }
+@media (prefers-reduced-motion: no-preference) {
+  .bg i:nth-child(1) { animation: driftA 22s ease-in-out infinite alternate; }
+  .bg i:nth-child(2) { animation: driftB 26s ease-in-out infinite alternate; }
+  .bg i:nth-child(3) { animation: driftC 30s ease-in-out infinite alternate; }
+  .bg i:nth-child(4) { animation: driftD 24s ease-in-out infinite alternate; }
+  @keyframes driftA { to { transform: translate(10vw, 10vh) scale(1.12); } }
+  @keyframes driftB { to { transform: translate(-14vw, -14vh) scale(1.15); } }
+  @keyframes driftC { from { transform: translate(-10vw, 8vh) scale(.85); } to { transform: translate(16vw, -14vh) scale(1.2); } }
+  @keyframes driftD { to { transform: translate(-12vw, 22vh) scale(.92); } }
+}
+
+.hero { --mic-h: min(80svh - 44px, 1000px); position: relative; display: flex; flex-direction: column; min-height: max(640px, calc(100svh - 44px)); padding-inline: var(--pad); overflow: clip; isolation: isolate; }
+.top { display: flex; align-items: flex-start; gap: 28px; padding-top: 22px; }
+.top .logo { width: clamp(132px, 16vw, 232px); height: auto; }
+.top .menu-btn { margin-left: auto; }
+@media (min-width: 860px) { .nav.inline { display: flex; gap: clamp(16px, 2.2vw, 34px); margin-left: auto; padding-top: 6px; } }
+.nav.inline a { padding-block: 10px; text-decoration: none; font-weight: 550; color: #d6d6da; transition: color .2s; }
+.nav.inline a:hover { color: #fff; }
+.menu-btn { align-items: center; min-height: 48px; padding-inline: 20px; border: 0; border-radius: 999px; background: rgba(255,255,255,.13); font-weight: 600; }
+
+/* the microphone: four renders of the same shot, one per light. Only opacity ever animates. */
+.mic { position: absolute; z-index: -1; top: 4px; left: 50%; height: var(--mic-h); aspect-ratio: 1240 / 1520; translate: -50% 0; -webkit-mask-image: linear-gradient(#000 60%, transparent 88%); mask-image: linear-gradient(#000 60%, transparent 88%); }
+.mic span, .mic img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mic img { transition: opacity .5s ease-out; }
+.mic .r img, .mic .g img { opacity: .62; } .mic .w img { opacity: .3; }
+.tuning .mic .r img, .tuning .mic .g img { opacity: .25; } .tuning .mic .w img { opacity: .1; }
+.live .mic .r img { opacity: 1; transition: opacity .7s cubic-bezier(.22,1,.36,1); }
+.live .mic .g img { opacity: 1; transition: opacity .7s cubic-bezier(.22,1,.36,1) .18s; }
+.live .mic .w img { opacity: 1; transition: opacity 1.1s cubic-bezier(.22,1,.36,1) .42s; }
+@media (prefers-reduced-motion: no-preference) {
+  .live .mic .r { animation: breathe 2.7s ease-in-out 1.2s infinite alternate; }
+  .live .mic .g { animation: breathe 3.4s ease-in-out 1.9s infinite alternate; }
+  .live .mic .w { animation: breathe 4.6s ease-in-out 1.6s infinite alternate; }
+  @keyframes breathe { 0% { opacity: 1; } 35% { opacity: .72; } 60% { opacity: .94; } 100% { opacity: .5; } }
+}
+/* the live site's sound wave, now running out of both sides of the microphone */
+.spectrum { position: absolute; z-index: -2; left: 0; top: calc(4px + var(--mic-h) * .375); width: 100%; height: calc(var(--mic-h) * .46); translate: 0 -50%; }
+
+.pitch { display: grid; justify-items: center; margin-top: auto; padding-bottom: clamp(26px, 5svh, 56px); text-align: center; }
+h1 { font: 800 clamp(2.2rem, 5.15vw, 6.4rem)/1 var(--disp); font-stretch: 125%; letter-spacing: -.035em; text-transform: uppercase; text-shadow: 0 2px 34px rgba(6,6,8,.75); }
+h1 em { font-style: normal; color: #ff2a32; }
+.nownext { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 26px; margin-top: 16px; text-decoration: none; color: #c6c6cb; }
+.nownext b { color: var(--ink); font-weight: 650; }
+.nownext .air::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: #22c55e; vertical-align: .06em; }
+.nownext:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.listen { display: inline-flex; align-items: center; gap: 18px; margin-top: 24px; padding: 0 32px 0 0; border: 0; border-radius: 999px; background: #fff; color: #08080a; font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; transition: transform .16s ease-out; }
+.listen:active { transform: scale(.97); }
+.listen .ico { width: 62px; height: 62px; margin: 5px 0 5px 5px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: #fff; }
+.listen.on .ico { background: var(--red); }
+.also-on { margin-top: 14px; color: #c6c6cb; } .also-on b { color: var(--ink); font-weight: 650; }
+.listen-note { margin-top: 10px; color: #c6c6cb; }
+@media (max-width: 859px) {
+  .hero { --mic-h: min(136vw, 64svh); min-height: max(660px, calc(100svh - 44px)); }
+  .mic { top: 70px; -webkit-mask-image: linear-gradient(#000 52%, transparent 86%); mask-image: linear-gradient(#000 52%, transparent 86%); }
+  .spectrum { top: calc(70px + var(--mic-h) * .375); height: calc(var(--mic-h) * .3); }
+  h1 { font-size: min(9.6vw, 4.6rem); line-height: 1.02; } h1 span { display: block; }
+  .nownext { flex-direction: column; align-items: center; margin-top: 14px; }
+  .listen { margin-top: 20px; }
+}
+
+@media (min-width: 860px) and (max-width: 1180px) { /* keep the microphone clear of the menu */
+  .hero { --mic-h: min(74svh - 44px, 900px); } .mic { top: 46px; } .spectrum { top: calc(46px + var(--mic-h) * .375); }
+}
+
+/* sections take turns: a grey card like the live site, then open on the lights like Studio */
+main { display: grid; gap: clamp(56px, 8vw, 116px); padding-top: clamp(20px, 3vw, 40px); }
+.sec, .site-foot { --out: clamp(10px, 2.6vw, 40px); --pad: calc(max(var(--out), (100vw - 96rem) / 2) + var(--card)); min-width: 0; padding-inline: var(--pad); } /* open sections line up with the words inside the cards */
+.sec.card { width: min(100% - 2 * var(--out), 96rem); margin-inline: auto; padding: clamp(36px, 5.4vw, 84px) var(--card); border-radius: clamp(22px, 2.6vw, 38px); background: rgba(33,33,39,.66); --pad: var(--card); }
+@media (prefers-reduced-transparency: reduce) { .sec.card { background: #1b1b20; } }
+h2 { font: 780 clamp(1.7rem, 3.7vw, 3.6rem)/1.04 var(--disp); font-stretch: 125%; letter-spacing: -.03em; text-transform: uppercase; max-width: 17ch; }
+.sec .sub { margin-top: 16px; }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(26px, 3.2vw, 44px); }
+
+.sched { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+@media (min-width: 1000px) { .sched { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 60px; } .sched > div:first-child { position: sticky; top: 40px; align-self: start; } }
+.sample { margin-top: 14px; color: var(--soft); }
+#on-now strong { color: var(--ink); font-weight: 600; }
+.days { gap: 0; border-bottom: 1px solid var(--line); }
+.days button { flex: 1 0 auto; padding: 0 14px; min-height: 52px; color: var(--soft); font-weight: 600; }
+.days button::before { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: #fff; scale: 0 1; transition: scale .3s cubic-bezier(.22,1,.36,1); }
+.days button:hover { color: #fff; }
+.days button[aria-selected="true"] { color: #fff; } .days button[aria-selected="true"]::before { scale: 1; }
+.filters { margin-bottom: 10px; } .filters button { padding-inline: 16px; border-radius: 999px; color: var(--soft); font-weight: 500; }
+.filters button:hover { color: #fff; } .filters button[aria-pressed="true"] { background: rgba(255,255,255,.13); color: #fff; }
+.slot { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; column-gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.slot .when { grid-row: 1 / 3; color: var(--soft); }
+.slot .show { grid-column: 2; font-size: 1.4rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.slot .who { grid-column: 2; color: var(--soft); }
+.slot .slot-foot { grid-area: 1 / 3 / 3 / 4; display: flex; align-items: center; gap: 14px; color: var(--soft); }
+.slot .onair { position: absolute; left: 0; bottom: 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; }
+.slot .onair::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+.slot.now { background: linear-gradient(90deg, rgba(240,32,42,.26), rgba(240,32,42,.03) 42%, rgba(24,185,87,.03) 58%, rgba(24,185,87,.24)); margin-inline: -20px; padding: 26px 20px; border-radius: 14px; border-color: transparent; }
+.slot.now .when { align-self: start; color: #fff; } .slot.now .onair { left: 20px; bottom: 24px; } .slot.now .who, .slot.now .slot-foot { color: #d6d6da; }
+.empty { padding: 22px 0; color: var(--soft); }
+@media (max-width: 640px) { .slot { grid-template-columns: minmax(0, 1fr) auto; } .slot .when { grid-area: 1 / 1; } .slot .show { grid-area: 2 / 1; } .slot .who { grid-area: 3 / 1; } .slot .slot-foot { grid-area: 1 / 2 / 4 / 3; } .slot .lang { display: none; } .slot .onair { left: auto !important; right: 72px; top: 26px; bottom: auto !important; } .slot.now { margin-inline: -14px; padding-inline: 14px; } }
+
+.tags { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(28px, 4.6vw, 76px); margin-top: clamp(24px, 3vw, 44px); }
+.tags li { font-size: clamp(2.3rem, 6.4vw, 6.2rem); font-weight: 260; letter-spacing: -.045em; line-height: 1.24; }
+.tags a { text-decoration: none; transition: color .2s; } .tags a:hover { color: #ff4a52; } .tags li:nth-child(even) a:hover { color: #35d777; }
+.tags .native { margin-left: .28em; font: 400 .5em/1.2 system-ui, sans-serif; letter-spacing: 0; color: var(--soft); }
+
+.awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 40px); }
+.award a { display: block; text-decoration: none; }
+.award .frame { position: relative; display: flex; align-items: flex-end; justify-content: center; height: clamp(230px, 24vw, 370px); padding: 0 8% 12px; background: radial-gradient(70% 100% at 50% 0, rgba(255,255,255,.2), transparent 78%); }
+.award img { width: auto; height: auto; max-width: 100%; max-height: 76%; transition: transform .45s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: no-preference) { .award a:hover img { transform: translateY(-8px); } }
+.award .cap { display: grid; gap: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+.award .yr { color: var(--soft); } .award .ttl { font-weight: 600; font-size: 1.15rem; line-height: 1.25; letter-spacing: -.01em; } .award .what { color: var(--soft); font-size: 1rem; line-height: 1.45; }
+@media (max-width: 859px) { .awards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74vw, 300px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); } .award { scroll-snap-align: start; } }
+
+.photos { margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+.contact-grid { display: grid; gap: 56px; margin-top: clamp(32px, 4vw, 60px); }
+@media (min-width: 960px) { .contact-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 110px; } }
+.field input, .field select, .field textarea { padding: 10px 0; border: 0; border-bottom: 1px solid rgba(255,255,255,.38); background-color: transparent; transition: border-color .2s; }
+.field select option { background: #17171a; }
+.field input:hover, .field select:hover, .field textarea:hover { border-color: #fff; }
+.field :is(input, select, textarea):focus { outline: none; border-color: #fff; box-shadow: 0 1px 0 #fff; }
+.field label { color: var(--soft); font-weight: 500; }
+.field [aria-invalid="true"] { border-color: #ff6a70; } .err { color: #ff8a8f; } .hint, .privacy { color: var(--soft); }
+.send { background: #fff; color: #08080a; } .status.bad { padding: 16px 18px; border-radius: 14px; background: rgba(240,32,42,.2); }
+.done { border-radius: 20px; background: linear-gradient(120deg, rgba(24,185,87,.28), rgba(24,185,87,.06)); }
+.reach h3 { color: var(--soft); font-weight: 500; font-size: 1rem; }
+.direct { margin: 6px 0 40px; } .direct li + li { border-top: 1px solid var(--line); }
+.direct a { display: block; padding-block: 16px; font-size: clamp(1.6rem, 2.5vw, 2.3rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; transition: color .2s; }
+.direct a:hover { color: #ff4a52; } .direct .i { display: none; } .direct small { display: block; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
+.reach .socials { margin-top: 14px; }
+
+.site-foot { display: grid; gap: 36px; margin-top: clamp(64px, 9vw, 130px); padding: 44px var(--pad) calc(120px + env(safe-area-inset-bottom)); }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.site-foot .logo { width: 260px; height: auto; } .foot-logo { width: 130px; height: auto; } .legal { color: #c6c6cb; }
+.mini { border-radius: 999px; background: #f4f4f2; color: #08080a; box-shadow: 0 16px 50px rgba(0,0,0,.6); }
+.mini-btn { background: var(--green); color: #fff; } .mini.on .mini-btn { background: var(--red); }
+.menu { --menu-bg: #060608; } .menu a { font-stretch: 125%; font-weight: 750; font-size: 1.9rem; text-transform: uppercase; }
+@media (max-width: 480px) { .head { gap: 12px; } .head .arrows { gap: 6px; } }
+@media (max-width: 379px) { h2 { font-size: 1.4rem; } .head .arrow { width: 44px; height: 44px; } }
+</style>
+</head>
+<body id="top">
+<nav class="looks" aria-label="Design options"><span>Preview</span><a href="index.html">Current site</a><a href="blend.html" aria-current="page">Blend</a><a href="studio.html">Studio</a></nav>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="hero">
+  <canvas class="spectrum" id="spectrum" aria-hidden="true"></canvas>
+  <div class="mic" aria-hidden="true">
+    <img src="proto/mic-body-1100.webp" srcset="proto/mic-body-760.webp 760w, proto/mic-body-1100.webp 1100w" sizes="(max-width: 859px) min(113vw, 54svh), 60svh" width="1240" height="1520" alt="">
+    <img src="proto/mic-key-1100.webp" srcset="proto/mic-key-760.webp 760w, proto/mic-key-1100.webp 1100w" sizes="(max-width: 859px) min(113vw, 54svh), 60svh" width="1240" height="1520" alt="" fetchpriority="high">
+    <span class="r"><img src="proto/mic-red-1100.webp" srcset="proto/mic-red-760.webp 760w, proto/mic-red-1100.webp 1100w" sizes="(max-width: 859px) min(113vw, 54svh), 60svh" width="1240" height="1520" alt=""></span>
+    <span class="g"><img src="proto/mic-green-1100.webp" srcset="proto/mic-green-760.webp 760w, proto/mic-green-1100.webp 1100w" sizes="(max-width: 859px) min(113vw, 54svh), 60svh" width="1240" height="1520" alt=""></span>
+    <span class="w"><img src="proto/mic-white-1100.webp" srcset="proto/mic-white-760.webp 760w, proto/mic-white-1100.webp 1100w" sizes="(max-width: 859px) min(113vw, 54svh), 60svh" width="1240" height="1520" alt=""></span>
+  </div>
+  <div class="top"><img class="logo" src="logo-640.webp" srcset="logo-640.webp 640w, logo-800.webp 800w, logo-1100.webp 1100w" sizes="232px" width="1400" height="870" alt="Radio Aapki Awaaz, The Voice of Our Community" ><nav class="nav inline" aria-label="Main"><a href="#schedule">Schedule</a><a href="#languages">Languages</a><a href="#awards">Awards</a><a href="#photos">Photos</a><a href="#contact">Contact</a></nav><button class="menu-btn" type="button" popovertarget="menu">Menu</button><nav class="nav menu" id="menu" popover aria-label="Main"><a href="#schedule">Schedule</a><a href="#languages">Languages</a><a href="#awards">Awards</a><a href="#photos">Photos</a><a href="#contact">Contact</a><button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></nav></div>
+  <div class="pitch">
+    <h1><span>Birmingham,</span> <span>we're <em>live</em>.</span></h1>
+    <a class="nownext" id="now-next" href="#schedule" hidden></a>
+    <button class="listen" id="listen" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"><svg class="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></span><span id="listen-label">Listen live</span></button>
+    <p class="also-on" id="also-on" hidden></p><p class="listen-note" id="listen-note" role="status" aria-live="polite"></p>
+  </div>
+</header>
+<main>
+  <section class="sec card" id="schedule" aria-labelledby="schedule-h">
+    <div class="sched">
+      <div><h2 id="schedule-h">What's on this week</h2><p class="sub">All times are UK time. <span id="on-now"></span></p><p class="sample" id="sample-note" hidden>Sample line-up. Real shows coming soon.</p></div>
+      <div><div class="filters" id="lang-filter" role="group" aria-label="Show programmes in" hidden></div><p class="sr-only" id="filter-status" role="status" aria-live="polite"></p><div class="days" id="day-tabs" role="tablist" aria-label="Day of the week"></div><div class="week" id="week"></div></div>
+    </div>
+  </section>
+  <section class="sec" id="languages" aria-labelledby="languages-h"><h2 id="languages-h">One station, many voices</h2><ul class="tags" id="lang-tags"></ul></section>
+  <section class="sec card" id="awards" aria-labelledby="awards-h">
+    <div class="head"><div><h2 id="awards-h">Recognised by our community</h2><p class="sub">Certificates of thanks from the charities, broadcasters and events we've supported.</p></div></div>
+    <ul class="awards" id="award-list"></ul>
+  </section>
+  <section class="sec" id="photos" aria-labelledby="photos-h">
+    <div class="head"><h2 id="photos-h">Out in the community</h2><div class="arrows" data-for="photo-list"><button class="arrow" type="button" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow" type="button" aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <ul class="photos" id="photo-list" tabindex="0" aria-label="Photos"></ul><button id="more-photos" type="button" hidden></button>
+  </section>
+  <section class="sec card" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Be part of our radio family</h2>
+    <p class="sub">Volunteer, present a show, sponsor a programme, send a request or just say hello. We read every message.</p>
+    <div class="contact-grid"><div id="form-wrap">
+        <form class="form" id="contact-form" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="f-name-err">
+              <p class="err" id="f-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="f-email-err">
+              <p class="err" id="f-email-err"></p>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" aria-describedby="f-phone-err">
+              <p class="err" id="f-phone-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-subject">Subject</label>
+              <select id="f-subject" name="subject" required aria-describedby="f-subject-hint f-subject-err">
+                <option value="">Choose one</option>
+                <option>General enquiry</option>
+                <option>Volunteering</option>
+                <option>Advertising/Sponsorship</option>
+                <option>Song request</option>
+                <option>Other</option>
+              </select>
+              <p class="hint" id="f-subject-hint"></p>
+              <p class="err" id="f-subject-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" required maxlength="5000" aria-describedby="f-message-err"></textarea>
+            <p class="err" id="f-message-err"></p>
+          </div>
+          <!-- spam trap: real people never see or fill this -->
+          <div class="hp" aria-hidden="true">
+            <label for="f-gotcha">Leave this empty</label>
+            <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="privacy" id="privacy">We only use your details to reply to this message. We won't add you to a mailing list or share them.</p>
+          <div class="status" id="form-status" role="alert"></div>
+          <button class="send" id="send" type="submit">Send message</button>
+        </form>
+      </div><aside class="reach" aria-label="Contact details and social media"><h3>Call us</h3><ul class="direct" id="direct"></ul><h3 id="stay-connected">Follow us</h3><ul class="socials" id="socials-main" aria-labelledby="stay-connected"></ul></aside></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="foot-row"><img class="logo" src="logo-640.webp" srcset="logo-640.webp 640w, logo-800.webp 800w, logo-1100.webp 1100w" sizes="230px" width="1400" height="870" alt="Radio Aapki Awaaz, The Voice of Our Community" loading="lazy"><ul class="socials" id="socials-foot" aria-label="Radio Aapki Awaaz on social media"></ul></div>
+  <div><ul class="foot-contact" id="foot-contact"></ul><div class="install" id="install" hidden>
+      <button class="r-btn" id="install-btn" type="button" aria-expanded="false"><img src="icons/icon-192.png" alt="" width="28" height="28" loading="lazy"><span id="install-label">Install the app</span></button>
+      <p class="install-hint" id="install-hint" hidden>Tap <strong>Share</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>, then <strong>Add to Home Screen</strong>. Radio Aapki Awaaz then opens from its own icon, straight to the player.</p>
+    </div></div>
+  <div class="foot-row"><p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz, Birmingham</p><img class="foot-logo" src="sq-digital-media.webp" width="480" height="313" alt="SQ Digital Media" loading="lazy" decoding="async"></div>
+</footer>
+<dialog class="remind-dlg" id="remind-dlg" aria-labelledby="remind-h">
+  <form method="dialog">
+    <h3 id="remind-h">Never miss it</h3>
+    <p id="remind-what"></p>
+    <div class="remind-actions">
+      <a class="r-btn" id="remind-google" href="#" target="_blank" rel="noopener">Google Calendar</a>
+      <button class="r-btn" id="remind-ics" type="button">Apple, Outlook or other calendar</button>
+    </div>
+    <p class="remind-note">Adds a weekly event to your calendar with an alert 10 minutes before it starts.</p>
+    <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+</dialog>
+
+<dialog class="remind-dlg award-dlg photo-dlg" id="photo-dlg" aria-label="Photo">
+  <form method="dialog">
+    <img id="photo-img" src="data:," alt="">
+    <p id="photo-cap"></p>
+    <button class="p-nav p-prev" id="photo-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="p-nav p-next" id="photo-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+</dialog>
+
+<dialog class="remind-dlg award-dlg" id="award-dlg" aria-label="Certificate">
+  <form method="dialog">
+    <img id="award-img" src="data:," alt="">
+    <p id="award-cap"></p>
+    <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+</dialog>
+<div class="mini" id="mini"><button class="mini-btn" id="mini-btn" type="button" aria-pressed="false" aria-label="Listen live"><svg class="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></button><div class="mini-info"><strong>Radio Aapki Awaaz</strong><span id="mini-show">Listen live from Birmingham</span></div><a class="mini-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div>
+<audio id="radio" preload="none"></audio>
+<script src="proto/app.js"></script>
+<script src="proto/extras.js"></script>
+<script>
+// the live site's sound wave, spread either side of the microphone: quiet until the radio plays (drawn, not measured from the audio)
+(function () {
+  var c = document.getElementById('spectrum'), ctx = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var w, h, n, vals = [], level = .3, grad, seen = true, raf = 0;
+  function size() {
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    w = c.clientWidth; h = c.clientHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    n = Math.max(28, Math.floor(w / (w < 860 ? 8 : 12))); while (vals.length < n) vals.push(.05);
+    grad = ctx.createLinearGradient(0, 0, w, 0);
+    grad.addColorStop(0, 'rgba(227,22,29,0)'); grad.addColorStop(.09, '#e3161d'); grad.addColorStop(.36, '#ffd9d6');
+    grad.addColorStop(.64, '#d8f7e1'); grad.addColorStop(.91, '#17a447'); grad.addColorStop(1, 'rgba(23,164,71,0)');
+    if (still) paint();
+  }
+  function draw(t) {
+    var live = document.body.classList.contains('live');
+    level += ((live ? 1 : .3) - level) * .05;
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = grad;
+    var gap = w / n, bw = Math.max(2, gap * .36), mid = h / 2;
+    for (var i = 0; i < n; i++) {
+      var x = i / (n - 1), env = Math.pow(Math.sin(Math.PI * x), .8);
+      var target = env * level * (.36 + .34 * Math.sin(t * .0021 + i * .55) * Math.sin(t * .0013 + i * .21) + .34 * Math.abs(Math.sin(t * .004 + i * 1.7)));
+      vals[i] += (Math.max(.012, target) - vals[i]) * .16;
+      var bh = Math.max(bw / 2, vals[i] * h * .5);
+      ctx.beginPath(); ctx.roundRect(i * gap + (gap - bw) / 2, mid - bh, bw, bh * 2, bw / 2); ctx.fill();
+    }
+  }
+  function paint() { for (var k = 0; k < 90; k++) draw(1200 + k * 16); }
+  function loop(t) { draw(t); raf = seen ? requestAnimationFrame(loop) : 0; }
+  size(); addEventListener('resize', size);
+  if (still) { new MutationObserver(paint).observe(document.body, { attributes: true, attributeFilter: ['class'] }); return; }
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) raf = requestAnimationFrame(loop); }).observe(c);
+})();
+
+// the live site's travelling lights: --p is how far down the page you are, 0 to 1
+(function () {
+  var bg = document.querySelector('.bg'), ticking = false;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function frame() { bg.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))).toFixed(4)); ticking = false; }
+  function kick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick); kick();
+})();
+
+// the lights lean towards the pointer: red on the left, green on the right (mouse only)
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+  var hero = document.querySelector('.hero'), r = document.querySelector('.mic .r img'), g = document.querySelector('.mic .g img');
+  hero.addEventListener('pointermove', function (e) {
+    if (document.body.classList.contains('live')) return;
+    var x = e.clientX / innerWidth;
+    r.style.opacity = (.95 - .6 * x).toFixed(2); g.style.opacity = (.35 + .6 * x).toFixed(2);
+  });
+  function clear() { r.style.opacity = g.style.opacity = ''; }
+  hero.addEventListener('pointerleave', clear);
+  document.getElementById('listen').addEventListener('click', clear);
+})();
+</script>
+</body>
+</html>
