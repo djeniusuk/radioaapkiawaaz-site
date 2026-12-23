@@ -345,19 +345,22 @@
   .also-on b { color: var(--text); font-weight: 800; }
 
   /* photo gallery */
-  /* rows of equal height, every picture whole: each one's width follows its own shape (--ar) */
-  .photos { --row: clamp(12rem, 26vw, 15.5rem); list-style: none; display: flex; flex-wrap: wrap; gap: clamp(.5rem, 1.5vw, .9rem); margin: 2rem 0 0; padding: 0; }
-  .photos::after { content: ""; flex: 1000 1 0; } /* keeps a short last row at its normal size */
-  @media (max-width: 559px) { .photos { --row: calc(55vw - 2.5rem); } .photos::after { content: none; } } /* phones: wide pictures alone, tall ones in pairs */
-  .photo { flex: var(--ar) 1 calc(var(--ar) * var(--row)); min-width: 0; }
-  .photo[hidden] { display: none; }
+  /* one sliding row: every picture whole and the same height, as wide as its own shape makes it */
+  .photo-row { --edge: clamp(1.1rem, 4vw, 3rem); container-type: inline-size; margin-top: 2rem; }
+  .photos { position: relative; list-style: none; display: flex; gap: clamp(.6rem, 1.5vw, 1rem); margin: 0 calc(-1 * var(--edge)); padding: 4px var(--edge); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .photos::-webkit-scrollbar { display: none; }
+  .photo { flex: none; scroll-snap-align: start; }
   .photo > a { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #0c0c0f; color: inherit; }
   .photo > a:hover { border-color: rgba(255,255,255,.45); }
   .photo > a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  .photo img { display: block; width: 100%; height: auto; }
-  .more-photos { display: block; min-height: 44px; margin: 1.5rem auto 0; padding: 0 1.5rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); color: var(--text); font: 800 .78rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
-  .more-photos:hover { border-color: rgba(255,255,255,.3); }
-  .more-photos[hidden] { display: none; }
+  .photo img { display: block; width: auto; height: 15rem; height: min(24rem, 73cqw); } /* 73cqw: the widest picture just fits a phone */
+  .photo-ctl { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.1rem; }
+  .photo-ctl[hidden] { display: none; }
+  .photo-ctl button { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; background: var(--panel); color: var(--text); cursor: pointer; }
+  .photo-ctl button:hover { border-color: rgba(255,255,255,.3); }
+  .photo-ctl button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  .photo-ctl svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .photo-ctl span { min-width: 7.5rem; text-align: center; font: 500 .78rem/1 var(--mono); letter-spacing: .08em; color: var(--muted); }
   .photo-dlg { width: min(calc(100% - 24px), 46rem); }
   .photo-dlg p { min-height: 3.2rem; padding-left: 7.25rem; }
   .photo-dlg p a { color: var(--text); text-underline-offset: .2em; white-space: nowrap; }
@@ -546,8 +549,12 @@
   <section class="sec" id="photos" aria-labelledby="photos-h">
     <h2 id="photos-h">Out in <em>the community</em></h2>
     <p class="sub">Interviews, awards, charity drives and events with the people we serve. Tap a photo to see it bigger.</p>
-    <ul class="photos" id="photo-list"></ul>
-    <button class="more-photos" id="more-photos" type="button" hidden></button>
+    <div class="photo-row"><ul class="photos" id="photo-list"></ul></div>
+    <div class="photo-ctl" id="photo-ctl" hidden>
+      <button id="photos-back" type="button" aria-label="Earlier photos" aria-controls="photo-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span id="photos-pos"></span>
+      <button id="photos-on" type="button" aria-label="More photos" aria-controls="photo-list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
   </section>
 
   <section class="sec" id="contact" aria-labelledby="contact-h">
@@ -647,9 +654,9 @@
 <dialog class="remind-dlg award-dlg photo-dlg" id="photo-dlg" aria-label="Photo">
   <form method="dialog">
     <img id="photo-img" src="data:," alt="">
-    <p id="photo-cap"></p>
+    <p id="photo-cap"><span class="p-num" id="photo-num"></span><span id="photo-text"></span> <a id="photo-full" target="_blank" rel="noopener">Full size</a></p>
     <button class="p-nav p-prev" id="photo-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="p-nav p-next" id="photo-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="p-nav p-next" id="photo-next" type="button" autofocus aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </form>
 </dialog>
@@ -748,7 +755,7 @@
     // Photo gallery ("Out in the community"). Each picture is in the photos folder exactly as it was
     // sent, and always shows whole. photos/sm holds a smaller .webp copy of the same name for the page.
     // w and h are the picture's size in pixels. caption is optional; alt describes a picture that has
-    // no caption (for screen readers). Past 16 pictures, the rest go behind "Show all photos".
+    // no caption (for screen readers). They show as one sliding row, in this order.
     // Remove them all ([]) to hide the section and its menu link.
     PHOTOS: [
       { image: 'photos/bhangra-awards-2025-a.jpg', w: 1080, h: 805, caption: 'UK Bhangra Awards 2025' },
@@ -1031,16 +1038,15 @@
 
     // ---- photo gallery ----
     var photos = (C.PHOTOS || []).filter(function (p) { return val(p.image); });
-    var photoList = $('photo-list'), photoDlg = $('photo-dlg'), morePhotos = $('more-photos'), SHOW_FIRST = 16, cur = 0;
+    var photoList = $('photo-list'), photoDlg = $('photo-dlg'), cur = 0;
     function photoAlt(p) { return val(p.caption) || val(p.alt) || 'Radio Aapki Awaaz out in the community'; }
     function showPhoto(i) {
       cur = (i + photos.length) % photos.length;
       var p = photos[cur], img = $('photo-img');
       img.src = p.image; img.alt = photoAlt(p); img.width = p.w || 0; img.height = p.h || 0;
-      var cap = $('photo-cap'); cap.textContent = '';
-      cap.appendChild(h('span', { class: 'p-num', text: (cur + 1) + ' / ' + photos.length }));
-      if (val(p.caption)) cap.appendChild(document.createTextNode(p.caption + ' '));
-      cap.appendChild(h('a', { href: p.image, target: '_blank', rel: 'noopener', text: 'Full size' }));
+      $('photo-num').textContent = (cur + 1) + ' / ' + photos.length;
+      $('photo-text').textContent = val(p.caption) || '';
+      $('photo-full').href = p.image;
     }
     photos.forEach(function (p, i) {
       var thumb = p.image.replace(/([^\/]+)\.\w+$/, 'sm/$1.webp');
@@ -1052,19 +1058,47 @@
         if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault(); showPhoto(i); photoDlg.showModal();
       });
-      var li = h('li', { class: 'photo', hidden: i >= SHOW_FIRST ? '' : null }, [link]);
-      li.style.setProperty('--ar', (p.w / p.h || 1).toFixed(4));
-      photoList.appendChild(li);
+      photoList.appendChild(h('li', { class: 'photo' }, [link]));
     });
-    if (photos.length > SHOW_FIRST) {
-      morePhotos.textContent = 'Show all ' + photos.length + ' photos';
-      morePhotos.hidden = false;
-      morePhotos.addEventListener('click', function () {
-        var first = photoList.children[SHOW_FIRST];
-        Array.prototype.forEach.call(photoList.children, function (li) { li.hidden = false; });
-        morePhotos.hidden = true;
-        if (first) first.querySelector('a').focus({ preventScroll: true });
+    // the sliding row: swipe it, or use the arrows, which move on by as many pictures as fit
+    var tiles = Array.prototype.slice.call(photoList.children), goal = null, near = false, settle;
+    function rowView() { var pad = parseFloat(getComputedStyle(photoList).paddingLeft) || 0; return { pad: pad, w: photoList.clientWidth - 2 * pad, max: photoList.scrollWidth - photoList.clientWidth }; }
+    function tileAt(li, v) { return { l: li.offsetLeft - v.pad, r: li.offsetLeft - v.pad + li.offsetWidth }; } // where to scroll to for this picture to come first
+    function slideTo(x) {
+      goal = Math.max(0, Math.min(x, rowView().max));
+      photoList.scrollTo({ left: goal, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    function slide(on) {
+      var v = rowView(), x = goal != null ? goal : photoList.scrollLeft, at = tiles.map(function (li) { return tileAt(li, v); }), i, j;
+      if (on) {
+        if (x >= v.max - 2) return slideTo(0); // past the last one: back to the start
+        for (i = 0; i < at.length - 1 && (at[i].r <= x + v.w + 1 || at[i].l <= x + 1); i++);
+        return slideTo(v.max - at[i].l < 60 ? v.max : at[i].l); // no tiny last step
+      }
+      if (x <= 2) return slideTo(v.max);
+      for (j = at.length - 1; j > 0 && at[j].l >= x - 1; j--);
+      for (i = j; i > 0 && at[i - 1].l >= at[j].r - v.w - 1; i--);
+      slideTo(at[i].l);
+    }
+    function rowMoved() {
+      var v = rowView(), x = photoList.scrollLeft, seen = [];
+      tiles.forEach(function (li, i) {
+        var t = tileAt(li, v), shown = Math.min(t.r, x + v.w) - Math.max(t.l, x);
+        if (shown > (t.r - t.l) * .6) seen.push(i + 1);
+        if (near && t.l < x + 3 * v.w) li.querySelector('img').loading = 'eager'; // fetch the next few before they slide in
       });
+      if (seen.length) $('photos-pos').textContent = seen[0] + (seen.length > 1 ? '\u2013' + seen[seen.length - 1] : '') + ' of ' + photos.length;
+      $('photo-ctl').hidden = v.max < 2;
+    }
+    if (photos.length) {
+      $('photos-back').addEventListener('click', function () { slide(false); });
+      $('photos-on').addEventListener('click', function () { slide(true); });
+      photoList.addEventListener('scroll', function () { rowMoved(); clearTimeout(settle); settle = setTimeout(function () { goal = null; }, 150); }, { passive: true });
+      addEventListener('resize', rowMoved);
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es, io) {
+        if (es.some(function (e) { return e.isIntersecting; })) { near = true; io.disconnect(); rowMoved(); }
+      }, { rootMargin: '600px 0px' }).observe(photoList);
+      rowMoved();
     }
     if (photoDlg) {
       $('photo-prev').addEventListener('click', function () { showPhoto(cur - 1); });
@@ -1084,6 +1118,12 @@
         if (Math.abs(dx) > 50) showPhoto(cur + (dx < 0 ? 1 : -1));
       });
       photoDlg.addEventListener('click', function (e) { if (e.target === photoDlg) photoDlg.close(); });
+      // closing leaves the row at the picture last looked at
+      photoDlg.addEventListener('close', function () {
+        var v = rowView(), t = tileAt(tiles[cur], v), x = photoList.scrollLeft;
+        if (t.l < x - 1 || t.r > x + v.w + 1) slideTo(t.l);
+        tiles[cur].querySelector('a').focus({ preventScroll: true });
+      });
     }
     if (!photos.length) {
       $('photos').hidden = true;
