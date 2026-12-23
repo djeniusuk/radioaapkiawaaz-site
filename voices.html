@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Voices look | Radio Aapki Awaaz</title>
+<meta name="description" content="Design prototype for Radio Aapki Awaaz, Birmingham.">
+<meta name="theme-color" content="#d6101a">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@500..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&text=%D8%A2%D9%BE%20%DA%A9%DB%8C%20%D8%A2%D9%88%D8%A7%D8%B2&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Gurmukhi:wght@400..800&text=%E0%A8%A4%E0%A9%81%E0%A8%B9%E0%A8%BE%E0%A8%A1%E0%A9%80%20%E0%A8%86%E0%A8%B5%E0%A8%BE%E0%A8%9C%E0%A8%BC&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..800&text=%E0%A4%86%E0%A4%AA%E0%A4%95%E0%A5%80%20%E0%A4%86%E0%A4%B5%E0%A4%BE%E0%A4%9C%E0%A4%BC&display=swap">
+<link rel="stylesheet" href="proto/base.css">
+<style>
+/* VOICES: a red poster that says "your voice", which is what Aapki Awaaz means, in every language the station speaks. */
+:root { color-scheme: light; --bg: #fff; --ink: #0b0b0c; --soft: #56565b; --line: #d8d8db; --red: #d6101a; --green: #08753a; --font: "Anek Latin", "Onest", "Segoe UI", system-ui, sans-serif; --disp: var(--font); --pad: clamp(20px, 4.4vw, 72px); --dlg: #fff; --dlg-ink: #0b0b0c; --dlg-r: 0px; }
+body { font-size: 1.125rem; line-height: 1.5; }
+.hero { --dock: clamp(210px, 29svh, 290px); position: relative; display: flex; flex-direction: column; min-height: max(640px, calc(100svh - 44px)); background: var(--red); color: #fff; }
+.top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-inline: var(--pad); }
+.flag { flex: none; padding: 18px 22px 20px; background: #0b0b0c; }
+.flag .logo { width: clamp(118px, 12.5vw, 184px); height: auto; }
+@media (min-width: 860px) { .nav.inline { display: flex; gap: clamp(18px, 2.4vw, 36px); padding-top: 24px; } }
+.nav.inline a { padding-block: 8px; font-weight: 600; font-size: 1.1875rem; text-decoration: none; background: linear-gradient(#fff, #fff) 0 88% / 0 2px no-repeat; transition: background-size .28s cubic-bezier(.22,1,.36,1); }
+.nav.inline a:hover { background-size: 100% 2px; }
+.menu-btn { align-items: center; min-height: 52px; margin-top: 16px; padding-inline: 20px; border: 0; background: #0b0b0c; color: #fff; font-weight: 650; }
+.menu { --menu-bg: #0b0b0c; --menu-ink: #fff; } .menu a { font-weight: 750; font-size: 2.9rem; }
+
+/* the wall of voices */
+.wall { flex: 1; display: grid; grid-template-columns: auto auto; grid-template-rows: 1fr 1fr var(--dock); align-items: center; justify-content: space-between; column-gap: 3vw; padding-inline: var(--pad); --u: min(7.7vw, 15svh); font-size: var(--u); }
+.wall li { line-height: 1; white-space: nowrap; transition: opacity .5s ease-out; }
+.wall li:nth-child(even) { justify-self: end; }
+.wall a { display: block; text-decoration: none; }
+.wall [lang=en] { font: 780 1.12em/1 "Anek Latin", sans-serif; letter-spacing: -.035em; }
+.wall [lang=ur] { font: 700 .84em/1.9 "Noto Nastaliq Urdu", "Urdu Typesetting", serif; padding-right: .06em; }
+.wall [lang=pa] { font: 760 1em/1.15 "Anek Gurmukhi", sans-serif; letter-spacing: -.02em; }
+.wall [lang=hi] { font: 760 1.04em/1.1 "Anek Devanagari", sans-serif; letter-spacing: -.02em; }
+.wall [lang=bg] { font: 780 .86em/1.1 "Onest", sans-serif; letter-spacing: -.05em; }
+html:not(.still) .live .wall li { opacity: .3; } html:not(.still) .live .wall li.say { opacity: 1; transition-duration: .16s; }
+.wall:has(a:hover) li { opacity: .3; } .wall:has(a:hover) li:hover { opacity: 1; transition-duration: .16s; }
+@media (max-width: 859px) {
+  .wall { display: flex; flex-direction: column; justify-content: space-evenly; align-items: flex-start; --u: min(13.7vw, 8svh); padding-block: 14px 18px; }
+  .wall li:nth-child(even) { align-self: flex-end; }
+  .wall [lang=ur] { font-size: .78em; line-height: 2.1; }
+}
+/* the player: a black block in the bottom right corner, answering the logo in the top left */
+.strip { position: absolute; right: 0; bottom: 0; width: min(54vw, 920px); height: var(--dock); display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; align-items: center; gap: 4px clamp(20px, 2.4vw, 40px); padding: 0 var(--pad) 0 clamp(24px, 3vw, 48px); background: #0b0b0c; color: #fff; }
+.listen { grid-row: 1 / 3; }
+.listen { display: grid; justify-items: center; gap: 12px; min-width: 124px; padding: 0; border: 0; background: none; font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; }
+.listen .ico { width: clamp(96px, 7.6vw, 124px); height: auto; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #0b0b0c; transition: transform .2s cubic-bezier(.22,1,.36,1); }
+.listen:hover .ico { transform: scale(1.06); } .listen:active .ico { transform: scale(.96); }
+.listen.on .ico { background: var(--red); color: #fff; }
+h1 { font: 760 clamp(1.8rem, 3vw, 2.9rem)/1 var(--disp); letter-spacing: -.03em; }
+.means { margin-top: 4px; color: #c9c9cd; }
+.info { align-self: start; padding-top: 10px; line-height: 1.4; color: #c9c9cd; }
+.nownext { display: grid; text-decoration: none; } .nownext b, .also-on b { color: #fff; font-weight: 650; } .nownext:hover b { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 859px) { .strip { position: static; width: auto; height: auto; grid-template-columns: auto minmax(0, 1fr); gap: 0 20px; padding: 22px var(--pad) 24px; } .strip h1 { font-size: 1.75rem; text-wrap: balance; } .listen { min-width: 92px; font-size: 1.0625rem; } .listen .ico { width: 84px; } .means { display: none; } .info { font-size: 1rem; padding-top: 6px; } }
+
+.sec { padding: clamp(56px, 7.5vw, 116px) var(--pad); }
+.sec:not(.dark, .green) + .sec:not(.dark, .green) { padding-top: 0; }
+h2 { font: 780 clamp(2.6rem, 6.4vw, 6rem)/.94 var(--disp); letter-spacing: -.045em; }
+.sub { margin-top: 14px; font-size: 1.1875rem; }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 3.4vw, 48px); }
+.sample { color: var(--soft); } #on-now strong { color: var(--ink); }
+
+.days { gap: 0; margin-top: 8px; border-bottom: 3px solid var(--ink); }
+.days button { flex: 1 0 auto; min-height: 56px; padding: 0 14px; font-weight: 650; font-size: 1.1875rem; color: var(--soft); }
+.days button:hover { color: var(--ink); } .days button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.filters button { padding-inline: 14px; font-weight: 550; color: var(--soft); } .filters button:first-child { margin-left: -14px; }
+.filters button:hover { color: var(--ink); } .filters button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.slot { display: grid; grid-template-columns: minmax(9rem, 2fr) minmax(0, 5fr) minmax(0, 3fr) auto; align-items: center; column-gap: 24px; padding: 17px 0; border-bottom: 1px solid var(--line); }
+.slot .when { font-size: 1.1875rem; font-weight: 550; }
+.slot .show { font-size: clamp(1.5rem, 2.6vw, 2.3rem); font-weight: 720; line-height: 1.08; letter-spacing: -.03em; }
+.slot .who { color: var(--soft); }
+.slot .slot-foot { display: flex; align-items: center; justify-content: flex-end; gap: 14px; min-width: 11rem; }
+.slot.now { margin-inline: calc(-1 * var(--pad)); padding: 30px var(--pad); background: var(--red); color: #fff; border: 0; } .slot.now .who { color: #fff; }
+.slot .onair { position: absolute; left: var(--pad); top: 14px; font-weight: 650; font-size: 1rem; }
+.slot.now { padding-top: 46px; }
+.empty { padding-block: 24px; color: var(--soft); }
+@media (max-width: 760px) { .slot { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; } .slot .when { grid-column: 1; } .slot .show { grid-area: 2 / 1; } .slot .who { grid-area: 3 / 1; } .slot .slot-foot { grid-area: 1 / 2 / 4 / 3; min-width: 0; } .slot .lang { display: none; } }
+
+.say-all { display: grid; gap: 28px; }
+.awards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 44px); }
+.award a { display: block; text-decoration: none; }
+.award .frame { display: flex; align-items: flex-end; height: clamp(190px, 21vw, 320px); }
+.award img { width: auto; height: auto; max-width: 100%; max-height: 100%; box-shadow: 0 14px 34px rgba(0,0,0,.2); transition: transform .4s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: no-preference) { .award a:hover img { transform: translateY(-6px); } }
+.award .cap { display: grid; gap: 3px; margin-top: 18px; padding-top: 14px; border-top: 3px solid var(--ink); }
+.award .yr { font-weight: 650; color: var(--red); } .award .ttl { font-size: 1.45rem; font-weight: 720; line-height: 1.1; letter-spacing: -.02em; } .award .what { color: var(--soft); line-height: 1.4; }
+@media (max-width: 859px) { .awards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74vw, 300px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none; margin-inline: calc(-1 * var(--pad)); padding: 0 var(--pad) 30px; } .award { scroll-snap-align: start; } }
+
+.dark { background: #0b0b0c; color: #fff; --soft: #b6b6bb; }
+.photos { gap: 6px; margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
+.arrow { width: 60px; height: 60px; border-radius: 0; background: #fff; color: #0b0b0c; } .arrow:hover { background: #dcdcdf; }
+
+.green { background: var(--green); color: #fff; --soft: #dcefe4; }
+.contact-grid { display: grid; gap: 56px; margin-top: clamp(30px, 4vw, 56px); }
+@media (min-width: 960px) { .contact-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 90px; } }
+.field input, .field select, .field textarea { padding: 14px 16px; border: 0; background-color: #fff; color: #0b0b0c; }
+.field label { font-size: 1.0625rem; } .field :is(input, select, textarea):focus { outline: 4px solid #0b0b0c; outline-offset: 0; }
+.field [aria-invalid="true"] { box-shadow: inset 0 0 0 3px var(--red); } .err { justify-self: start; padding: 4px 9px; background: #fff; color: #b00c14; font-weight: 600; }
+.send { min-height: 64px; padding-inline: 34px; border-radius: 0; background: #0b0b0c; color: #fff; font-size: 1.25rem; } .send:hover { background: #26262a; }
+.status.bad { padding: 16px 18px; background: #fff; color: #b00c14; } .done { background: #fff; color: #0b0b0c; } .done button { border-radius: 0; }
+.reach h3 { font-size: 1.1875rem; font-weight: 650; }
+.direct { margin: 8px 0 36px; } .direct li { border-top: 1px solid rgba(255,255,255,.4); } .direct .i { display: none; }
+.direct a { display: block; padding-block: 14px; font-size: clamp(2.1rem, 3.6vw, 3.3rem); font-weight: 760; line-height: 1.05; letter-spacing: -.035em; } .direct a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.direct small { display: block; font-size: 1.0625rem; font-weight: 500; letter-spacing: 0; } .reach .socials { margin-top: 12px; }
+
+.site-foot { display: grid; gap: 34px; padding: clamp(44px, 6vw, 84px) var(--pad) calc(120px + env(safe-area-inset-bottom)); background: #0b0b0c; color: #fff; --soft: #b6b6bb; }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.site-foot .logo { width: min(440px, 78vw); height: auto; } .foot-logo { width: 130px; height: auto; } .legal { color: var(--soft); }
+.mini { width: min(calc(100% - 24px), 28rem); background: #0b0b0c; color: #fff; box-shadow: 0 14px 44px rgba(0,0,0,.42); outline: 1px solid rgba(255,255,255,.2); } .mini-btn { background: #fff; color: #0b0b0c; } .mini.on .mini-btn { background: var(--red); color: #fff; }
+.r-btn { border-radius: 0; }
+@media (max-width: 480px) { .head { gap: 12px; } .head h2 { min-width: 0; font-size: clamp(2.1rem, 10.6vw, 2.6rem); } .head .arrows { gap: 6px; } .head .arrow { width: 48px; height: 48px; } }
+</style>
+</head>
+<body id="top">
+<nav class="looks" aria-label="Design options"><span>Preview</span><a href="studio.html">Studio</a><a href="voices.html" aria-current="page">Voices</a><a href="tiles.html">Tiles</a><a href="index.html">Current site</a></nav>
+<header class="hero">
+  <div class="top"><div class="flag"><img class="logo" src="logo-640.webp" srcset="logo-640.webp 640w, logo-800.webp 800w, logo-1100.webp 1100w" sizes="184px" width="1400" height="870" alt="Radio Aapki Awaaz, The Voice of Our Community" fetchpriority="high"></div><nav class="nav inline" aria-label="Main"><a href="#schedule">Schedule</a><a href="#awards">Awards</a><a href="#photos">Photos</a><a href="#contact">Contact</a></nav><button class="menu-btn" type="button" popovertarget="menu">Menu</button><nav class="nav menu" id="menu" popover aria-label="Main"><a href="#schedule">Schedule</a><a href="#awards">Awards</a><a href="#photos">Photos</a><a href="#contact">Contact</a><button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></nav></div>
+  <section id="languages" aria-label="“Your voice” in the languages we broadcast in" style="display:contents">
+    <ul class="wall" id="wall"></ul>
+    <ul id="lang-tags" hidden></ul>
+  </section>
+  <div class="strip">
+    <button class="listen" id="listen" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"><svg class="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></span><span id="listen-label">Listen live</span></button>
+    <div class="say-h"><h1>Birmingham, we're live.</h1><p class="means">Aapki Awaaz means “your voice”.</p></div>
+    <div class="info"><a class="nownext" id="now-next" href="#schedule" hidden></a><p class="also-on" id="also-on" hidden></p><p class="listen-note" id="listen-note" role="status" aria-live="polite"></p></div>
+  </div>
+</header>
+<main>
+  <section class="sec" id="schedule" aria-labelledby="schedule-h">
+    <div class="head"><div><h2 id="schedule-h">What's on this week</h2><p class="sub">All times are UK time. <span id="on-now"></span></p><p class="sample" id="sample-note" hidden>Sample line-up. Real shows coming soon.</p></div></div>
+    <div class="filters" id="lang-filter" role="group" aria-label="Show programmes in" hidden></div><p class="sr-only" id="filter-status" role="status" aria-live="polite"></p><div class="days" id="day-tabs" role="tablist" aria-label="Day of the week"></div><div class="week" id="week"></div>
+  </section>
+  <section class="sec" id="awards" aria-labelledby="awards-h">
+    <div class="head"><div><h2 id="awards-h">Recognised by our community</h2><p class="sub">Certificates of thanks from the charities, broadcasters and events we've supported.</p></div></div>
+    <ul class="awards" id="award-list"></ul>
+  </section>
+  <section class="sec dark" id="photos" aria-labelledby="photos-h">
+    <div class="head"><h2 id="photos-h">Out in the community</h2><div class="arrows" data-for="photo-list"><button class="arrow" type="button" aria-label="Previous photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow" type="button" aria-label="Next photos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <ul class="photos" id="photo-list" tabindex="0" aria-label="Photos"></ul><button id="more-photos" type="button" hidden></button>
+  </section>
+  <section class="sec green" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Be part of our radio family</h2>
+    <p class="sub">Volunteer, present a show, sponsor a programme, send a request or just say hello. We read every message.</p>
+    <div class="contact-grid"><div id="form-wrap">
+        <form class="form" id="contact-form" novalidate>
+          <div class="row2">
+            <div class="field">
+              <label for="f-name">Name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="f-name-err">
+              <p class="err" id="f-name-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="f-email-err">
+              <p class="err" id="f-email-err"></p>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" aria-describedby="f-phone-err">
+              <p class="err" id="f-phone-err"></p>
+            </div>
+            <div class="field">
+              <label for="f-subject">Subject</label>
+              <select id="f-subject" name="subject" required aria-describedby="f-subject-hint f-subject-err">
+                <option value="">Choose one</option>
+                <option>General enquiry</option>
+                <option>Volunteering</option>
+                <option>Advertising/Sponsorship</option>
+                <option>Song request</option>
+                <option>Other</option>
+              </select>
+              <p class="hint" id="f-subject-hint"></p>
+              <p class="err" id="f-subject-err"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" required maxlength="5000" aria-describedby="f-message-err"></textarea>
+            <p class="err" id="f-message-err"></p>
+          </div>
+          <!-- spam trap: real people never see or fill this -->
+          <div class="hp" aria-hidden="true">
+            <label for="f-gotcha">Leave this empty</label>
+            <input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="privacy" id="privacy">We only use your details to reply to this message. We won't add you to a mailing list or share them.</p>
+          <div class="status" id="form-status" role="alert"></div>
+          <button class="send" id="send" type="submit">Send message</button>
+        </form>
+      </div><aside class="reach" aria-label="Contact details and social media"><h3>Call us</h3><ul class="direct" id="direct"></ul><h3 id="stay-connected">Follow us</h3><ul class="socials" id="socials-main" aria-labelledby="stay-connected"></ul></aside></div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="foot-row"><img class="logo" src="logo-640.webp" srcset="logo-640.webp 640w, logo-800.webp 800w, logo-1100.webp 1100w" sizes="440px" width="1400" height="870" alt="Radio Aapki Awaaz, The Voice of Our Community" loading="lazy"><ul class="socials" id="socials-foot" aria-label="Radio Aapki Awaaz on social media"></ul></div>
+  <div><ul class="foot-contact" id="foot-contact"></ul><div class="install" id="install" hidden>
+      <button class="r-btn" id="install-btn" type="button" aria-expanded="false"><img src="icons/icon-192.png" alt="" width="28" height="28" loading="lazy"><span id="install-label">Install the app</span></button>
+      <p class="install-hint" id="install-hint" hidden>Tap <strong>Share</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>, then <strong>Add to Home Screen</strong>. Radio Aapki Awaaz then opens from its own icon, straight to the player.</p>
+    </div></div>
+  <div class="foot-row"><p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz, Birmingham</p><img class="foot-logo" src="sq-digital-media.webp" width="480" height="313" alt="SQ Digital Media" loading="lazy" decoding="async"></div>
+</footer>
+<dialog class="remind-dlg" id="remind-dlg" aria-labelledby="remind-h">
+  <form method="dialog">
+    <h3 id="remind-h">Never miss it</h3>
+    <p id="remind-what"></p>
+    <div class="remind-actions">
+      <a class="r-btn" id="remind-google" href="#" target="_blank" rel="noopener">Google Calendar</a>
+      <button class="r-btn" id="remind-ics" type="button">Apple, Outlook or other calendar</button>
+    </div>
+    <p class="remind-note">Adds a weekly event to your calendar with an alert 10 minutes before it starts.</p>
+    <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+</dialog>
+
+<dialog class="remind-dlg award-dlg photo-dlg" id="photo-dlg" aria-label="Photo">
+  <form method="dialog">
+    <img id="photo-img" src="data:," alt="">
+    <p id="photo-cap"></p>
+    <button class="p-nav p-prev" id="photo-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="p-nav p-next" id="photo-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+</dialog>
+
+<dialog class="remind-dlg award-dlg" id="award-dlg" aria-label="Certificate">
+  <form method="dialog">
+    <img id="award-img" src="data:," alt="">
+    <p id="award-cap"></p>
+    <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+</dialog>
+<div class="mini" id="mini"><button class="mini-btn" id="mini-btn" type="button" aria-pressed="false" aria-label="Listen live"><svg class="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></button><div class="mini-info"><strong>Radio Aapki Awaaz</strong><span id="mini-show">Listen live from Birmingham</span></div><a class="mini-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div>
+<audio id="radio" preload="none"></audio>
+<script src="proto/app.js"></script>
+<script src="proto/extras.js"></script>
+<script>
+// "Your voice" in each broadcast language. CHECK the wording with a native speaker before this goes live.
+(function () {
+  var SAY = {
+    English: ['en', 'Your voice'], Urdu: ['ur', 'آپ کی آواز', 'rtl'], Punjabi: ['pa', 'ਤੁਹਾਡੀ ਆਵਾਜ਼'],
+    Hindi: ['hi', 'आपकी आवाज़'], Bulgarian: ['bg', 'Вашият глас']
+  };
+  var wall = document.getElementById('wall');
+  (window.SITE_CONFIG.LANGUAGES || []).forEach(function (l) {
+    var s = SAY[l.name || l]; if (!s) return;
+    var li = document.createElement('li'), a = document.createElement(document.body.classList.contains('no-schedule') ? 'span' : 'a');
+    if (a.tagName === 'A') a.href = '#schedule';
+    a.lang = s[0]; if (s[2]) a.dir = s[2]; a.textContent = s[1]; a.title = l.name || l;
+    // tapping a language shows its programmes
+    a.addEventListener('click', function () {
+      var b = Array.prototype.filter.call(document.querySelectorAll('#lang-filter button'), function (x) { return x.textContent === (l.name || l); })[0];
+      if (b) b.click();
+    });
+    li.appendChild(a); wall.appendChild(li);
+  });
+  // while the radio plays, the voices take turns
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('still'); }
+  var items = wall.children, i = -1, timer;
+  function turn() {
+    clearTimeout(timer);
+    var on = document.body.classList.contains('live');
+    if (items[i]) items[i].classList.remove('say');
+    if (!on) { i = -1; return; }
+    i = (i + 1) % items.length; items[i].classList.add('say');
+    if (!document.documentElement.classList.contains('still')) timer = setTimeout(turn, 1500);
+  }
+  var was = false;
+  function check() { var on = document.body.classList.contains('live'); if (on !== was) { was = on; turn(); } }
+  new MutationObserver(check).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  check();
+})();
+</script>
+</body>
+</html>
