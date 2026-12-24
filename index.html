@@ -94,7 +94,7 @@
   @media (min-width: 620px) { .row2 { grid-template-columns: 1fr 1fr; } }
   .field { display: grid; gap: 6px; align-content: start; min-width: 0; }
   .field label { font-weight: 600; font-size: .9375rem; }
-  .field .opt { font-weight: 400; opacity: .75; }
+  .field .opt { font-weight: 400; }
   .field input, .field select, .field textarea { width: 100%; min-height: 52px; font-size: 1.0625rem; line-height: 1.4; border-radius: 0; }
   .field textarea { min-height: 8.5rem; resize: vertical; }
   .field select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 7px 7px; background-position: right 21px center, right 14px center; background-repeat: no-repeat; }
@@ -230,11 +230,22 @@
     .hero { --mic-h: min(74svh, 900px); } .mic { top: 46px; } .spectrum { top: calc(46px + var(--mic-h) * .375); }
   }
 
-  /* sections take turns: a grey card, then open on the lights */
-  main { display: grid; gap: clamp(56px, 8vw, 116px); padding-top: clamp(20px, 3vw, 40px); }
-  .sec, .site-foot { --out: clamp(10px, 2.6vw, 40px); --pad: calc(max(var(--out), (100vw - 96rem) / 2) + var(--card)); min-width: 0; padding-inline: var(--pad); } /* open sections line up with the words inside the cards */
-  .sec.card { width: min(100% - 2 * var(--out), 96rem); margin-inline: auto; padding: clamp(36px, 5.4vw, 84px) var(--card); border-radius: clamp(22px, 2.6vw, 38px); background: rgba(33,33,39,.66); --pad: var(--card); }
-  @media (prefers-reduced-transparency: reduce) { .sec.card { background: #1b1b20; } }
+  /* every section is a sheet of clear glass: the red and green lights shine through it, and its edges catch the light */
+  main { display: grid; gap: clamp(18px, 2.4vw, 36px); padding-top: clamp(20px, 3vw, 40px); }
+  .sec, .site-foot { --out: clamp(10px, 2.6vw, 40px); --pad: calc(max(var(--out), (100vw - 96rem) / 2) + var(--card)); min-width: 0; padding-inline: var(--pad); } /* the footer lines up with the words inside the cards */
+  .sec.card { --r: clamp(24px, 2.8vw, 42px); --soft: #d3d3d9; --line: rgba(255,255,255,.18); --pad: var(--card); position: relative; isolation: isolate; overflow: clip; width: min(100% - 2 * var(--out), 96rem); margin-inline: auto; padding: clamp(36px, 5.4vw, 84px) var(--card); border-radius: var(--r); box-shadow: 0 30px 70px -30px rgba(0,0,0,.8); }
+  .sec.card::before, .sec.card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+  /* the sheet: almost no fill of its own, it deepens the colour of the lights behind it. They are already soft, so only big screens add a blur; phones skip it to stay quick.
+     Held back a little while the radio plays, because the lights get brighter then and the words must stay easy to read. */
+  .sec.card::before { --lift: 1.28; z-index: -1; background: radial-gradient(110% 80% at 10% -14%, rgba(255,255,255,.1), rgba(255,255,255,.02) 38%, transparent 62%), rgba(255,255,255,.018); -webkit-backdrop-filter: blur(var(--frost, 0px)) saturate(1.5) brightness(var(--lift)); backdrop-filter: blur(var(--frost, 0px)) saturate(1.5) brightness(var(--lift)); box-shadow: inset 0 1px 1px rgba(255,255,255,.3), inset 0 0 46px rgba(255,255,255,.045), inset 0 -22px 44px -26px rgba(255,255,255,.12); }
+  .live .sec.card::before { --lift: .96; }
+  @media (min-width: 860px) { .sec.card::before { --frost: 16px; } }
+  /* the edge: a hairline that is bright where the light hits it and nearly gone where it doesn't */
+  @supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+    .sec.card::after { padding: 1.25px; background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.14) 26%, rgba(255,255,255,.06) 52%, rgba(255,255,255,.16) 78%, rgba(255,255,255,.55)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  }
+  @media (prefers-reduced-motion: no-preference) { .sec.card::before { transition: -webkit-backdrop-filter .9s ease-out, backdrop-filter .9s ease-out; } }
+  @media (prefers-reduced-transparency: reduce) { .sec.card::before { background: #1b1b20; -webkit-backdrop-filter: none; backdrop-filter: none; } }
   h2 { font: 780 clamp(1.7rem, 3.7vw, 3.6rem)/1.04 var(--disp); font-stretch: 125%; letter-spacing: -.03em; text-transform: uppercase; max-width: 17ch; }
   .sec .sub { margin-top: 16px; }
 
@@ -284,7 +295,7 @@
   .field input:hover, .field select:hover, .field textarea:hover { border-color: #fff; }
   .field :is(input, select, textarea):focus { outline: none; border-color: #fff; box-shadow: 0 1px 0 #fff; }
   .field label { color: var(--soft); font-weight: 500; }
-  .field [aria-invalid="true"] { border-color: #ff6a70; } .err { color: #ff8a8f; } .hint, .privacy { color: var(--soft); }
+  .field [aria-invalid="true"] { border-color: #ff6a70; } .err { color: #ffc9cc; font-weight: 600; } .hint, .privacy { color: var(--soft); }
   .send { background: #fff; color: #08080a; } .status.bad { padding: 16px 18px; border-radius: 14px; background: rgba(240,32,42,.2); }
   .done { border-radius: 20px; background: linear-gradient(120deg, rgba(24,185,87,.28), rgba(24,185,87,.06)); }
   .reach h3 { color: var(--soft); font-weight: 500; font-size: 1rem; }
@@ -293,7 +304,7 @@
   .direct a:hover { color: #ff4a52; } .direct .i { display: none; } .direct small { display: block; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
   .reach .socials { margin-top: 14px; }
 
-  .site-foot { display: grid; gap: 36px; margin-top: clamp(64px, 9vw, 130px); padding: 44px var(--pad) calc(120px + env(safe-area-inset-bottom)); }
+  .site-foot { display: grid; gap: 36px; margin-top: clamp(28px, 4vw, 60px); padding: 44px var(--pad) calc(120px + env(safe-area-inset-bottom)); }
   .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
   .site-foot .logo { width: 260px; height: auto; } .foot-logo { width: 130px; height: auto; } .legal { color: #c6c6cb; }
   .mini { border-radius: 999px; background: #f4f4f2; color: #08080a; box-shadow: 0 16px 50px rgba(0,0,0,.6); }
@@ -330,8 +341,8 @@
       <div><div class="filters" id="lang-filter" role="group" aria-label="Show programmes in" hidden></div><p class="sr-only" id="filter-status" role="status" aria-live="polite"></p><div class="days" id="day-tabs" role="tablist" aria-label="Day of the week"></div><div class="week" id="week"></div></div>
     </div>
   </section>
-  <section class="sec" id="languages" aria-labelledby="languages-h"><h2 id="languages-h">One station, many voices</h2><ul class="tags" id="lang-tags"></ul></section>
-  <section class="sec community" id="community" aria-labelledby="community-h">
+  <section class="sec card" id="languages" aria-labelledby="languages-h"><h2 id="languages-h">One station, many voices</h2><ul class="tags" id="lang-tags"></ul></section>
+  <section class="sec card community" id="community" aria-labelledby="community-h">
     <i id="awards"></i><i id="photos"></i>
     <h2 id="community-h">Out in the community</h2>
     <p class="sub">Events, guests and interviews, and the certificates we've been given along the way.</p>
