@@ -146,11 +146,6 @@
   @media (prefers-reduced-motion: reduce) { .mini, .mini.show { transition: none; } }
 
   /* footer */
-  .foot-contact { display: flex; flex-wrap: wrap; gap: 4px 28px; }
-  .foot-contact li { display: inline-flex; align-items: center; gap: 8px; }
-  .foot-contact .lbl { opacity: .7; }
-  .foot-contact a { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px; }
-  .install { margin-top: 16px; }
   .install .r-btn { display: inline-flex; padding-left: 12px; }
   .install .r-btn img { width: 30px; height: 30px; border-radius: 8px; }
   .install-hint { max-width: 26rem; margin-top: 12px; }
@@ -305,9 +300,18 @@
   .direct a:hover { color: #ff4a52; } .direct .i { display: none; } .direct small { display: block; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
   .reach .socials { margin-top: 14px; }
 
-  .site-foot { display: grid; gap: 36px; margin-top: clamp(28px, 4vw, 60px); padding: 44px var(--pad) calc(120px + env(safe-area-inset-bottom)); }
-  .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
-  .site-foot .logo { width: 260px; height: auto; } .foot-logo { width: 130px; height: auto; } .legal { color: #c6c6cb; }
+  /* one slim line. The space under it keeps the mini player off the words; on wide screens the player sits in the middle of the line instead. */
+  .site-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 4px; padding-block: 18px calc(96px + env(safe-area-inset-bottom)); }
+  .legal { flex: 1 1 0; min-width: 0; color: #c6c6cb; font-size: .9375rem; line-height: 1.4; text-wrap: balance; }
+  .site-foot .install { order: -1; flex: 0 0 100%; }
+  .site-foot .r-btn { min-height: 44px; padding-block: 6px; font-size: .9375rem; }
+  .foot-logo { width: 88px; height: auto; }
+  @media (min-width: 640px) {
+    .site-foot { gap: 18px; }
+    .site-foot .install:not([hidden]) { display: contents; }
+    .site-foot .install-hint { order: -1; flex: 0 0 100%; max-width: none; margin: 0; text-align: right; }
+  }
+  @media (min-width: 1280px) { .site-foot { padding-block: 19px calc(19px + env(safe-area-inset-bottom)); } }
   .mini { border-radius: 999px; background: #f4f4f2; color: #08080a; box-shadow: 0 16px 50px rgba(0,0,0,.6); }
   .mini-btn { background: var(--green); color: #fff; } .mini.on .mini-btn { background: var(--red); }
   .menu { --menu-bg: #060608; } .menu a { font-stretch: 125%; font-weight: 750; font-size: 1.9rem; text-transform: uppercase; }
@@ -405,12 +409,12 @@
   </section>
 </main>
 <footer class="site-foot">
-  <div class="foot-row"><img class="logo" src="logo-640.webp" srcset="logo-640.webp 640w, logo-800.webp 800w, logo-1100.webp 1100w" sizes="230px" width="1400" height="870" alt="Radio Aapki Awaaz, The Voice of Our Community" loading="lazy"><ul class="socials" id="socials-foot" aria-label="Radio Aapki Awaaz on social media"></ul></div>
-  <div><ul class="foot-contact" id="foot-contact"></ul><div class="install" id="install" hidden>
-      <button class="r-btn" id="install-btn" type="button" aria-expanded="false"><img src="icons/icon-192.png" alt="" width="28" height="28" loading="lazy"><span id="install-label">Install the app</span></button>
-      <p class="install-hint" id="install-hint" hidden>Tap <strong>Share</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>, then <strong>Add to Home Screen</strong>. Radio Aapki Awaaz then opens from its own icon, straight to the player.</p>
-    </div></div>
-  <div class="foot-row"><p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz, Birmingham</p><img class="foot-logo" src="sq-digital-media.webp" width="480" height="313" alt="SQ Digital Media" loading="lazy" decoding="async"></div>
+  <p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz, Birmingham</p>
+  <div class="install" id="install" hidden>
+    <button class="r-btn" id="install-btn" type="button" aria-expanded="false"><img src="icons/icon-192.png" alt="" width="28" height="28" loading="lazy"><span id="install-label">Install the app</span></button>
+    <p class="install-hint" id="install-hint" hidden>Tap <strong>Share</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>, then <strong>Add to Home Screen</strong>. Radio Aapki Awaaz then opens from its own icon, straight to the player.</p>
+  </div>
+  <img class="foot-logo" src="sq-digital-media.webp" width="480" height="313" alt="SQ Digital Media" loading="lazy" decoding="async">
 </footer>
 
 <dialog class="remind-dlg" id="remind-dlg" aria-labelledby="remind-h">
@@ -457,7 +461,7 @@
    ===================================================================== */
 window.SITE_CONFIG = {
 
-  // Public contact details, shown as clickable links in Contact and the footer.
+  // Public contact details, shown as clickable links in Contact.
   CONTACT_EMAIL: 'shabir@radioapniawaz.com',
   // Phone lines, in the order shown. Write numbers how you want them shown; UK 0... numbers are dialled as +44.
   CONTACT_PHONES: [
@@ -782,36 +786,31 @@ void main() {
   }).filter(function (p) { return p.number; });
   var waHref = 'https://wa.me/' + wa.replace(/\D/g, '');
 
-  var direct = $('direct'), foot = $('foot-contact');
+  var direct = $('direct');
   function item(href, icon, small, text, ext) {
     return h('li', {}, [h('a', ext ? { href: href, target: '_blank', rel: 'noopener' } : { href: href }, [
       h('span', { class: 'i', html: icon }),
       h('span', {}, [h('small', { text: small }), text])
     ])]);
   }
-  var directEmail = null, footEmail = null;
+  var directEmail = null;
   if (email) {
-    // shown in "Reach the studio" and the footer only while the contact form is hidden (the form already sends to this inbox)
+    // shown in "Reach the studio" only while the contact form is hidden (the form already sends to this inbox)
     directEmail = direct.appendChild(item('mailto:' + email, MAIL, 'Email', email));
-    footEmail = foot.appendChild(h('li', {}, [h('a', { href: 'mailto:' + email, text: email })]));
   }
   phones.forEach(function (p) {
     direct.appendChild(item(tel(p.number), PHONE, p.label || 'Call us', p.number));
-    foot.appendChild(h('li', {}, [p.label ? h('span', { class: 'lbl', text: p.label }) : null, h('a', { href: tel(p.number), text: p.number, 'aria-label': (p.label ? p.label + ': ' : '') + p.number })]));
   });
   if (wa) direct.appendChild(item(waHref, brand('whatsapp'), 'Live requests and dedications', 'WhatsApp the studio', true));
 
   // ---- socials (open in a new tab so the live stream keeps playing) ----
   var NETS = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['x', 'X (formerly Twitter)'], ['whatsapp', 'our WhatsApp channel']];
   var links = C.SOCIAL_LINKS || {};
-  ['socials-main', 'socials-foot'].forEach(function (id) {
-    var ul = $(id);
-    NETS.forEach(function (n) {
-      var url = val(links[n[0]]);
-      if (!/^https:\/\//i.test(url)) return;
-      var label = n[0] === 'whatsapp' ? 'Follow ' + n[1] : 'Radio Aapki Awaaz on ' + n[1];
-      ul.appendChild(h('li', {}, [h('a', { href: url, target: '_blank', rel: 'noopener', 'aria-label': label + ' (opens in a new tab)', title: n[1].replace(/^our /, ''), html: brand(n[0]) })]));
-    });
+  NETS.forEach(function (n) {
+    var url = val(links[n[0]]);
+    if (!/^https:\/\//i.test(url)) return;
+    var label = n[0] === 'whatsapp' ? 'Follow ' + n[1] : 'Radio Aapki Awaaz on ' + n[1];
+    $('socials-main').appendChild(h('li', {}, [h('a', { href: url, target: '_blank', rel: 'noopener', 'aria-label': label + ' (opens in a new tab)', title: n[1].replace(/^our /, ''), html: brand(n[0]) })]));
   });
   if (!$('socials-main').children.length) $('stay-connected').hidden = true;
   if (!direct.children.length) direct.previousElementSibling.hidden = true;
@@ -1203,8 +1202,8 @@ void main() {
 
   // ---- contact form ----
   var form = $('contact-form'), status = $('form-status'), send = $('send'), wrap = $('form-wrap');
-  // while the form shows, it takes the place of the email address (in "Reach the studio" and the footer)
-  function showForm() { wrap.hidden = false; if (directEmail) directEmail.hidden = true; if (footEmail) footEmail.hidden = true; }
+  // while the form shows, it takes the place of the email address (in "Reach the studio")
+  function showForm() { wrap.hidden = false; if (directEmail) directEmail.hidden = true; }
   // On the live site, keep the form hidden until this site's email sending is set up in Vercel,
   // so visitors never fill in a form that can't send. Email and phone links still show.
   if (LIVE && val(C.FORM_ENDPOINT) === '/api/contact') {
