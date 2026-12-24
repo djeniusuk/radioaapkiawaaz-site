@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radio Aapki Awaaz | Live community radio from Birmingham</title>
 <meta name="description" content="Radio Aapki Awaaz, Birmingham. The Voice of Our Community. Listen live online or on DAB+ via Radio Apni Awaz, see photos from the community and get in touch.">
-<meta name="theme-color" content="#07070a">
+<meta name="theme-color" content="#060608">
 <link rel="canonical" href="https://radioaapkiawaaz.co.uk/">
 <!-- Share preview (WhatsApp, Facebook, X, iMessage). The image must be a full https URL. -->
 <meta property="og:type" content="website">
@@ -27,535 +27,321 @@
 <meta name="apple-mobile-web-app-title" content="Aapki Awaaz">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Hind:wght@400;500&family=JetBrains+Mono:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,200..900&display=swap">
 <style>
-  /* Layout: a dark broadcast control room. Status bar, logo over a live spectrum, one big line. Deliberately single dark look. */
-  :root {
-    --void: #07070a;
-    --panel: rgba(255,255,255,.04);
-    --rule: rgba(255,255,255,.12);
-    --text: #f3f1ee;
-    --muted: #a19d98;
-    --red: #e3161d;
-    --red-glow: rgba(227,22,29,.35);
-    --green: #17a447;
-    --green-glow: rgba(23,164,71,.28);
-    --display: "Archivo", "Arial Black", system-ui, sans-serif;
-    --body: "Hind", "Segoe UI", system-ui, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-    color-scheme: dark;
-  }
-  * { box-sizing: border-box; }
-  html, body { background: var(--void); color: var(--text); }
-  body {
-    margin: 0;
-    min-height: 100%;
-    font: 400 1.0625rem/1.6 var(--body);
-    padding-inline: clamp(16px, 4vw, 40px);
-    padding-block: 0;
-    -webkit-font-smoothing: antialiased;
-    position: relative;
-    overflow-x: hidden;
-  }
-  /* moving studio light + faint scanlines */
-  .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-  .bg i { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; }
-  .bg i:nth-child(1) { width: 70vmax; height: 55vmax; left: -20vmax; top: -25vmax; background: radial-gradient(closest-side, rgba(227,22,29,.55), transparent); animation: driftA 22s ease-in-out infinite alternate; }
-  .bg i:nth-child(2) { width: 65vmax; height: 50vmax; right: -22vmax; bottom: -25vmax; background: radial-gradient(closest-side, rgba(23,164,71,.45), transparent); animation: driftB 26s ease-in-out infinite alternate; }
-  .bg i:nth-child(3) { width: 45vmax; height: 45vmax; left: 30%; top: 35%; background: radial-gradient(closest-side, rgba(227,22,29,.22), transparent); animation: driftC 30s ease-in-out infinite alternate; }
-  .bg i:nth-child(4) { width: 40vmax; height: 30vmax; right: 10%; top: -10vmax; background: radial-gradient(closest-side, rgba(23,164,71,.22), transparent); animation: driftD 24s ease-in-out infinite alternate; }
-  @keyframes driftA { to { transform: translate(28vw, 22vh) scale(1.15); } }
-  @keyframes driftB { to { transform: translate(-30vw, -24vh) scale(1.2); } }
-  @keyframes driftC { from { transform: translate(-25vw, 10vh) scale(.8); } to { transform: translate(20vw, -20vh) scale(1.25); } }
-  @keyframes driftD { to { transform: translate(-35vw, 40vh) scale(.9); } }
-  /* the lights travel with the scroll: --p is how far down the page you are (0 to 1). translate/scale stack on top of the
-     slow drift above, so red and green glide across and trade places by the bottom of the page */
-  .bg { --p: 0; }
-  .bg i:nth-child(1) { translate: calc(var(--p) * 48vw) calc(var(--p) * 72vh); }
-  .bg i:nth-child(2) { translate: calc(var(--p) * -52vw) calc(var(--p) * -68vh); }
-  .bg i:nth-child(3) { translate: calc(var(--p) * 28vw) calc(var(--p) * -45vh); scale: calc(1 + var(--p) * .45); }
-  .bg i:nth-child(4) { translate: calc(var(--p) * -30vw) calc(var(--p) * 60vh); scale: calc(1 + var(--p) * .3); }
-  /* each section sits on its own frosted grey card, so the moving lights glow around the words, not behind them */
-  .more .sec {
-    margin-block: clamp(1rem, 3vw, 1.75rem); padding-inline: clamp(1.1rem, 4vw, 3rem);
-    border: 1px solid var(--rule); border-radius: clamp(16px, 2.5vw, 24px);
-    background: rgba(38,38,44,.55); -webkit-backdrop-filter: blur(16px) saturate(.85); backdrop-filter: blur(16px) saturate(.85);
-  }
-  .more .sec .days, .more .sec .filters { margin-inline: calc(-1 * clamp(1.1rem, 4vw, 3rem)); padding-inline: clamp(1.1rem, 4vw, 3rem); }
-  @media (prefers-reduced-transparency: reduce) { .more .sec { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(30,30,35,.9); } }
-  body::after {
-    content: "";
-    position: fixed; inset: 0;
-    pointer-events: none;
-    background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
-    z-index: 0;
-  }
-  .wrap { position: relative; z-index: 1; max-width: 72rem; margin: 0 auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
-  main { flex: 1; display: flex; }
+  /* A dark studio: the chrome microphone, red and green light, one big line. Deliberately single dark look. */
+  :root { color-scheme: dark; --bg: #060608; --ink: #f4f4f2; --soft: #adadb4; --line: rgba(255,255,255,.14); --red: #e3161d; --green: #17a447; --font: "Mona Sans", "Segoe UI", system-ui, sans-serif; --disp: var(--font); --pad: clamp(20px, 5vw, 84px); --card: clamp(22px, 4.4vw, 68px); }
 
-  /* status bar */
-  .bar {
-    display: flex; justify-content: center; align-items: center;
-    padding-block: 1.1rem;
-    font: 800 .74rem/1.2 var(--mono);
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--text);
-  }
-
-  /* hero */
-  .hero {
-    flex: 1;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-    padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(1.5rem, 4vw, 2.5rem);
-    gap: clamp(1.25rem, 3vw, 2rem);
-  }
-  /* logo + spectrum sit in the middle of the screen; headline and pill sit at the bottom */
-  .stage { margin-block: auto; }
-  .foot { display: flex; flex-direction: column; align-items: center; gap: clamp(.9rem, 2vw, 1.25rem); }
-
-  .stage { position: relative; width: min(100%, 40rem, 62vh); }
-  .logo {
-    position: relative; z-index: 2;
-    display: block; width: 100%; height: auto;
-    filter: drop-shadow(0 1.5rem 3rem rgba(0,0,0,.6));
-    animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both;
-  }
-  @keyframes rise { from { opacity: .4; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
-  .spectrum { display: block; width: 100%; height: clamp(70px, 14vw, 120px); margin-top: clamp(.5rem, 2vw, 1rem); }
-
-  h1 {
-    margin: 0;
-    max-width: 24ch;
-    font: 800 clamp(1.15rem, 2.9vw, 2rem)/1 var(--display);
-    font-stretch: 125%;
-    font-variation-settings: "wdth" 125;
-    letter-spacing: -.02em;
-    text-transform: uppercase;
-    text-wrap: balance;
-  }
-  h1 em { font-style: normal; color: var(--red); }
-
-  /* listen live player */
-  .listen {
-    display: inline-flex; align-items: center; gap: .75rem;
-    height: 52px; padding: 0 1.5rem 0 .5rem;
-    border: 1px solid var(--rule); border-radius: 999px;
-    background: var(--panel);
-    color: var(--text);
-    font: 800 .9rem/1 var(--display);
-    font-variation-settings: "wdth" 115;
-    letter-spacing: .12em; text-transform: uppercase;
-    cursor: pointer;
-    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-    transition: border-color .2s, box-shadow .2s, background .2s;
-  }
-  .listen:hover { border-color: rgba(255,255,255,.3); }
-  .listen:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  .listen .ico {
-    width: 38px; height: 38px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: var(--green); box-shadow: 0 0 0 0 var(--green-glow);
-  }
-  .listen .ico svg { width: 16px; height: 16px; fill: #fff; }
-  .listen .pause { display: none; }
-  .listen.on { border-color: var(--green); box-shadow: 0 0 2rem var(--green-glow); }
-  .listen.on .play { display: none; }
-  .listen.on .pause { display: block; }
-  .listen.on .ico { animation: pulse 1.6s ease-out infinite; }
-  .listen.wait .ico { animation: pulse .8s ease-out infinite; }
-  @keyframes pulse { to { box-shadow: 0 0 0 12px rgba(23,164,71,0); } }
-  .listen-note:empty { display: none; }
-  .listen-note { margin-top: -.4rem; font: 500 .72rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .logo, .bg i, .listen .ico { animation: none !important; }
-    .bg i { translate: none !important; scale: none !important; }
-  }
-
-  /* ---------- added: nav, schedule, languages, contact, footer ---------- */
-  /* on now / up next, under the headline */
-  .nownext {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.25rem;
-    margin-top: calc(-1 * clamp(.3rem, 1vw, .6rem));
-    font: 500 .74rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase;
-    color: var(--muted); text-decoration: none;
-  }
-  .nownext[hidden] { display: none; }
-  .nownext b { color: var(--text); font-weight: 800; }
-  .nownext .air::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .5rem; border-radius: 50%; background: var(--green); box-shadow: 0 0 .6rem var(--green-glow); vertical-align: .05em; }
-  .nownext:hover b { text-decoration: underline; text-underline-offset: 3px; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img, svg, canvas { display: block; max-width: 100%; }
   a { color: inherit; }
-  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 3px; }
+  .sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  h2 { text-wrap: balance; }
+  .sub { max-width: 58ch; color: var(--soft); text-wrap: pretty; }
 
-  /* nav sits in the top bar: centred on phones, right-aligned on wider screens */
-  .bar { padding-block: .6rem; }
-  .nav { display: flex; gap: 1.4rem; }
-  .nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; transition: color .2s; }
-  .nav a:hover { color: var(--text); }
-  @media (min-width: 720px) {
-    .bar { justify-content: flex-end; }
-  }
-  /* five menu links need a little less room on small phones */
-  @media (max-width: 479px) { .nav { gap: .9rem; letter-spacing: .08em; } }
+  /* play / pause icons */
+  .ico svg, .mini-btn svg { width: 38%; height: 38%; fill: currentColor; }
+  .listen .pause, .mini-btn .pause, .listen.on .play, .mini.on .mini-btn .play { display: none; }
+  .listen.on .pause, .mini.on .mini-btn .pause { display: block; }
+  .ico .play, .mini-btn .play { translate: 6% 0; }
+  .listen-note:empty { display: none; }
+  /* the button already says Pause while it plays, so "On air now" is for screen readers only and the headline doesn't jump */
+  .live .listen-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-  .join {
-    display: inline-flex; align-items: center; gap: .55rem; min-height: 44px;
-    font: 800 .72rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
-    color: var(--muted); text-decoration: none; transition: color .2s;
+  /* phone menu */
+  .menu-btn { display: none; }
+  @media (max-width: 859px) { .menu-btn { display: inline-flex; } .nav.inline { display: none; } }
+  .menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 76px 24px 32px; background: var(--menu-bg, var(--bg)); color: var(--menu-ink, var(--ink)); overflow: auto; }
+  .menu a { display: block; padding-block: 12px; font: 600 2.4rem/1.1 var(--disp); letter-spacing: -.02em; text-decoration: none; }
+  .menu .menu-close { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: color-mix(in srgb, currentColor 12%, transparent); }
+  .menu-close svg, .r-close svg, .p-nav svg, .arrow svg, .mini-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu { opacity: 0; transition: opacity .2s ease-out, overlay .2s allow-discrete, display .2s allow-discrete; }
+    .menu:popover-open { opacity: 1; }
+    @starting-style { .menu:popover-open { opacity: 0; } }
   }
-  .join:hover { color: var(--text); }
-  .join b { color: var(--red); font-weight: 800; }
 
-  .more, .site-foot { position: relative; z-index: 1; max-width: 72rem; margin: 0 auto; }
-  .sec { padding-block: clamp(3.5rem, 8vw, 6rem); border-top: 1px solid var(--rule); scroll-margin-top: 1rem; }
-  h2 {
-    margin: 0; max-width: 22ch;
-    font: 800 clamp(1.5rem, 4.2vw, 2.6rem)/1.05 var(--display);
-    font-stretch: 125%; font-variation-settings: "wdth" 125;
-    letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance;
-  }
-  h2 em { font-style: normal; color: var(--red); }
-  .sub { margin: 1rem 0 0; max-width: 60ch; color: var(--muted); }
-  .sub strong { color: var(--text); font-weight: 500; }
-  .sample { display: inline-block; margin-top: 1rem; padding: .4rem .7rem; border: 1px dashed rgba(255,255,255,.3); border-radius: 8px; font: 500 .7rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  /* schedule */
+  .filters, .days { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar, .days::-webkit-scrollbar { display: none; }
+  .filters button, .days button { flex: none; min-height: 44px; border: 0; background: none; position: relative; }
+  .day h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .slot { position: relative; }
+  .slot .when { font-variant-numeric: tabular-nums; }
+  .remind { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: inherit; }
+  .remind:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .remind svg { width: 20px; height: 20px; }
 
-  /* schedule: day tabs on small screens, 7-column week on wide screens */
-  .days { display: flex; gap: .4rem; margin: 1.75rem calc(-1 * clamp(16px, 4vw, 40px)) 1rem; padding: 0 clamp(16px, 4vw, 40px) .25rem; overflow-x: auto; scrollbar-width: none; }
-  .days::-webkit-scrollbar { display: none; }
-  .days button {
-    position: relative; /* keeps the hidden day names inside the scrolling row */
-    flex: 1 0 auto; min-width: 3.4rem; min-height: 44px; padding: 0 .9rem;
-    border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); color: var(--muted);
-    font: 800 .74rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer;
-    transition: background .2s, color .2s, border-color .2s;
-  }
-  .days button:hover { border-color: rgba(255,255,255,.3); color: var(--text); }
-  .days button[aria-selected="true"] { background: var(--text); border-color: var(--text); color: var(--void); }
-  .days button.today::after { content: ""; display: inline-block; width: .35rem; height: .35rem; margin-left: .4rem; border-radius: 50%; background: var(--green); vertical-align: .1em; }
-  .day h3 { margin: 0 0 .75rem; font: 800 .74rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .day.today h3 { color: var(--text); }
-  .slots { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
-  .slot { display: grid; gap: .2rem; padding: .9rem 1rem; border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); }
-  .slot .when { font: 800 .76rem/1.2 var(--mono); letter-spacing: .06em; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .slot .show { font: 700 1.05rem/1.25 var(--display); font-variation-settings: "wdth" 105; }
-  .slot .who { color: var(--muted); font-size: .95rem; line-height: 1.35; }
-  .slot-foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .35rem; }
-  .remind { flex: none; margin-left: auto; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; transition: color .2s, border-color .2s, background .2s; }
-  .remind:hover { color: var(--text); border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); }
-  .remind svg { width: 16px; height: 16px; }
-  @media (max-width: 999px) { .remind { width: 44px; height: 44px; } }
-  .remind-dlg {
-    width: min(calc(100% - 32px), 26rem); padding: 1.6rem 1.5rem 1.4rem; border: 1px solid var(--rule); border-radius: 20px;
-    background: #121216; color: var(--text); box-shadow: 0 1.5rem 4rem rgba(0,0,0,.6);
-  }
-  .remind-dlg::backdrop { background: rgba(0,0,0,.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-  .remind-dlg h3 { margin: 0 2.5rem .5rem 0; font: 800 1.25rem/1.15 var(--display); font-variation-settings: "wdth" 120; text-transform: uppercase; }
-  .remind-dlg p { margin: 0; color: var(--muted); }
-  #remind-what { color: var(--text); }
-  .remind-actions { display: grid; gap: .6rem; margin: 1.25rem 0 1rem; }
-  .r-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.1rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); color: var(--text); text-decoration: none; cursor: pointer; font: 800 .74rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; text-align: center; transition: border-color .2s, background .2s; }
-  .r-btn:hover { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.07); }
-  #remind-google { background: var(--text); border-color: var(--text); color: var(--void); }
-  .remind-note { font-size: .9rem; line-height: 1.4; }
-  .r-close { position: absolute; top: .75rem; right: .75rem; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
-  .r-close:hover { color: var(--text); background: rgba(255,255,255,.07); }
-  .r-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-  .slot .lang { justify-self: start; padding: .32rem .55rem; border: 1px solid var(--rule); border-radius: 999px; font: 500 .66rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .slot.now { border-color: var(--green); box-shadow: 0 0 1.5rem var(--green-glow); }
-  .onair { justify-self: start; display: inline-flex; align-items: center; gap: .4rem; font: 800 .64rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
-  .onair::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--green); }
-  .empty { margin: 0; padding: .9rem 1rem; border: 1px dashed var(--rule); border-radius: 14px; color: var(--muted); font-size: .95rem; }
-  @media (min-width: 1000px) {
-    .days { display: none; }
-    .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .75rem; margin-top: 2rem; }
-    .day[hidden] { display: block; }
-    .day h3 { padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
-    .day.today h3 { border-bottom-color: var(--green); }
-    .slot { padding: .75rem; border-radius: 12px; }
-    .slot .show { font-size: .95rem; }
-    .slot .who { font-size: .85rem; }
-  }
-  @media (max-width: 999px) { .day h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+  /* carousel arrows */
+  .arrows { display: flex; gap: 8px; }
+  .arrow { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: color-mix(in srgb, currentColor 12%, transparent); transition: background .2s, opacity .2s; }
+  .arrow:hover { background: color-mix(in srgb, currentColor 22%, transparent); }
+  .arrow:disabled { opacity: .3; cursor: default; }
 
-  /* languages */
-  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.75rem 0 0; padding: 0; }
-  .tags li {
-    display: inline-flex; align-items: baseline; gap: .6rem; padding: .7rem 1.15rem;
-    border: 1px solid var(--rule); border-radius: 999px; background: var(--panel);
-    font: 800 .95rem/1.2 var(--display); font-variation-settings: "wdth" 112; letter-spacing: .05em; text-transform: uppercase;
-    transition: background .2s;
-  }
-  .tags li:has(a) { padding: 0; }
-  .tags li:has(a):hover { background: rgba(255,255,255,.09); }
-  .tags a { display: inline-flex; align-items: baseline; gap: .6rem; padding: .7rem 1.15rem; border-radius: inherit; color: inherit; text-decoration: none; }
-
-  /* language filter on the schedule */
-  .filters { display: flex; align-items: center; gap: .4rem; margin: 1.5rem calc(-1 * clamp(16px, 4vw, 40px)) 0; padding: 0 clamp(16px, 4vw, 40px); overflow-x: auto; scrollbar-width: none; }
-  .filters::-webkit-scrollbar { display: none; }
-  .filters::before { content: "Language"; flex: none; margin-right: .35rem; font: 800 .66rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .filters[hidden] { display: none; }
-  .filters button {
-    position: relative; flex: none; min-height: 40px; padding: 0 .9rem; border: 1px solid var(--rule); border-radius: 999px;
-    background: transparent; color: var(--muted); cursor: pointer;
-    font: 800 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
-    transition: color .2s, border-color .2s, background .2s;
-  }
-  .filters button:hover { color: var(--text); border-color: rgba(255,255,255,.3); }
-  .filters button[aria-pressed="true"] { color: var(--text); border-color: var(--red); background: rgba(227,22,29,.16); }
-  .slot[hidden], .empty[hidden] { display: none; }
-  .tags li:nth-child(odd) { border-color: rgba(227,22,29,.5); }
-  .tags li:nth-child(even) { border-color: rgba(23,164,71,.55); }
-  /* native scripts use the phone's own fonts (Noto, Kohinoor, Segoe), which skips a 70 KB Devanagari web font */
-  .tags .native { font: 500 1.05rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; text-transform: none; color: var(--muted); }
-
-  /* awards */
-  .awards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: clamp(1rem, 2.5vw, 1.5rem); margin: 2rem 0 0; padding: 0; }
-  .award > a { display: flex; flex-direction: column; height: 100%; border: 1px solid var(--rule); border-radius: 16px; background: var(--panel); color: inherit; text-decoration: none; overflow: hidden; transition: border-color .2s, background .2s; }
-  .award > a:hover { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.07); }
-  .award > a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  .award .frame { position: relative; aspect-ratio: 4 / 3; background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent); }
-  .award .frame img { position: absolute; inset: 1rem; width: calc(100% - 2rem); height: calc(100% - 2rem); object-fit: contain; filter: drop-shadow(0 .6rem 1.2rem rgba(0,0,0,.55)); transition: transform .3s ease; }
-  @media (prefers-reduced-motion: no-preference) { .award > a:hover .frame img { transform: scale(1.03); } }
-  .award .cap { display: grid; gap: .35rem; padding: 1rem 1.15rem 1.2rem; border-top: 1px solid var(--rule); }
-  .award .yr { font: 800 .68rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
-  .award .ttl { font: 800 1rem/1.2 var(--display); font-variation-settings: "wdth" 112; letter-spacing: .03em; text-transform: uppercase; }
-  .award .what { font-size: .93rem; line-height: 1.45; color: var(--muted); }
-  /* phones: one swipeable row instead of four tall cards */
-  @media (max-width: 599px) {
-    .awards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-      margin-inline: calc(-1 * clamp(16px, 4vw, 40px)); padding: 0 clamp(16px, 4vw, 40px) .25rem; scroll-padding-inline: clamp(16px, 4vw, 40px); }
-    .awards::-webkit-scrollbar { display: none; }
-    .award { scroll-snap-align: start; }
-    .more .sec .awards { margin-inline: calc(-1 * clamp(1.1rem, 4vw, 3rem)); padding-inline: clamp(1.1rem, 4vw, 3rem); scroll-padding-inline: clamp(1.1rem, 4vw, 3rem); }
-  }
-  .award-dlg { width: min(calc(100% - 24px), 60rem); max-height: calc(100% - 24px); padding: 0; border: 1px solid var(--rule); border-radius: 18px; background: #121216; color: var(--text); box-shadow: 0 1.5rem 4rem rgba(0,0,0,.6); overflow: auto; }
-  .award-dlg::backdrop { background: rgba(0,0,0,.75); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-  .award-dlg img { display: block; width: 100%; height: auto; max-height: calc(100vh - 9rem); max-height: calc(100svh - 9rem); object-fit: contain; background: #0c0c0f; }
-  .award-dlg p { margin: 0; padding: .9rem 3.75rem 1rem 1.15rem; color: var(--muted); font-size: .95rem; line-height: 1.4; }
-  .award-dlg p b { color: var(--text); font-weight: 500; }
-  .award-dlg .r-close { top: auto; bottom: .35rem; right: .35rem; }
-
-  /* also on DAB+, under Listen Live */
-  .also-on { display: block; box-sizing: border-box; margin: calc(-1 * clamp(.2rem, .8vw, .5rem)) 0 0; font: 500 .74rem/1.45 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; text-wrap: balance; }
-  .also-on[hidden] { display: none; }
-  .also-on svg { display: inline-block; width: 1rem; height: 1rem; margin-right: .45rem; vertical-align: -.22em; fill: none; stroke: var(--green); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .also-on b { color: var(--text); font-weight: 800; }
-
-  /* photo gallery */
-  /* rows of equal height, every picture whole: each one's width follows its own shape (--ar) */
-  .photos { --row: clamp(12rem, 26vw, 15.5rem); list-style: none; display: flex; flex-wrap: wrap; gap: clamp(.5rem, 1.5vw, .9rem); margin: 2rem 0 0; padding: 0; }
-  .photos::after { content: ""; flex: 1000 1 0; } /* keeps a short last row at its normal size */
-  @media (max-width: 559px) { .photos { --row: calc(55vw - 2.5rem); } .photos::after { content: none; } } /* phones: wide pictures alone, tall ones in pairs */
-  .photo { flex: var(--ar) 1 calc(var(--ar) * var(--row)); min-width: 0; }
-  .photo[hidden] { display: none; }
-  .photo > a { display: block; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: #0c0c0f; color: inherit; }
-  .photo > a:hover { border-color: rgba(255,255,255,.45); }
-  .photo > a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  .photo img { display: block; width: 100%; height: auto; }
-  .more-photos { display: block; min-height: 44px; margin: 1.5rem auto 0; padding: 0 1.5rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); color: var(--text); font: 800 .78rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
-  .more-photos:hover { border-color: rgba(255,255,255,.3); }
-  .more-photos[hidden] { display: none; }
-  .photo-dlg { width: min(calc(100% - 24px), 46rem); }
-  .photo-dlg p { min-height: 3.2rem; padding-left: 7.25rem; }
-  .photo-dlg p a { color: var(--text); text-underline-offset: .2em; white-space: nowrap; }
-  .photo-dlg .p-num { margin-right: .6rem; font: 500 .72rem/1 var(--mono); letter-spacing: .08em; color: var(--muted); }
-  .p-nav { position: absolute; bottom: .35rem; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
-  .p-nav:hover { color: var(--text); background: rgba(255,255,255,.07); }
-  .p-nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .p-prev { left: .35rem; }
-  .p-next { left: 3.35rem; }
-
-  /* contact */
-  .contact-grid { display: grid; gap: clamp(2.5rem, 5vw, 4rem); margin-top: 2.25rem; }
-  @media (min-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; } }
-  @media (min-width: 900px) { .contact-grid:has(> #form-wrap[hidden]) { grid-template-columns: minmax(0, 1fr); max-width: 40rem; } }
-  .form { display: grid; gap: 1.15rem; position: relative; }
-  .row2 { display: grid; gap: 1.15rem; }
-  @media (min-width: 600px) { .row2 { grid-template-columns: 1fr 1fr; } }
-  .field { display: grid; gap: .45rem; align-content: start; }
-  .field label { font: 800 .72rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-  .field label .opt { font-weight: 500; color: var(--muted); }
-  .field input, .field select, .field textarea {
-    width: 100%; min-height: 50px; padding: .8rem .95rem;
-    font: 400 1rem/1.4 var(--body); color: var(--text);
-    background: rgba(255,255,255,.05); border: 1px solid var(--rule); border-radius: 12px;
-    transition: border-color .2s, background .2s;
-  }
-  .field textarea { min-height: 9rem; resize: vertical; }
-  .field select { appearance: none; -webkit-appearance: none; padding-right: 2.6rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23a19d98' stroke-width='1.8'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .95rem center; background-size: 16px; }
-  .field select option { background: #141418; color: var(--text); }
-  .field input:hover, .field select:hover, .field textarea:hover { border-color: rgba(255,255,255,.25); }
-  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--text); background: rgba(255,255,255,.07); }
-  .field [aria-invalid="true"] { border-color: var(--red); }
-  .err { margin: 0; color: #ff7b7f; font-size: .92rem; line-height: 1.35; }
-  .err:empty, .hint:empty { display: none; }
-  .hint { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.4; }
-  .hint a { color: var(--text); }
-  .hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
-  .privacy { margin: 0; color: var(--muted); font-size: .92rem; line-height: 1.45; }
-  .privacy a { color: var(--text); }
-  .send {
-    justify-self: start; display: inline-flex; align-items: center; gap: .6rem;
-    height: 52px; padding: 0 1.75rem; border: 0; border-radius: 999px;
-    background: var(--red); color: #fff; cursor: pointer;
-    font: 800 .9rem/1 var(--display); font-variation-settings: "wdth" 115; letter-spacing: .12em; text-transform: uppercase;
-    transition: box-shadow .2s, opacity .2s;
-  }
-  .send:hover { box-shadow: 0 0 2rem var(--red-glow); }
+  /* form */
+  .form { position: relative; display: grid; gap: 22px; }
+  .row2 { display: grid; gap: 22px; }
+  @media (min-width: 620px) { .row2 { grid-template-columns: 1fr 1fr; } }
+  .field { display: grid; gap: 6px; align-content: start; min-width: 0; }
+  .field label { font-weight: 600; font-size: .9375rem; }
+  .field .opt { font-weight: 400; opacity: .75; }
+  .field input, .field select, .field textarea { width: 100%; min-height: 52px; font-size: 1.0625rem; line-height: 1.4; border-radius: 0; }
+  .field textarea { min-height: 8.5rem; resize: vertical; }
+  .field select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-size: 7px 7px; background-position: right 21px center, right 14px center; background-repeat: no-repeat; }
+  .err { font-size: .9375rem; line-height: 1.35; }
+  .err:empty, .hint:empty, .status:empty { display: none; }
+  .hint, .privacy { font-size: .9375rem; line-height: 1.45; }
+  .send { justify-self: start; min-height: 56px; padding-inline: 30px; border: 0; border-radius: 999px; font-weight: 650; }
   .send[disabled] { opacity: .6; cursor: progress; }
-  .status { padding: 1rem 1.1rem; border: 1px solid var(--rule); border-radius: 12px; line-height: 1.45; }
-  .status:empty { display: none; }
-  .status.bad { border-color: var(--red); background: rgba(227,22,29,.08); }
-  .status a { color: var(--text); }
-  .done { padding: 1.5rem; border: 1px solid var(--green); border-radius: 16px; background: rgba(23,164,71,.07); box-shadow: 0 0 2rem var(--green-glow); }
-  .done h3 { margin: 0 0 .5rem; font: 800 1.2rem/1.2 var(--display); font-variation-settings: "wdth" 120; text-transform: uppercase; }
-  .done p { margin: 0 0 1rem; color: var(--muted); }
-  .done button { min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); color: var(--text); font: 800 .72rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; }
-
-  .reach h3 { margin: 0 0 .9rem; font: 800 .74rem/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-  .direct { list-style: none; margin: 0 0 2.25rem; padding: 0; display: grid; gap: .6rem; }
-  .direct a { display: flex; align-items: center; gap: .85rem; padding: .8rem 1rem; border: 1px solid var(--rule); border-radius: 14px; background: var(--panel); text-decoration: none; overflow-wrap: anywhere; transition: border-color .2s; }
-  .direct a:hover { border-color: rgba(255,255,255,.3); }
-  .direct .i { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.07); }
-  .direct .i svg { width: 18px; height: 18px; }
-  .direct small { display: block; font: 800 .66rem/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-  .socials a { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 50%; background: var(--panel); transition: background .2s, color .2s, border-color .2s; }
-  .socials a:hover { background: var(--text); border-color: var(--text); color: var(--void); }
-  .socials svg { width: 20px; height: 20px; }
+  .done { padding: 28px; }
+  .done h3 { font: 700 1.6rem/1.15 var(--disp); margin-bottom: 8px; }
+  .done button { margin-top: 18px; min-height: 48px; padding-inline: 22px; border: 0; border-radius: 999px; font-weight: 600; background: color-mix(in srgb, currentColor 16%, transparent); }
+  .direct a { text-decoration: none; }
+  .direct svg { width: 20px; height: 20px; }
+  .socials { display: flex; gap: 10px; }
+  .socials a { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, currentColor 12%, transparent); transition: background .2s; }
+  .socials a:hover { background: color-mix(in srgb, currentColor 24%, transparent); }
+  .socials svg { width: 21px; height: 21px; }
   .socials:empty, .direct:empty { display: none; }
 
-  /* mini player */
-  .mini {
-    position: fixed; z-index: 20; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom));
-    width: min(calc(100% - 24px), 30rem);
-    display: flex; align-items: center; gap: .8rem; padding: .45rem .5rem .45rem .45rem;
-    border: 1px solid var(--rule); border-radius: 999px;
-    background: rgba(16,16,20,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-    box-shadow: 0 .75rem 2.5rem rgba(0,0,0,.55);
-    transform: translate(-50%, calc(100% + 24px)); visibility: hidden;
-    transition: transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s linear .35s, border-color .2s, box-shadow .2s;
-  }
-  .mini.show { transform: translate(-50%, 0); visibility: visible; transition: transform .35s cubic-bezier(.2,.7,.2,1), visibility 0s, border-color .2s, box-shadow .2s; }
-  .mini.on { border-color: var(--green); box-shadow: 0 .75rem 2.5rem rgba(0,0,0,.55), 0 0 1.5rem var(--green-glow); }
-  .mini-btn { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--green); cursor: pointer; }
-  .mini-btn svg { width: 16px; height: 16px; fill: #fff; }
-  .mini-btn .pause, .mini.on .mini-btn .play { display: none; }
-  .mini.on .mini-btn .pause { display: block; }
-  .mini.on .mini-btn, .mini.wait .mini-btn { animation: pulse 1.6s ease-out infinite; }
-  .mini-info { flex: 1; min-width: 0; display: grid; line-height: 1.25; }
-  .mini-info strong { font: 800 .8rem/1.3 var(--display); font-variation-settings: "wdth" 115; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mini-live { margin-left: .35rem; padding: .1rem .4rem; border-radius: 4px; background: var(--red); color: #fff; font: 800 .6rem/1 var(--mono); letter-spacing: .1em; vertical-align: .1em; }
-  #mini-show { color: var(--muted); font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mini-top { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--muted); transition: color .2s, background .2s; }
-  .mini-top:hover { color: var(--text); background: rgba(255,255,255,.07); }
-  .mini-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  @media (prefers-reduced-motion: reduce) { .mini, .mini.show { transition: none; } .mini .mini-btn { animation: none !important; } }
+  /* pop-ups */
+  dialog.remind-dlg { width: min(calc(100% - 32px), 27rem); padding: 28px; border: 0; border-radius: var(--dlg-r, 22px); background: var(--dlg, #17171a); color: var(--dlg-ink, #f5f5f3); box-shadow: 0 30px 90px rgba(0,0,0,.5); }
+  dialog.remind-dlg::backdrop { background: rgba(0,0,0,.72); }
+  .remind-dlg h3 { margin-right: 48px; font: 700 1.6rem/1.15 var(--disp); letter-spacing: -.01em; }
+  .remind-dlg p { margin-top: 8px; opacity: .85; }
+  .remind-actions { display: grid; gap: 10px; margin-block: 22px 12px; }
+  .r-btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding-inline: 20px; border: 0; border-radius: 999px; background: color-mix(in srgb, currentColor 14%, transparent); font-weight: 600; text-decoration: none; text-align: center; }
+  #remind-google { background: var(--dlg-ink, #f5f5f3); color: var(--dlg, #17171a); }
+  .remind-note { font-size: .9375rem; }
+  .r-close { position: absolute; top: 12px; right: 12px; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; }
+  .r-close:hover, .p-nav:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+  dialog.award-dlg { width: min(calc(100% - 24px), 62rem); max-height: calc(100% - 24px); padding: 0; overflow: auto; }
+  dialog.photo-dlg { width: min(calc(100% - 24px), 46rem); }
+  .award-dlg img { width: 100%; height: auto; max-height: calc(100svh - 7.5rem); object-fit: contain; background: #000; }
+  .award-dlg p { margin: 0; padding: 18px 68px 20px 22px; opacity: 1; font-size: 1rem; line-height: 1.4; }
+  .photo-dlg p { min-height: 64px; padding-left: 122px; }
+  .photo-dlg .p-num { margin-right: 10px; font-variant-numeric: tabular-nums; opacity: .7; }
+  .award-dlg .r-close { top: auto; bottom: 8px; right: 8px; }
+  .p-nav { position: absolute; bottom: 8px; width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; }
+  .p-prev { left: 8px; } .p-next { left: 60px; }
+
+  /* docked player */
+  .mini { position: fixed; z-index: 40; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); width: min(calc(100% - 24px), 27rem); display: flex; align-items: center; gap: 14px; padding: 8px; visibility: hidden; transform: translate(-50%, calc(100% + 28px)); transition: transform .28s cubic-bezier(.32,0,.67,0), visibility 0s linear .28s; }
+  .mini.show { visibility: visible; transform: translate(-50%, 0); transition: transform .45s cubic-bezier(.22,1,.36,1), visibility 0s; }
+  .mini-btn { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border: 0; border-radius: 50%; }
+  .mini-info { flex: 1; min-width: 0; line-height: 1.3; }
+  .mini-info strong { display: block; font-weight: 650; }
+  .mini-info span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9375rem; opacity: .8; }
+  .mini-top { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; }
+  @media (prefers-reduced-motion: reduce) { .mini, .mini.show { transition: none; } }
 
   /* footer */
-  .site-foot { display: grid; gap: 1.5rem; padding-block: 2.5rem calc(6.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
-  @media (min-width: 800px) { .site-foot { grid-template-columns: 1fr auto; align-items: center; } .foot-end { grid-column: 1 / -1; } }
-  .foot-brand { margin: 0 0 .75rem; }
-  .foot-brand strong { display: block; font: 800 1rem/1.2 var(--display); font-variation-settings: "wdth" 125; letter-spacing: -.01em; text-transform: uppercase; }
-  .foot-brand span { color: var(--muted); font-size: .95rem; }
-  .foot-contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-  .foot-contact a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; overflow-wrap: anywhere; }
-  .foot-contact a:hover { text-decoration-color: var(--text); }
-  .foot-contact li { display: inline-flex; align-items: center; gap: .5rem; }
-  .foot-contact li[hidden] { display: none; }
-  .foot-contact .lbl { font: 800 .66rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  .site-foot .socials a { width: 44px; height: 44px; }
-  .install { margin-top: 1rem; }
-  .install .r-btn { display: inline-flex; gap: .6rem; padding-left: .6rem; }
-  .install .r-btn img { width: 28px; height: 28px; border-radius: 7px; }
-  .install-hint { max-width: 26rem; margin: .75rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
-  .install-hint strong { color: var(--text); font-weight: 500; }
-  .install-hint svg { width: 1.1em; height: 1.1em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-  .foot-logo { display: block; width: clamp(120px, 30vw, 150px); height: auto; }
-  .legal { margin: 0; font: 500 .7rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .foot-contact { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .foot-contact li { display: inline-flex; align-items: center; gap: 8px; }
+  .foot-contact .lbl { opacity: .7; }
+  .foot-contact a { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px; }
+  .install { margin-top: 16px; }
+  .install .r-btn { display: inline-flex; padding-left: 12px; }
+  .install .r-btn img { width: 30px; height: 30px; border-radius: 8px; }
+  .install-hint { max-width: 26rem; margin-top: 12px; }
+  .install-hint svg { display: inline; width: 1.1em; height: 1.1em; vertical-align: -.15em; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  h1, h2, .done h3, .remind-dlg h3 { font-stretch: 125%; }
+
+  /* red and green lights behind the page: they drift, and trade places as you scroll. Dim until the radio plays. */
+  .bg { --p: 0; position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; opacity: .72; transition: opacity .9s ease-out; }
+  .live .bg { opacity: 1; } .tuning .bg { opacity: .45; }
+  .bg i { position: absolute; border-radius: 50%; will-change: transform; background: radial-gradient(closest-side, rgb(var(--c) / var(--a)), rgb(var(--c) / calc(var(--a) * .62)) 30%, rgb(var(--c) / calc(var(--a) * .24)) 58%, rgb(var(--c) / calc(var(--a) * .06)) 80%, transparent); }
+  .bg i:nth-child(1) { --c: 227 22 29; --a: .58; width: 80vmax; height: 66vmax; left: -46vmax; top: -2vmax; translate: calc(var(--p) * 60vw) calc(var(--p) * 40vh); }
+  .bg i:nth-child(2) { --c: 23 164 71; --a: .5; width: 80vmax; height: 64vmax; right: -30vmax; bottom: -28vmax; translate: calc(var(--p) * -52vw) calc(var(--p) * -68vh); }
+  .bg i:nth-child(3) { --c: 227 22 29; --a: .2; width: 50vmax; height: 50vmax; left: 6%; top: 52%; translate: calc(var(--p) * 28vw) calc(var(--p) * -45vh); }
+  .bg i:nth-child(4) { --c: 23 164 71; --a: .26; width: 52vmax; height: 42vmax; right: -6%; top: -14vmax; translate: calc(var(--p) * -30vw) calc(var(--p) * 60vh); }
+  @media (prefers-reduced-motion: no-preference) {
+    .bg i:nth-child(1) { animation: driftA 22s ease-in-out infinite alternate; }
+    .bg i:nth-child(2) { animation: driftB 26s ease-in-out infinite alternate; }
+    .bg i:nth-child(3) { animation: driftC 30s ease-in-out infinite alternate; }
+    .bg i:nth-child(4) { animation: driftD 24s ease-in-out infinite alternate; }
+    @keyframes driftA { to { transform: translate(10vw, 10vh) scale(1.12); } }
+    @keyframes driftB { to { transform: translate(-14vw, -14vh) scale(1.15); } }
+    @keyframes driftC { from { transform: translate(-10vw, 8vh) scale(.85); } to { transform: translate(16vw, -14vh) scale(1.2); } }
+    @keyframes driftD { to { transform: translate(-12vw, 22vh) scale(.92); } }
+  }
+
+  .hero { --mic-h: min(80svh, 1000px); position: relative; display: flex; flex-direction: column; min-height: max(640px, 100svh); padding-inline: var(--pad); overflow: clip; isolation: isolate; }
+  .top { display: flex; align-items: flex-start; gap: 28px; padding-top: 22px; }
+  .top .logo { width: clamp(132px, 16vw, 232px); height: auto; }
+  .top .menu-btn { margin-left: auto; }
+  @media (min-width: 860px) { .nav.inline { display: flex; gap: clamp(16px, 2.2vw, 34px); margin-left: auto; padding-top: 6px; } }
+  .nav.inline a { padding-block: 10px; text-decoration: none; font-weight: 550; color: #d6d6da; transition: color .2s; }
+  .nav.inline a:hover { color: #fff; }
+  .menu-btn { align-items: center; min-height: 48px; padding-inline: 20px; border: 0; border-radius: 999px; background: rgba(255,255,255,.13); font-weight: 600; }
+
+  /* the microphone: four renders of the same shot, one per light. Only opacity ever animates. */
+  .mic { position: absolute; z-index: -1; top: 4px; left: 50%; height: var(--mic-h); aspect-ratio: 1240 / 1520; translate: -50% 0; -webkit-mask-image: linear-gradient(#000 60%, transparent 88%); mask-image: linear-gradient(#000 60%, transparent 88%); }
+  .mic span, .mic img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mic img { transition: opacity .5s ease-out; }
+  .mic .r img, .mic .g img { opacity: .62; } .mic .w img { opacity: .3; }
+  .tuning .mic .r img, .tuning .mic .g img { opacity: .25; } .tuning .mic .w img { opacity: .1; }
+  .live .mic .r img { opacity: 1; transition: opacity .7s cubic-bezier(.22,1,.36,1); }
+  .live .mic .g img { opacity: 1; transition: opacity .7s cubic-bezier(.22,1,.36,1) .18s; }
+  .live .mic .w img { opacity: 1; transition: opacity 1.1s cubic-bezier(.22,1,.36,1) .42s; }
+  @media (prefers-reduced-motion: no-preference) {
+    .live .mic .r { animation: breathe 2.7s ease-in-out 1.2s infinite alternate; }
+    .live .mic .g { animation: breathe 3.4s ease-in-out 1.9s infinite alternate; }
+    .live .mic .w { animation: breathe 4.6s ease-in-out 1.6s infinite alternate; }
+    @keyframes breathe { 0% { opacity: 1; } 35% { opacity: .72; } 60% { opacity: .94; } 100% { opacity: .5; } }
+  }
+  /* the sound wave: curtains of light running out of both sides of the microphone (drawn in the script) */
+  .spectrum { position: absolute; z-index: -2; left: 0; top: calc(4px + var(--mic-h) * .375); width: 100%; height: calc(var(--mic-h) * .9); translate: 0 -50%; }
+
+  .pitch { display: grid; justify-items: center; margin-top: auto; padding-bottom: clamp(26px, 5svh, 56px); text-align: center; }
+  h1 { font: 800 clamp(2.2rem, 5.15vw, 6.4rem)/1 var(--disp); font-stretch: 125%; letter-spacing: -.035em; text-transform: uppercase; text-shadow: 0 2px 34px rgba(6,6,8,.75); }
+  h1 em { font-style: normal; color: #ff2a32; }
+  .nownext { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 26px; margin-top: 16px; text-decoration: none; color: #c6c6cb; }
+  .nownext b { color: var(--ink); font-weight: 650; }
+  .nownext .air::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: #22c55e; vertical-align: .06em; }
+  .nownext:hover b { text-decoration: underline; text-underline-offset: 4px; }
+  .listen { display: inline-flex; align-items: center; gap: 18px; margin-top: 24px; padding: 0 32px 0 0; border: 0; border-radius: 999px; background: #fff; color: #08080a; font-weight: 700; font-size: 1.25rem; letter-spacing: -.01em; transition: transform .16s ease-out; }
+  .listen:active { transform: scale(.97); }
+  .listen .ico { width: 62px; height: 62px; margin: 5px 0 5px 5px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: #fff; }
+  .listen.on .ico { background: var(--red); }
+  .also-on { margin-top: 14px; color: #c6c6cb; } .also-on b { color: var(--ink); font-weight: 650; }
+  .listen-note { margin-top: 10px; color: #c6c6cb; }
+  @media (max-width: 859px) {
+    .hero { --mic-h: min(136vw, 64svh); min-height: max(660px, 100svh); }
+    .mic { top: 70px; -webkit-mask-image: linear-gradient(#000 52%, transparent 86%); mask-image: linear-gradient(#000 52%, transparent 86%); }
+    .spectrum { top: calc(70px + var(--mic-h) * .375); }
+    h1 { font-size: min(9.6vw, 4.6rem); line-height: 1.02; } h1 span { display: block; }
+    .nownext { flex-direction: column; align-items: center; margin-top: 14px; }
+    .listen { margin-top: 20px; }
+  }
+
+  @media (min-width: 860px) and (max-width: 1180px) { /* keep the microphone clear of the menu */
+    .hero { --mic-h: min(74svh, 900px); } .mic { top: 46px; } .spectrum { top: calc(46px + var(--mic-h) * .375); }
+  }
+
+  /* sections take turns: a grey card, then open on the lights */
+  main { display: grid; gap: clamp(56px, 8vw, 116px); padding-top: clamp(20px, 3vw, 40px); }
+  .sec, .site-foot { --out: clamp(10px, 2.6vw, 40px); --pad: calc(max(var(--out), (100vw - 96rem) / 2) + var(--card)); min-width: 0; padding-inline: var(--pad); } /* open sections line up with the words inside the cards */
+  .sec.card { width: min(100% - 2 * var(--out), 96rem); margin-inline: auto; padding: clamp(36px, 5.4vw, 84px) var(--card); border-radius: clamp(22px, 2.6vw, 38px); background: rgba(33,33,39,.66); --pad: var(--card); }
+  @media (prefers-reduced-transparency: reduce) { .sec.card { background: #1b1b20; } }
+  h2 { font: 780 clamp(1.7rem, 3.7vw, 3.6rem)/1.04 var(--disp); font-stretch: 125%; letter-spacing: -.03em; text-transform: uppercase; max-width: 17ch; }
+  .sec .sub { margin-top: 16px; }
+
+  .sched { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  @media (min-width: 1000px) { .sched { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 60px; } .sched > div:first-child { position: sticky; top: 40px; align-self: start; } }
+  .sample { margin-top: 14px; color: var(--soft); }
+  #on-now strong { color: var(--ink); font-weight: 600; }
+  .days { gap: 0; border-bottom: 1px solid var(--line); }
+  .days button { flex: 1 0 auto; padding: 0 14px; min-height: 52px; color: var(--soft); font-weight: 600; }
+  .days button::before { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: #fff; scale: 0 1; transition: scale .3s cubic-bezier(.22,1,.36,1); }
+  .days button:hover { color: #fff; }
+  .days button[aria-selected="true"] { color: #fff; } .days button[aria-selected="true"]::before { scale: 1; }
+  .filters { margin-bottom: 10px; } .filters button { padding-inline: 16px; border-radius: 999px; color: var(--soft); font-weight: 500; }
+  .filters button:hover { color: #fff; } .filters button[aria-pressed="true"] { background: rgba(255,255,255,.13); color: #fff; }
+  .slot { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; column-gap: 20px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .slot .when { grid-row: 1 / 3; color: var(--soft); }
+  .slot .show { grid-column: 2; font-size: 1.4rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+  .slot .who { grid-column: 2; color: var(--soft); }
+  .slot .slot-foot { grid-area: 1 / 3 / 3 / 4; display: flex; align-items: center; gap: 14px; color: var(--soft); }
+  .slot .onair { position: absolute; left: 0; bottom: 14px; display: flex; align-items: center; gap: 8px; font-weight: 600; color: #fff; }
+  .slot .onair::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+  .slot.now { background: linear-gradient(90deg, rgba(240,32,42,.26), rgba(240,32,42,.03) 42%, rgba(24,185,87,.03) 58%, rgba(24,185,87,.24)); margin-inline: -20px; padding: 26px 20px; border-radius: 14px; border-color: transparent; }
+  .slot.now .when { align-self: start; color: #fff; } .slot.now .onair { left: 20px; bottom: 24px; } .slot.now .who, .slot.now .slot-foot { color: #d6d6da; }
+  .empty { padding: 22px 0; color: var(--soft); }
+  @media (max-width: 640px) { .slot { grid-template-columns: minmax(0, 1fr) auto; } .slot .when { grid-area: 1 / 1; } .slot .show { grid-area: 2 / 1; } .slot .who { grid-area: 3 / 1; } .slot .slot-foot { grid-area: 1 / 2 / 4 / 3; } .slot .lang { display: none; } .slot .onair { left: auto !important; right: 72px; top: 26px; bottom: auto !important; } .slot.now { margin-inline: -14px; padding-inline: 14px; } }
+
+  .tags { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px clamp(28px, 4.6vw, 76px); margin-top: clamp(24px, 3vw, 44px); }
+  .tags li { font-size: clamp(2.3rem, 6.4vw, 6.2rem); font-weight: 260; letter-spacing: -.045em; line-height: 1.24; }
+  .tags a { text-decoration: none; transition: color .2s; } .tags a:hover { color: #ff4a52; } .tags li:nth-child(even) a:hover { color: #35d777; }
+  .tags .native { margin-left: .28em; font: 400 .5em/1.2 system-ui, sans-serif; letter-spacing: 0; color: var(--soft); }
+
+  /* one community section: certificates and photos in a single sliding row */
+  .community > i { display: block; } .community .sub { max-width: 46ch; }
+  .c-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-block: 26px 22px; } .c-bar .filters { margin: 0 0 0 -16px; } @media (max-width: 380px) { .c-bar .filters { gap: 0; } .c-bar .filters button { padding-inline: 12px; } .c-bar .filters { margin-left: -12px; } }
+  .mix { --row: clamp(280px, 48svh, 500px); display: flex; gap: clamp(12px, 1.4vw, 22px); margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad); scroll-padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .mix::-webkit-scrollbar { display: none; }
+  .mix > li { flex: none; width: calc(var(--row) * var(--ar)); height: auto; aspect-ratio: auto; scroll-snap-align: start; }
+  .mix a { display: block; height: auto; text-decoration: none; } .mix .frame { display: block; }
+  .mix img { width: 100%; height: var(--row); object-fit: contain; }
+  .mix .cap { display: grid; gap: 3px; padding-top: 16px; } .mix .yr { order: 2; color: var(--soft); display: none; } .mix .ttl { font-weight: 650; font-size: 1.125rem; line-height: 1.3; } .mix .what { max-width: 44ch; color: #c6c6cb; line-height: 1.45; }
+  @media (max-width: 600px) { .mix { --row: 62vw; } .mix > .award { width: max(calc(var(--row) * var(--ar)), 60vw); } .mix > .award img { width: auto; max-width: 100%; } .c-bar { margin-block: 20px 18px; } .c-bar .arrows { display: none; } }
+
+  .contact-grid { display: grid; gap: 56px; margin-top: clamp(32px, 4vw, 60px); }
+  @media (min-width: 960px) { .contact-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 110px; } }
+  .field input, .field select, .field textarea { padding: 10px 0; border: 0; border-bottom: 1px solid rgba(255,255,255,.38); background-color: transparent; transition: border-color .2s; }
+  .field select option { background: #17171a; }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: #fff; }
+  .field :is(input, select, textarea):focus { outline: none; border-color: #fff; box-shadow: 0 1px 0 #fff; }
+  .field label { color: var(--soft); font-weight: 500; }
+  .field [aria-invalid="true"] { border-color: #ff6a70; } .err { color: #ff8a8f; } .hint, .privacy { color: var(--soft); }
+  .send { background: #fff; color: #08080a; } .status.bad { padding: 16px 18px; border-radius: 14px; background: rgba(240,32,42,.2); }
+  .done { border-radius: 20px; background: linear-gradient(120deg, rgba(24,185,87,.28), rgba(24,185,87,.06)); }
+  .reach h3 { color: var(--soft); font-weight: 500; font-size: 1rem; }
+  .direct { margin: 6px 0 40px; } .direct li + li { border-top: 1px solid var(--line); }
+  .direct a { display: block; padding-block: 16px; font-size: clamp(1.6rem, 2.5vw, 2.3rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.2; transition: color .2s; }
+  .direct a:hover { color: #ff4a52; } .direct .i { display: none; } .direct small { display: block; font-size: 1rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
+  .reach .socials { margin-top: 14px; }
+
+  .site-foot { display: grid; gap: 36px; margin-top: clamp(64px, 9vw, 130px); padding: 44px var(--pad) calc(120px + env(safe-area-inset-bottom)); }
+  .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+  .site-foot .logo { width: 260px; height: auto; } .foot-logo { width: 130px; height: auto; } .legal { color: #c6c6cb; }
+  .mini { border-radius: 999px; background: #f4f4f2; color: #08080a; box-shadow: 0 16px 50px rgba(0,0,0,.6); }
+  .mini-btn { background: var(--green); color: #fff; } .mini.on .mini-btn { background: var(--red); }
+  .menu { --menu-bg: #060608; } .menu a { font-stretch: 125%; font-weight: 750; font-size: 1.9rem; text-transform: uppercase; }
+  @media (max-width: 379px) { h2 { font-size: 1.4rem; } }
 </style>
-
 </head>
-<body>
-<div class="wrap" id="top">
-  <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-  <header class="bar">
-    <nav class="nav" aria-label="Main">
-      <a href="#schedule">Schedule</a>
-      <a href="#languages">Languages</a>
-      <a href="#awards">Awards</a>
-      <a href="#photos">Photos</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="stage">
-        <img class="logo" src="logo.webp" srcset="logo-640.webp 640w, logo-800.webp 800w, logo-1100.webp 1100w, logo.webp 1400w"
-             sizes="(min-width: 720px) 640px, 92vw" width="1400" height="870" fetchpriority="high"
-             alt="Radio Aapki Awaaz, The Voice of Our Community">
-        <canvas class="spectrum" id="spectrum" aria-hidden="true"></canvas>
-      </div>
-
-      <div class="foot">
-        <h1>Birmingham, we're <em>live</em>.</h1>
-        <a class="nownext" id="now-next" href="#schedule" hidden></a>
-        <button class="listen" id="listen" type="button" aria-pressed="false">
-          <span class="ico" aria-hidden="true">
-            <svg class="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg>
-            <svg class="pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
-          </span>
-          <span id="listen-label">Listen Live</span>
-        </button>
-        <div class="listen-note" id="listen-note" role="status" aria-live="polite"></div>
-        <p class="also-on" id="also-on" hidden></p>
-        <audio id="radio" preload="none"></audio>
-        <a class="join" href="#contact">Join our community <b aria-hidden="true">&darr;</b></a>
-      </div>
-    </section>
-  </main>
-</div>
-
-<div class="more">
-  <section class="sec" id="schedule" aria-labelledby="schedule-h">
-    <h2 id="schedule-h">What's on <em>this week</em></h2>
-    <p class="sub">All times are UK time. <span id="on-now"></span></p>
-    <p class="sample" id="sample-note" hidden>Sample line-up. Real shows coming soon.</p>
-    <div class="filters" id="lang-filter" role="group" aria-label="Show programmes in" hidden></div>
-    <p class="sr-only" id="filter-status" role="status" aria-live="polite"></p>
-    <div class="days" id="day-tabs" role="tablist" aria-label="Day of the week"></div>
-    <div class="week" id="week"></div>
+<body id="top">
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="hero">
+  <canvas class="spectrum" id="spectrum" aria-hidden="true"></canvas>
+  <!-- one shot of the microphone, a picture per light; the script and CSS only ever change how bright each one is.
+       On phones the smaller copies are sharp enough, so sizes asks for less than the real width there -->
+  <div class="mic" aria-hidden="true">
+    <img src="mic/body-1100.webp" srcset="mic/body-760.webp 760w, mic/body-1100.webp 1100w" sizes="(max-width: 859px) 250px, 60svh" width="1240" height="1520" alt="">
+    <img src="mic/key-1100.webp" srcset="mic/key-760.webp 760w, mic/key-1100.webp 1100w" sizes="(max-width: 859px) 250px, 60svh" width="1240" height="1520" alt="" fetchpriority="high">
+    <span class="r"><img src="mic/red-1100.webp" srcset="mic/red-760.webp 760w, mic/red-1100.webp 1100w" sizes="(max-width: 859px) 250px, 60svh" width="1240" height="1520" alt=""></span>
+    <span class="g"><img src="mic/green-1100.webp" srcset="mic/green-760.webp 760w, mic/green-1100.webp 1100w" sizes="(max-width: 859px) 250px, 60svh" width="1240" height="1520" alt=""></span>
+    <span class="w"><img src="mic/white-1100.webp" srcset="mic/white-760.webp 760w, mic/white-1100.webp 1100w" sizes="(max-width: 859px) 250px, 60svh" width="1240" height="1520" alt=""></span>
+  </div>
+  <div class="top"><img class="logo" src="logo-640.webp" srcset="logo-640.webp 640w, logo-800.webp 800w, logo-1100.webp 1100w" sizes="232px" width="1400" height="870" alt="Radio Aapki Awaaz, The Voice of Our Community" ><nav class="nav inline" aria-label="Main"><a href="#schedule">Schedule</a><a href="#languages">Languages</a><a href="#community">Community</a><a href="#contact">Contact</a></nav><button class="menu-btn" type="button" popovertarget="menu">Menu</button><nav class="nav menu" id="menu" popover aria-label="Main"><a href="#schedule">Schedule</a><a href="#languages">Languages</a><a href="#community">Community</a><a href="#contact">Contact</a><button class="menu-close" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></nav></div>
+  <div class="pitch">
+    <h1><span>Birmingham,</span> <span>we're <em>live</em>.</span></h1>
+    <a class="nownext" id="now-next" href="#schedule" hidden></a>
+    <button class="listen" id="listen" type="button" aria-pressed="false"><span class="ico" aria-hidden="true"><svg class="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></span><span id="listen-label">Listen live</span></button>
+    <p class="also-on" id="also-on" hidden></p><p class="listen-note" id="listen-note" role="status" aria-live="polite"></p>
+  </div>
+</header>
+<main>
+  <section class="sec card" id="schedule" aria-labelledby="schedule-h">
+    <div class="sched">
+      <div><h2 id="schedule-h">What's on this week</h2><p class="sub">All times are UK time. <span id="on-now"></span></p><p class="sample" id="sample-note" hidden>Sample line-up. Real shows coming soon.</p></div>
+      <div><div class="filters" id="lang-filter" role="group" aria-label="Show programmes in" hidden></div><p class="sr-only" id="filter-status" role="status" aria-live="polite"></p><div class="days" id="day-tabs" role="tablist" aria-label="Day of the week"></div><div class="week" id="week"></div></div>
+    </div>
   </section>
-
-  <section class="sec" id="languages" aria-labelledby="languages-h">
-    <h2 id="languages-h">One station, <em>many voices</em></h2>
-    <ul class="tags" id="lang-tags"></ul>
+  <section class="sec" id="languages" aria-labelledby="languages-h"><h2 id="languages-h">One station, many voices</h2><ul class="tags" id="lang-tags"></ul></section>
+  <section class="sec community" id="community" aria-labelledby="community-h">
+    <i id="awards"></i><i id="photos"></i>
+    <h2 id="community-h">Out in the community</h2>
+    <p class="sub">Events, guests and interviews, and the certificates we've been given along the way.</p>
+    <div class="c-bar"><div class="filters" id="mix-filter" role="group" aria-label="Show"></div><div class="arrows" data-for="mix"><button class="arrow" type="button" aria-label="Previous pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="arrow" type="button" aria-label="Next pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <ul class="mix" id="mix" tabindex="0" aria-label="Certificates and photos"></ul>
   </section>
-
-  <section class="sec" id="awards" aria-labelledby="awards-h">
-    <h2 id="awards-h">Recognised by <em>our community</em></h2>
-    <p class="sub">Certificates of thanks from the charities, broadcasters and events we've supported. Tap one to see it full size.</p>
-    <ul class="awards" id="award-list"></ul>
-  </section>
-
-  <section class="sec" id="photos" aria-labelledby="photos-h">
-    <h2 id="photos-h">Out in <em>the community</em></h2>
-    <p class="sub">Interviews, awards, charity drives and events with the people we serve. Tap a photo to see it bigger.</p>
-    <ul class="photos" id="photo-list"></ul>
-    <button class="more-photos" id="more-photos" type="button" hidden></button>
-  </section>
-
-  <section class="sec" id="contact" aria-labelledby="contact-h">
-    <h2 id="contact-h">Be part of our <em>radio family</em></h2>
+  <section class="sec card" id="contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Be part of our radio family</h2>
     <p class="sub">Volunteer, present a show, sponsor a programme, send a request or just say hello. We read every message.</p>
-
-    <div class="contact-grid">
-      <div id="form-wrap">
+    <div class="contact-grid"><div id="form-wrap">
         <form class="form" id="contact-form" novalidate>
           <div class="row2">
             <div class="field">
@@ -603,32 +389,16 @@
           <div class="status" id="form-status" role="alert"></div>
           <button class="send" id="send" type="submit">Send message</button>
         </form>
-      </div>
-
-      <aside class="reach" aria-label="Contact details and social media">
-        <h3>Reach the studio</h3>
-        <ul class="direct" id="direct"></ul>
-        <h3 id="stay-connected">Stay connected</h3>
-        <ul class="socials" id="socials-main" aria-labelledby="stay-connected"></ul>
-      </aside>
-    </div>
+      </div><aside class="reach" aria-label="Contact details and social media"><h3>Call us</h3><ul class="direct" id="direct"></ul><h3 id="stay-connected">Follow us</h3><ul class="socials" id="socials-main" aria-labelledby="stay-connected"></ul></aside></div>
   </section>
-</div>
-
+</main>
 <footer class="site-foot">
-  <div>
-    <p class="foot-brand"><strong>Radio Aapki Awaaz</strong><span>The Voice of Our Community, Birmingham</span></p>
-    <ul class="foot-contact" id="foot-contact"></ul>
-    <div class="install" id="install" hidden>
+  <div class="foot-row"><img class="logo" src="logo-640.webp" srcset="logo-640.webp 640w, logo-800.webp 800w, logo-1100.webp 1100w" sizes="230px" width="1400" height="870" alt="Radio Aapki Awaaz, The Voice of Our Community" loading="lazy"><ul class="socials" id="socials-foot" aria-label="Radio Aapki Awaaz on social media"></ul></div>
+  <div><ul class="foot-contact" id="foot-contact"></ul><div class="install" id="install" hidden>
       <button class="r-btn" id="install-btn" type="button" aria-expanded="false"><img src="icons/icon-192.png" alt="" width="28" height="28" loading="lazy"><span id="install-label">Install the app</span></button>
       <p class="install-hint" id="install-hint" hidden>Tap <strong>Share</strong> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>, then <strong>Add to Home Screen</strong>. Radio Aapki Awaaz then opens from its own icon, straight to the player.</p>
-    </div>
-  </div>
-  <ul class="socials" id="socials-foot" aria-label="Radio Aapki Awaaz on social media"></ul>
-  <div class="foot-end">
-    <p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz</p>
-    <img class="foot-logo" src="sq-digital-media.webp" width="480" height="313" alt="SQ Digital Media" loading="lazy" decoding="async">
-  </div>
+    </div></div>
+  <div class="foot-row"><p class="legal">&copy; <span id="year">2026</span> Radio Aapki Awaaz, Birmingham</p><img class="foot-logo" src="sq-digital-media.webp" width="480" height="313" alt="SQ Digital Media" loading="lazy" decoding="async"></div>
 </footer>
 
 <dialog class="remind-dlg" id="remind-dlg" aria-labelledby="remind-h">
@@ -662,866 +432,942 @@
   </form>
 </dialog>
 
-<!-- mini player: appears once the main Listen Live button scrolls out of view -->
-<div class="mini" id="mini">
-  <button class="mini-btn" id="mini-btn" type="button" aria-pressed="false" aria-label="Listen live">
-    <svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
-    <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>
-  </button>
-  <div class="mini-info">
-    <strong>Radio Aapki Awaaz <span class="mini-live">Live</span></strong>
-    <span id="mini-show">Listen live from Birmingham</span>
-  </div>
-  <a class="mini-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
-</div>
+<!-- mini player: appears once the main Listen live button scrolls out of view -->
+<div class="mini" id="mini"><button class="mini-btn" id="mini-btn" type="button" aria-pressed="false" aria-label="Listen live"><svg class="play" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z"/></svg><svg class="pause" viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></button><div class="mini-info"><strong>Radio Aapki Awaaz</strong><span id="mini-show">Listen live from Birmingham</span></div><a class="mini-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div>
+<audio id="radio" preload="none"></audio>
 
 <script>
-  /* =====================================================================
-     SITE SETTINGS: edit this block only.
+/* =====================================================================
+   SITE SETTINGS: edit this block only.
 
-     Anything left blank ('') is simply not shown. (A value containing
-     REPLACE would show on preview links only, never on the live site.)
-     ===================================================================== */
-  window.SITE_CONFIG = {
+   Anything left blank ('') is simply not shown. (A value containing
+   REPLACE would show on preview links only, never on the live site.)
+   ===================================================================== */
+window.SITE_CONFIG = {
 
-    // Public contact details, shown as clickable links in Contact and the footer.
-    CONTACT_EMAIL: 'shabir@radioapniawaz.com',
-    // Phone lines, in the order shown. Write numbers how you want them shown; UK 0... numbers are dialled as +44.
-    CONTACT_PHONES: [
-      { label: 'Studio',      number: '0121 682 8142' },
-      { label: 'Enquiries',   number: '01274 053336' },
-      { label: 'Advertising', number: '07944 808141' }
-    ],
+  // Public contact details, shown as clickable links in Contact and the footer.
+  CONTACT_EMAIL: 'shabir@radioapniawaz.com',
+  // Phone lines, in the order shown. Write numbers how you want them shown; UK 0... numbers are dialled as +44.
+  CONTACT_PHONES: [
+    { label: 'Studio',      number: '0121 682 8142' },
+    { label: 'Enquiries',   number: '01274 053336' },
+    { label: 'Advertising', number: '07944 808141' }
+  ],
 
-    // Another way to listen, shown under the Listen Live button. Blank ('') hides it.
-    ALSO_ON: 'DAB+ via Radio Apni Awaz',
+  // Another way to listen, shown under the Listen live button. Blank ('') hides it.
+  ALSO_ON: 'DAB+ via Radio Apni Awaz',
 
-    // WhatsApp studio line for live requests and dedications (opens a chat).
-    // Digits with country code, no + or spaces, e.g. '447700900123'.
-    WHATSAPP_NUMBER: '',
+  // WhatsApp studio line for live requests and dedications (opens a chat).
+  // Digits with country code, no + or spaces, e.g. '447700900123'.
+  WHATSAPP_NUMBER: '',
 
-    // Where the contact form sends to.
-    //  '/api/contact' = this site's own Vercel function (api/contact.js), which emails CONTACT_TO
-    //                   via Resend. Set RESEND_API_KEY, CONTACT_TO and CONTACT_FROM in Vercel.
-    //                   Until those are set, the live site hides the form and shows only the
-    //                   email and phone numbers; the form appears by itself once they are set.
-    //  A Formspree form URL (https://formspree.io/f/xxxxxxx) also works if you'd rather use that.
-    FORM_ENDPOINT: '/api/contact',
+  // Where the contact form sends to.
+  //  '/api/contact' = this site's own Vercel function (api/contact.js), which emails CONTACT_TO
+  //                   via Resend. Set RESEND_API_KEY, CONTACT_TO and CONTACT_FROM in Vercel.
+  //                   Until those are set, the live site hides the form and shows only the
+  //                   email and phone numbers; the form appears by itself once they are set.
+  //  A Formspree form URL (https://formspree.io/f/xxxxxxx) also works if you'd rather use that.
+  FORM_ENDPOINT: '/api/contact',
 
-    // Optional link to a privacy notice page, shown under the form.
-    PRIVACY_URL: '',
+  // Optional link to a privacy notice page, shown under the form.
+  PRIVACY_URL: '',
 
-    // Social profiles. Leave any blank ('') to hide that icon.
-    SOCIAL_LINKS: {
-      facebook:  'https://www.facebook.com/0vasilicaIkramFirdous',
-      instagram: '',   // e.g. 'https://www.instagram.com/yourname'
-      youtube:   '',   // e.g. 'https://www.youtube.com/@yourname'
-      tiktok:    '',   // e.g. 'https://www.tiktok.com/@yourname'
-      x:         '',   // e.g. 'https://x.com/yourname'
-      whatsapp:  ''    // a WhatsApp Channel link (one-way updates); the chat number goes in WHATSAPP_NUMBER
-    },
+  // Social profiles. Leave any blank ('') to hide that icon.
+  SOCIAL_LINKS: {
+    facebook:  'https://www.facebook.com/0vasilicaIkramFirdous',
+    instagram: '',   // e.g. 'https://www.instagram.com/yourname'
+    youtube:   '',   // e.g. 'https://www.youtube.com/@yourname'
+    tiktok:    '',   // e.g. 'https://www.tiktok.com/@yourname'
+    x:         '',   // e.g. 'https://x.com/yourname'
+    whatsapp:  ''    // a WhatsApp Channel link (one-way updates); the chat number goes in WHATSAPP_NUMBER
+  },
 
-    // Broadcast languages, shown as tags. `native` is optional (the name in its own script).
-    // CONFIRM this list. Add e.g. { name: 'Pahari-Pothwari' } or Punjabi's script
-    // (Gurmukhi ਪੰਜਾਬੀ and/or Shahmukhi پنجابی) as suits your audience.
-    LANGUAGES: [
-      { name: 'English' },
-      { name: 'Urdu',    native: 'اردو',   lang: 'ur', dir: 'rtl' },
-      { name: 'Punjabi' },
-      { name: 'Hindi',   native: 'हिन्दी', lang: 'hi' },
-      { name: 'Bulgarian', native: 'Български', lang: 'bg' }
-    ],
+  // Broadcast languages, shown as tags. `native` is optional (the name in its own script).
+  // CONFIRM this list. Add e.g. { name: 'Pahari-Pothwari' } or Punjabi's script
+  // (Gurmukhi ਪੰਜਾਬੀ and/or Shahmukhi پنجابی) as suits your audience.
+  LANGUAGES: [
+    { name: 'English' },
+    { name: 'Urdu',    native: 'اردو',   lang: 'ur', dir: 'rtl' },
+    { name: 'Punjabi' },
+    { name: 'Hindi',   native: 'हिन्दी', lang: 'hi' },
+    { name: 'Bulgarian', native: 'Български', lang: 'bg' }
+  ],
 
-    // Awards and thank-you certificates, newest first. Each picture lives in the awards folder;
-    // w and h are its size in pixels. Remove them all ([]) to hide the section and its menu link.
-    AWARDS: [
-      { year: '2026', title: 'Pak Watan TV', what: 'Certificate thanking Radio Aapki Awaaz for its support, 25 September 2026.',
-        image: 'awards/pak-watan-tv-2026.webp', w: 800, h: 596 },
-      { year: '2026', title: 'Melody Masters International', what: 'Certificate of Appreciation for supporting Melody Masters International CIC.',
-        image: 'awards/melody-masters-2026.webp', w: 900, h: 611 },
-      { year: '2023', title: 'Nusrat Fateh Ali Khan Tribute Concert', what: 'Presented to broadcaster Ikram Mirza for taking part in the tribute concert.',
-        image: 'awards/nusrat-tribute-2023.webp', w: 900, h: 635 },
-      { year: '2020', title: 'Minhaj Welfare Foundation', what: 'Certificate of Appreciation to Ikram Mirza for supporting the Qurbani Campaign 2020.',
-        image: 'awards/minhaj-welfare-2020.webp', w: 610, h: 900 }
-    ],
+  // Awards and thank-you certificates, newest first. Each picture lives in the awards folder;
+  // w and h are its size in pixels. Remove them all ([]) to leave certificates out of "Out in the community".
+  AWARDS: [
+    { year: '2026', title: 'Pak Watan TV', what: 'Certificate thanking Radio Aapki Awaaz for its support, 25 September 2026.',
+      image: 'awards/pak-watan-tv-2026.webp', w: 800, h: 596 },
+    { year: '2026', title: 'Melody Masters International', what: 'Certificate of Appreciation for supporting Melody Masters International CIC.',
+      image: 'awards/melody-masters-2026.webp', w: 900, h: 611 },
+    { year: '2023', title: 'Nusrat Fateh Ali Khan Tribute Concert', what: 'Presented to broadcaster Ikram Mirza for taking part in the tribute concert.',
+      image: 'awards/nusrat-tribute-2023.webp', w: 900, h: 635 },
+    { year: '2020', title: 'Minhaj Welfare Foundation', what: 'Certificate of Appreciation to Ikram Mirza for supporting the Qurbani Campaign 2020.',
+      image: 'awards/minhaj-welfare-2020.webp', w: 610, h: 900 }
+  ],
 
-    // Photo gallery ("Out in the community"). Each picture is in the photos folder exactly as it was
-    // sent, and always shows whole. photos/sm holds a smaller .webp copy of the same name for the page.
-    // w and h are the picture's size in pixels. caption is optional; alt describes a picture that has
-    // no caption (for screen readers). Past 16 pictures, the rest go behind "Show all photos".
-    // Remove them all ([]) to hide the section and its menu link.
-    PHOTOS: [
-      { image: 'photos/bhangra-awards-2025-a.jpg', w: 1080, h: 805, caption: 'UK Bhangra Awards 2025' },
-      { image: 'photos/bhangra-awards-2025-b.jpg', w: 1080, h: 820, caption: 'UK Bhangra Awards 2025' },
-      { image: 'photos/trophy-shelf.jpg', w: 1600, h: 1200, caption: 'Trophies and certificates, including Chief Guest at the Birmingham Mega Mela 2025' },
-      { image: 'photos/portrait.jpg', w: 2048, h: 1623, caption: '', alt: 'Printed photo of a man and a woman standing side by side' },
-      { image: 'photos/board-01.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: interviews with guests, a community meeting and the MMI ambassador announcement' },
-      { image: 'photos/board-02.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: award and certificate presentations' },
-      { image: 'photos/board-03.jpg', w: 1530, h: 1678, caption: '', alt: 'Photo board: nights at the Bhangra Awards and with guests' },
-      { image: 'photos/board-04.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: charity collections, studio guests and community events' },
-      { image: 'photos/board-05.jpg', w: 1451, h: 2040, caption: '', alt: 'Photo board: studio guests, presentations and street visits' },
-      { image: 'photos/board-06.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: guests in the studio' },
-      { image: 'photos/board-07.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: musicians, guests and community gatherings' },
-      { image: 'photos/board-08.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: studio guests and certificates' },
-      { image: 'photos/board-09.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: dinners, awards and Melody Masters events' },
-      { image: 'photos/board-10.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: Bhangra Awards, MMI Awards and Melody Masters' },
-      { image: 'photos/board-11.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: awards, dinners and community events' },
-      { image: 'photos/board-12.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: interviews, awards and community events' }
-    ],
+  // Photos. They share the "Out in the community" row with the certificates, in this order: pictures
+  // without women first, then the boards, with the ones where women are most prominent last.
+  // Each picture is in the photos folder exactly as it was sent, and always shows whole. photos/sm
+  // holds a smaller .webp copy of the same name for the page. w and h are the picture's size in
+  // pixels. caption is optional; alt describes a picture that has no caption (for screen readers).
+  // With no certificates and no photos, the section and its menu link are hidden.
+  PHOTOS: [
+    { image: 'photos/trophy-shelf.jpg', w: 1600, h: 1200, caption: 'Trophies and certificates, including Chief Guest at the Birmingham Mega Mela 2025' },
+    { image: 'photos/board-01.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: interviews with guests, a community meeting and the MMI ambassador announcement' },
+    { image: 'photos/board-07.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: musicians, guests and community gatherings' },
+    { image: 'photos/board-05.jpg', w: 1451, h: 2040, caption: '', alt: 'Photo board: studio guests, presentations and street visits' },
+    { image: 'photos/board-02.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: award and certificate presentations' },
+    { image: 'photos/board-10.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: Bhangra Awards, MMI Awards and Melody Masters' },
+    { image: 'photos/board-12.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: interviews, awards and community events' },
+    { image: 'photos/board-04.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: charity collections, studio guests and community events' },
+    { image: 'photos/board-11.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: awards, dinners and community events' },
+    { image: 'photos/board-09.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: dinners, awards and Melody Masters events' },
+    { image: 'photos/board-08.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: studio guests and certificates' },
+    { image: 'photos/board-06.jpg', w: 1530, h: 2040, caption: '', alt: 'Photo board: guests in the studio' },
+    { image: 'photos/board-03.jpg', w: 1530, h: 1678, caption: '', alt: 'Photo board: nights at the Bhangra Awards and with guests' },
+    { image: 'photos/portrait.jpg', w: 2048, h: 1623, caption: '', alt: 'Printed photo of a man and a woman standing side by side' },
+    { image: 'photos/bhangra-awards-2025-b.jpg', w: 1080, h: 820, caption: 'UK Bhangra Awards 2025' },
+    { image: 'photos/bhangra-awards-2025-a.jpg', w: 1080, h: 805, caption: 'UK Bhangra Awards 2025' }
+  ],
 
-    // Weekly programme schedule. Times are UK local time (24h), so they stay right through GMT/BST.
-    // day: 'Mon'..'Sun', a range like 'Mon-Fri', 'Daily', or a list like ['Sat', 'Sun'].
-    // A show that ends after midnight is fine, e.g. start '22:00', end '01:00'.
-    // While SAMPLE_SCHEDULE is true the shows below are made up: the live site hides the whole
-    // schedule (and its menu link), and preview links show it with a "sample line-up" note.
-    // Put the real shows in and set it to false to switch the schedule on.
-    SAMPLE_SCHEDULE: true,
-    SCHEDULE: [
-      { day: 'Mon-Fri', start: '07:00', end: '10:00', show: 'Breakfast Show',        presenter: 'Presenter TBC', language: 'English & Urdu' },
-      { day: 'Mon-Fri', start: '10:00', end: '13:00', show: 'Mid-Morning Mehfil',    presenter: 'Presenter TBC', language: 'Hindi & Urdu' },
-      { day: 'Mon-Fri', start: '13:00', end: '16:00', show: 'Community Hour',        presenter: 'Presenter TBC', language: 'Punjabi' },
-      { day: 'Mon-Fri', start: '16:00', end: '19:00', show: 'Drive Time',            presenter: 'Presenter TBC', language: 'English' },
-      { day: 'Mon-Fri', start: '19:00', end: '22:00', show: 'Evening Show',          presenter: 'Presenter TBC', language: 'Urdu' },
-      { day: 'Sat',     start: '09:00', end: '12:00', show: 'Weekend Breakfast',     presenter: 'Presenter TBC', language: 'Punjabi' },
-      { day: 'Sat',     start: '12:00', end: '15:00', show: 'Bollywood Classics',    presenter: 'Presenter TBC', language: 'Hindi' },
-      { day: 'Sat',     start: '20:00', end: '00:00', show: 'Saturday Night Bhangra', presenter: 'Presenter TBC', language: 'Punjabi' },
-      { day: 'Sun',     start: '08:00', end: '10:00', show: 'Sunday Spiritual Hour', presenter: 'Presenter TBC', language: 'Urdu & Punjabi' },
-      { day: 'Sun',     start: '10:00', end: '13:00', show: 'Family Request Show',   presenter: 'Presenter TBC', language: 'English & Urdu' },
-      { day: 'Sun',     start: '18:00', end: '21:00', show: 'Ghazal Night',          presenter: 'Presenter TBC', language: 'Urdu' }
-    ]
+  // Weekly programme schedule. Times are UK local time (24h), so they stay right through GMT/BST.
+  // day: 'Mon'..'Sun', a range like 'Mon-Fri', 'Daily', or a list like ['Sat', 'Sun'].
+  // A show that ends after midnight is fine, e.g. start '22:00', end '01:00'.
+  // While SAMPLE_SCHEDULE is true the shows below are made up: the live site hides the whole
+  // schedule (and its menu link), and preview links show it with a "sample line-up" note.
+  // Put the real shows in and set it to false to switch the schedule on.
+  SAMPLE_SCHEDULE: true,
+  SCHEDULE: [
+    { day: 'Mon-Fri', start: '07:00', end: '10:00', show: 'Breakfast Show',        presenter: 'Presenter TBC', language: 'English & Urdu' },
+    { day: 'Mon-Fri', start: '10:00', end: '13:00', show: 'Mid-Morning Mehfil',    presenter: 'Presenter TBC', language: 'Hindi & Urdu' },
+    { day: 'Mon-Fri', start: '13:00', end: '16:00', show: 'Community Hour',        presenter: 'Presenter TBC', language: 'Punjabi' },
+    { day: 'Mon-Fri', start: '16:00', end: '19:00', show: 'Drive Time',            presenter: 'Presenter TBC', language: 'English' },
+    { day: 'Mon-Fri', start: '19:00', end: '22:00', show: 'Evening Show',          presenter: 'Presenter TBC', language: 'Urdu' },
+    { day: 'Sat',     start: '09:00', end: '12:00', show: 'Weekend Breakfast',     presenter: 'Presenter TBC', language: 'Punjabi' },
+    { day: 'Sat',     start: '12:00', end: '15:00', show: 'Bollywood Classics',    presenter: 'Presenter TBC', language: 'Hindi' },
+    { day: 'Sat',     start: '20:00', end: '00:00', show: 'Saturday Night Bhangra', presenter: 'Presenter TBC', language: 'Punjabi' },
+    { day: 'Sun',     start: '08:00', end: '10:00', show: 'Sunday Spiritual Hour', presenter: 'Presenter TBC', language: 'Urdu & Punjabi' },
+    { day: 'Sun',     start: '10:00', end: '13:00', show: 'Family Request Show',   presenter: 'Presenter TBC', language: 'English & Urdu' },
+    { day: 'Sun',     start: '18:00', end: '21:00', show: 'Ghazal Night',          presenter: 'Presenter TBC', language: 'Urdu' }
+  ]
+};
+/* ======================= end of site settings ======================= */
+
+// Live radio player (Citrus3 stream)
+(function () {
+  var STREAM = 'https://s3.citrus3.com:2000/8760/stream';
+  var btn = document.getElementById('listen');
+  var label = document.getElementById('listen-label');
+  var note = document.getElementById('listen-note');
+  var audio = document.getElementById('radio');
+  var timer;
+  function set(state, msg) {
+    btn.classList.toggle('on', state === 'on');
+    btn.classList.toggle('wait', state === 'wait');
+    btn.setAttribute('aria-pressed', state === 'on' ? 'true' : 'false');
+    label.textContent = state === 'on' ? 'Pause' : state === 'wait' ? 'Connecting' : 'Listen live';
+    note.textContent = msg || '';
+    window.radioPlaying = state === 'on';
+  }
+  function start() {
+    set('wait');
+    // fresh URL each time so we join the live broadcast, not stale buffer
+    audio.src = STREAM + '?t=' + Date.now();
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (btn.classList.contains('wait')) { stop(); note.textContent = 'Stream offline, try again shortly'; } }, 15000);
+    var p = audio.play();
+    if (p && p.catch) p.catch(function (e) {
+      if (e.name === 'AbortError') return;
+      clearTimeout(timer);
+      set('off', e.name === 'NotAllowedError' ? 'Tap again to play' : 'Stream offline, try again shortly');
+    });
+  }
+  function stop() {
+    clearTimeout(timer);
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load(); // drops the connection so it stops downloading
+    set('off');
+  }
+  btn.addEventListener('click', function () { (audio.paused || !audio.src) ? start() : stop(); });
+  audio.addEventListener('playing', function () { clearTimeout(timer); set('on', 'On air now'); });
+  audio.addEventListener('waiting', function () { if (!audio.paused) set('wait'); });
+  audio.addEventListener('error', function () { if (audio.getAttribute('src')) { clearTimeout(timer); set('off', 'Stream offline, try again shortly'); } });
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: 'Live', artist: 'Radio Aapki Awaaz', album: 'Birmingham', artwork: [{ src: 'logo.webp', sizes: '1400x870', type: 'image/webp' }] });
+    navigator.mediaSession.setActionHandler('play', start);
+    navigator.mediaSession.setActionHandler('pause', stop);
+    navigator.mediaSession.setActionHandler('stop', stop);
+  }
+})();
+
+// Playing state for the page: the lights, microphone and wave all follow body.live and body.tuning
+(function () {
+  var listen = document.getElementById('listen');
+  function sync() {
+    document.body.classList.toggle('live', listen.classList.contains('on'));
+    document.body.classList.toggle('tuning', listen.classList.contains('wait'));
+  }
+  new MutationObserver(sync).observe(listen, { attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
+
+// The sound wave: curtains of light standing on a wave that runs out of both sides of the microphone, red on the left and green on the right.
+// Quiet until the radio plays, then it swells. Drawn, not measured from the audio. Without WebGL2 it is simply left out.
+(function () {
+  var c = document.getElementById('spectrum'), mic = document.querySelector('.mic');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gl = c.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' });
+  if (!gl) { c.hidden = true; return; }
+
+  var VERT = '#version 300 es\nin vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }';
+  var FRAG = `#version 300 es
+precision highp float;
+uniform vec2 res; uniform float mic, t, level; // canvas size and microphone height in pixels, seconds, 0 quiet to 1 playing
+out vec4 o;
+const vec3 RED = vec3(1., .07, .10), GREEN = vec3(.05, .80, .30), HOT = vec3(1., .95, .92);
+// whole-number hash: stays random however long the radio has been playing
+float hash(vec2 q) { ivec2 i = ivec2(floor(q)); uint n = uint(i.x) * 374761393u + uint(i.y) * 668265263u; n = (n ^ (n >> 13)) * 1274126177u; return float((n ^ (n >> 16)) & 0xffffu) / 65535.; }
+float noise(vec2 q) { vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+// loudness leaves the mic and rolls outwards, like speech: s is the distance from the mic
+float loud(float s) { float a = t - s * 1.5; return .62 + .24 * sin(a * 2.3) * sin(a * .71 + 1.) + .20 * sin(a * 4.9 + 2. * sin(a * .9)); }
+void main() {
+  vec2 px = gl_FragCoord.xy - .5 * res;
+  // s and y are measured in microphone heights; e runs 0 at the mic to 1 where the wave dies away: the screen edge, or past it on phones
+  float side = sign(px.x), s = abs(px.x) / mic, y = px.y / mic, e = abs(px.x) / max(.5 * res.x, mic * .92);
+  float env = pow(1. - smoothstep(.0, 1., e), .85) * smoothstep(1., .93, e);
+  float amp = env * loud(s) * mix(.30, 1., level);
+  vec3 tint = side < 0. ? RED : GREEN;
+  tint = mix(tint, HOT, .62 * exp(-s * s * 3.2));
+  vec3 col = vec3(0.);
+  for (int j = 0; j < 3; j++) {
+    float f = float(j), yb = -amp * (.05 + .05 * f) + amp * .13 * sin(s * (6.5 + f * 1.7) - t * (1.1 + .25 * f) + f * 2.1 + side * .4);
+    float u = s * (7. + 3. * f) - t * (.55 + .12 * f) + f * 11. + side * 5., fold = u + 1.1 * noise(vec2(u * .6, t * .22 + f));
+    float broad = noise(vec2(fold, f * 3.)), fine = noise(vec2(fold * 7. + y * 2.5, t * .5 + f * 9.));
+    float ray = pow(broad, 1.5) * (.55 + .75 * fine);
+    float h = amp * (.10 + .34 * broad) + .004, up = y - yb;
+    float body = up > 0. ? exp(-up / h * 1.55) : exp(up / (h * .10 + .002));
+    vec3 hue = mix(tint, side < 0. ? vec3(1., .16, .42) : vec3(.05, .75, .78), clamp(up / (h * 2.2), 0., .75));
+    col += hue * body * ray * (1.25 - .2 * f) + mix(tint, HOT, .6) * exp(-abs(up) / (.006 + h * .05)) * ray * .40;
+  }
+  col *= smoothstep(0., .25, env);
+  col *= mix(.62, 1., level) * smoothstep(.02, .10, s); // the two sides meet behind the mic: hide the seam
+  col = 1. - exp(-col * 1.35);
+  col += (hash(gl_FragCoord.xy + floor(fract(t) * 97.)) - .5) / 255. * step(.002, max(col.r, max(col.g, col.b))); // hides banding
+  col *= smoothstep(.5, .36, abs(gl_FragCoord.y / res.y - .5)); // never a hard top or bottom edge
+  col = max(col, 0.);
+  o = vec4(col, max(col.r, max(col.g, col.b)));
+}`;
+  function shader(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; }
+  var U = {};
+  function setup() {
+    var pr = gl.createProgram();
+    gl.attachShader(pr, shader(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, shader(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    var at = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+    ['res', 'mic', 't', 'level'].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+    return true;
+  }
+  if (!setup()) { c.hidden = true; return; }
+  // phones can take the graphics away while the page is in the background: start again when they come back
+  c.addEventListener('webglcontextlost', function (e) { e.preventDefault(); });
+  c.addEventListener('webglcontextrestored', function () { if (setup()) size(); });
+
+  var level = 0, clock = 20, last = 0, seen = true, raf = 0;
+  function size() {
+    // it's soft light, so about 1.3 million pixels is plenty: keeps big and high-density screens smooth
+    var w = c.clientWidth, h = c.clientHeight, d = Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(1.3e6 / Math.max(1, w * h)));
+    c.width = Math.round(w * d); c.height = Math.round(h * d);
+    gl.viewport(0, 0, c.width, c.height);
+    gl.uniform2f(U.res, c.width, c.height); gl.uniform1f(U.mic, mic.clientHeight * d);
+    paint();
+  }
+  function paint() { gl.uniform1f(U.t, clock); gl.uniform1f(U.level, level); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function live() { return document.body.classList.contains('live'); }
+  function loop(now) {
+    var dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    level += ((live() ? 1 : 0) - level) * (1 - Math.exp(-dt * 3.2)); // comes up over about a second
+    clock += dt * (.55 + .45 * level);
+    paint(); raf = seen ? requestAnimationFrame(loop) : 0;
+  }
+  size();
+  new ResizeObserver(size).observe(c);
+  if (still) { new MutationObserver(function () { level = live() ? 1 : 0; paint(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] }); return; }
+  new IntersectionObserver(function (x) { seen = x[0].isIntersecting; if (seen && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }).observe(c);
+})();
+
+// The lights lean towards the pointer: red on the left, green on the right (mouse only)
+(function () {
+  if (!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+  var hero = document.querySelector('.hero'), r = document.querySelector('.mic .r img'), g = document.querySelector('.mic .g img');
+  hero.addEventListener('pointermove', function (e) {
+    if (document.body.classList.contains('live')) return;
+    var x = e.clientX / innerWidth;
+    r.style.opacity = (.95 - .6 * x).toFixed(2); g.style.opacity = (.35 + .6 * x).toFixed(2);
+  });
+  function clear() { r.style.opacity = g.style.opacity = ''; }
+  hero.addEventListener('pointerleave', clear);
+  document.getElementById('listen').addEventListener('click', clear);
+})();
+
+// The background lights travel with the scroll (--p = how far down the page, 0 to 1)
+(function () {
+  var bg = document.querySelector('.bg');
+  if (!bg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ticking = false;
+  function frame() {
+    var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    bg.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / max)).toFixed(4));
+    ticking = false;
+  }
+  function kick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+  kick();
+})();
+
+// Contact details, socials, languages, schedule and contact form (all driven by SITE_CONFIG)
+(function () {
+  var C = window.SITE_CONFIG || {};
+  var LIVE = /(^|\.)radioaapkiawaaz\.co\.uk$/.test(location.hostname);
+  function val(v) { v = v == null ? '' : String(v).trim(); return LIVE && /REPLACE/i.test(v) ? '' : v; }
+  function $(id) { return document.getElementById(id); }
+  function h(tag, props, kids) {
+    var n = document.createElement(tag);
+    for (var k in props || {}) {
+      if (k === 'text') n.textContent = props[k];
+      else if (k === 'html') n.innerHTML = props[k]; // only ever used with the fixed icon strings below
+      else if (k === 'class') n.className = props[k];
+      else if (props[k] != null) n.setAttribute(k, props[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+
+  // icons: brand marks from Simple Icons (CC0), line icons drawn here
+  var ICON = {
+    facebook: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z',
+    instagram: 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077',
+    youtube: 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
+    tiktok: 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z',
+    x: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z',
+    whatsapp: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'
   };
-  /* ======================= end of site settings ======================= */
+  function brand(key) { return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="' + ICON[key] + '"/></svg>'; }
+  var LINE = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+  var MAIL = '<svg ' + LINE + '><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+  var PHONE = '<svg ' + LINE + '><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
 
-  // Live radio player (Citrus3 stream)
+  // ---- contact details ----
+  var email = val(C.CONTACT_EMAIL);
+  var wa = val(C.WHATSAPP_NUMBER);
+  function tel(n) { return 'tel:' + n.replace(/[^\d+]/g, '').replace(/^0/, '+44'); }
+  var phones = (C.CONTACT_PHONES || []).map(function (p) {
+    return typeof p === 'string' ? { label: '', number: val(p) } : { label: val(p.label), number: val(p.number) };
+  }).filter(function (p) { return p.number; });
+  var waHref = 'https://wa.me/' + wa.replace(/\D/g, '');
+
+  var direct = $('direct'), foot = $('foot-contact');
+  function item(href, icon, small, text, ext) {
+    return h('li', {}, [h('a', ext ? { href: href, target: '_blank', rel: 'noopener' } : { href: href }, [
+      h('span', { class: 'i', html: icon }),
+      h('span', {}, [h('small', { text: small }), text])
+    ])]);
+  }
+  var directEmail = null, footEmail = null;
+  if (email) {
+    // shown in "Reach the studio" and the footer only while the contact form is hidden (the form already sends to this inbox)
+    directEmail = direct.appendChild(item('mailto:' + email, MAIL, 'Email', email));
+    footEmail = foot.appendChild(h('li', {}, [h('a', { href: 'mailto:' + email, text: email })]));
+  }
+  phones.forEach(function (p) {
+    direct.appendChild(item(tel(p.number), PHONE, p.label || 'Call us', p.number));
+    foot.appendChild(h('li', {}, [p.label ? h('span', { class: 'lbl', text: p.label }) : null, h('a', { href: tel(p.number), text: p.number, 'aria-label': (p.label ? p.label + ': ' : '') + p.number })]));
+  });
+  if (wa) direct.appendChild(item(waHref, brand('whatsapp'), 'Live requests and dedications', 'WhatsApp the studio', true));
+
+  // ---- socials (open in a new tab so the live stream keeps playing) ----
+  var NETS = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['x', 'X (formerly Twitter)'], ['whatsapp', 'our WhatsApp channel']];
+  var links = C.SOCIAL_LINKS || {};
+  ['socials-main', 'socials-foot'].forEach(function (id) {
+    var ul = $(id);
+    NETS.forEach(function (n) {
+      var url = val(links[n[0]]);
+      if (!/^https:\/\//i.test(url)) return;
+      var label = n[0] === 'whatsapp' ? 'Follow ' + n[1] : 'Radio Aapki Awaaz on ' + n[1];
+      ul.appendChild(h('li', {}, [h('a', { href: url, target: '_blank', rel: 'noopener', 'aria-label': label + ' (opens in a new tab)', title: n[1].replace(/^our /, ''), html: brand(n[0]) })]));
+    });
+  });
+  if (!$('socials-main').children.length) $('stay-connected').hidden = true;
+  if (!direct.children.length) direct.previousElementSibling.hidden = true;
+  if (!direct.children.length && !$('socials-main').children.length) document.querySelector('.reach').hidden = true;
+
+  // ---- languages ----
+  var tags = $('lang-tags');
+  (C.LANGUAGES || []).forEach(function (l) {
+    if (typeof l === 'string') l = { name: l };
+    if (!val(l.name)) return;
+    var bits = [l.name, l.native ? h('span', { class: 'native', lang: l.lang || null, dir: l.dir || null, text: l.native }) : null];
+    tags.appendChild(h('li', { 'data-lang': l.name }, bits));
+  });
+  if (!tags.children.length) $('languages').hidden = true;
+
+  // ---- awards ----
+  var certItems = [], awardDlg = $('award-dlg');
+  (C.AWARDS || []).forEach(function (a) {
+    if (!val(a.image) || !val(a.title)) return;
+    var alt = 'Certificate from ' + a.title + (a.year ? ', ' + a.year : '');
+    var link = h('a', { href: a.image, target: '_blank', rel: 'noopener', 'aria-label': a.title + (a.year ? ', ' + a.year : '') + ': view certificate full size' }, [
+      h('span', { class: 'frame' }, [h('img', { src: a.image, alt: alt, width: a.w || null, height: a.h || null, loading: 'lazy', decoding: 'async' })]),
+      h('span', { class: 'cap' }, [
+        a.year ? h('span', { class: 'yr', text: a.year }) : null,
+        h('span', { class: 'ttl', text: a.title }),
+        a.what ? h('span', { class: 'what', text: a.what }) : null
+      ])
+    ]);
+    // open the certificate on the page (keeps the stream playing); falls back to the picture in a new tab
+    if (awardDlg && typeof awardDlg.showModal === 'function') link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      var img = $('award-img');
+      img.src = a.image; img.alt = alt; img.width = a.w || 0; img.height = a.h || 0;
+      var cap = $('award-cap'); cap.textContent = '';
+      cap.appendChild(h('b', { text: a.title + (a.year ? ' (' + a.year + ')' : '') }));
+      if (a.what) cap.appendChild(document.createTextNode('. ' + a.what.replace(/\.$/, '') + '.'));
+      awardDlg.showModal();
+    });
+    var li = h('li', { class: 'award' }, [link]);
+    li.style.setProperty('--ar', (a.w / a.h || 1).toFixed(4));
+    certItems.push(li);
+  });
+  if (awardDlg) awardDlg.addEventListener('click', function (e) { if (e.target === awardDlg) awardDlg.close(); });
+
+  // ---- also on DAB+ (under Listen Live) ----
+  var alsoOn = val(C.ALSO_ON), alsoEl = $('also-on');
+  if (alsoOn && alsoEl) {
+    var m = alsoOn.match(/^(\S+)(.*)$/);
+    alsoEl.appendChild(h('span', {}, ['Also on ', h('b', { text: m[1] }), m[2]]));
+    alsoEl.hidden = false;
+  }
+
+  // ---- photo gallery ----
+  var photos = (C.PHOTOS || []).filter(function (p) { return val(p.image); });
+  var photoItems = [], photoDlg = $('photo-dlg'), cur = 0;
+  function photoAlt(p) { return val(p.caption) || val(p.alt) || 'Radio Aapki Awaaz out in the community'; }
+  function showPhoto(i) {
+    cur = (i + photos.length) % photos.length;
+    var p = photos[cur], img = $('photo-img');
+    img.src = p.image; img.alt = photoAlt(p); img.width = p.w || 0; img.height = p.h || 0;
+    var cap = $('photo-cap'); cap.textContent = '';
+    cap.appendChild(h('span', { class: 'p-num', text: (cur + 1) + ' / ' + photos.length }));
+    if (val(p.caption)) cap.appendChild(document.createTextNode(p.caption + ' '));
+    cap.appendChild(h('a', { href: p.image, target: '_blank', rel: 'noopener', text: 'Full size' }));
+  }
+  photos.forEach(function (p, i) {
+    var thumb = p.image.replace(/([^\/]+)\.\w+$/, 'sm/$1.webp');
+    var link = h('a', { href: p.image, target: '_blank', rel: 'noopener', 'aria-label': photoAlt(p) + ': view bigger' }, [
+      h('img', { src: thumb, alt: photoAlt(p), width: p.w, height: p.h, loading: 'lazy', decoding: 'async' }),
+      val(p.caption) ? h('span', { class: 'cap' }, [h('span', { class: 'ttl', text: p.caption })]) : null
+    ]);
+    // open it on the page (keeps the stream playing); falls back to the picture in a new tab
+    if (photoDlg && typeof photoDlg.showModal === 'function') link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); showPhoto(i); photoDlg.showModal();
+    });
+    var li = h('li', { class: 'photo' }, [link]);
+    li.style.setProperty('--ar', (p.w / p.h || 1).toFixed(4));
+    photoItems.push(li);
+  });
+  if (photoDlg) {
+    $('photo-prev').addEventListener('click', function () { showPhoto(cur - 1); });
+    $('photo-next').addEventListener('click', function () { showPhoto(cur + 1); });
+    photoDlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); showPhoto(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); showPhoto(cur + 1); }
+    });
+    var sx = null;
+    // one finger swipes to the next picture; pinching, or moving around while zoomed in, doesn't
+    photoDlg.addEventListener('touchstart', function (e) {
+      var zoomed = window.visualViewport && visualViewport.scale > 1.05;
+      sx = e.touches.length === 1 && !zoomed ? e.touches[0].clientX : null;
+    }, { passive: true });
+    photoDlg.addEventListener('touchend', function (e) {
+      if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) showPhoto(cur + (dx < 0 ? 1 : -1));
+    });
+    photoDlg.addEventListener('click', function (e) { if (e.target === photoDlg) photoDlg.close(); });
+  }
+
+  // ---- "Out in the community": the certificates and photos in one sliding row, with a filter ----
+  // the first two photos with a certificate after each, then the other certificates, then the other photos in order
+  var mix = $('mix'), mixItems = [];
+  photoItems.slice(0, 2).forEach(function (p, i) { mixItems.push(p); if (certItems[i]) mixItems.push(certItems[i]); });
+  mixItems = mixItems.concat(certItems.slice(Math.min(2, photoItems.length)), photoItems.slice(2));
+  mixItems.forEach(function (li) { mix.appendChild(li); });
+  if (certItems.length && photoItems.length) [['', 'Everything'], ['award', 'Certificates'], ['photo', 'Photos']].forEach(function (f) {
+    var b = h('button', { type: 'button', 'aria-pressed': f[0] ? 'false' : 'true', text: f[1] });
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      mixItems.forEach(function (li) { li.hidden = !!f[0] && !li.classList.contains(f[0]); });
+      mix.scrollTo({ left: 0 }); mix.dispatchEvent(new Event('scroll'));
+    });
+    $('mix-filter').appendChild(b);
+  });
+  if (!mixItems.length) {
+    $('community').hidden = true;
+    document.querySelectorAll('.nav a[href="#community"]').forEach(function (a) { a.remove(); });
+  }
+
+  // ---- station details for search engines (Google reads this; built from the settings above) ----
   (function () {
-    var STREAM = 'https://s3.citrus3.com:2000/8760/stream';
-    var btn = document.getElementById('listen');
-    var label = document.getElementById('listen-label');
-    var note = document.getElementById('listen-note');
-    var audio = document.getElementById('radio');
-    var timer;
-    function set(state, msg) {
-      btn.classList.toggle('on', state === 'on');
-      btn.classList.toggle('wait', state === 'wait');
-      btn.setAttribute('aria-pressed', state === 'on' ? 'true' : 'false');
-      label.textContent = state === 'on' ? 'Pause' : state === 'wait' ? 'Connecting' : 'Listen Live';
-      note.textContent = msg || '';
-      window.radioPlaying = state === 'on';
-    }
-    function start() {
-      set('wait');
-      // fresh URL each time so we join the live broadcast, not stale buffer
-      audio.src = STREAM + '?t=' + Date.now();
-      clearTimeout(timer);
-      timer = setTimeout(function () { if (btn.classList.contains('wait')) { stop(); note.textContent = 'Stream offline, try again shortly'; } }, 15000);
-      var p = audio.play();
-      if (p && p.catch) p.catch(function (e) {
-        if (e.name === 'AbortError') return;
-        clearTimeout(timer);
-        set('off', e.name === 'NotAllowedError' ? 'Tap again to play' : 'Stream offline, try again shortly');
-      });
-    }
-    function stop() {
-      clearTimeout(timer);
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load(); // drops the connection so it stops downloading
-      set('off');
-    }
-    btn.addEventListener('click', function () { (audio.paused || !audio.src) ? start() : stop(); });
-    audio.addEventListener('playing', function () { clearTimeout(timer); set('on', 'On air now'); });
-    audio.addEventListener('waiting', function () { if (!audio.paused) set('wait'); });
-    audio.addEventListener('error', function () { if (audio.getAttribute('src')) { clearTimeout(timer); set('off', 'Stream offline, try again shortly'); } });
-    if ('mediaSession' in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: 'Live', artist: 'Radio Aapki Awaaz', album: 'Birmingham', artwork: [{ src: 'logo.webp', sizes: '1400x870', type: 'image/webp' }] });
-      navigator.mediaSession.setActionHandler('play', start);
-      navigator.mediaSession.setActionHandler('pause', stop);
-      navigator.mediaSession.setActionHandler('stop', stop);
-    }
-  })();
-
-  // Live spectrum under the logo
-  (function () {
-    var c = document.getElementById('spectrum');
-    var ctx = c.getContext('2d');
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var w, h, n, vals = [];
-    function size() {
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = c.clientWidth; h = c.clientHeight;
-      c.width = w * dpr; c.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      n = Math.max(24, Math.floor(w / 9));
-      while (vals.length < n) vals.push(.2);
-    }
-    function draw(t) {
-      ctx.clearRect(0, 0, w, h);
-      var grad = ctx.createLinearGradient(0, 0, w, 0);
-      grad.addColorStop(0, '#17a447');
-      grad.addColorStop(.5, '#f3f1ee');
-      grad.addColorStop(1, '#e3161d');
-      var gap = w / n, bw = Math.max(2, gap * .45), mid = h / 2;
-      for (var i = 0; i < n; i++) {
-        var x = i / (n - 1);
-        var env = Math.pow(Math.sin(Math.PI * x), 1.4);
-        var target = env * (.35 + .35 * Math.sin(t * .0021 + i * .55) * Math.sin(t * .0013 + i * .21) + .3 * Math.abs(Math.sin(t * .004 + i * 1.7)));
-        vals[i] += (Math.max(.04, target) - vals[i]) * .18;
-        var bh = vals[i] * (h * .48);
-        ctx.fillStyle = grad;
-        ctx.globalAlpha = .95;
-        ctx.fillRect(i * gap + (gap - bw) / 2, mid - bh, bw, bh);
-        ctx.globalAlpha = .22;
-        ctx.fillRect(i * gap + (gap - bw) / 2, mid + 2, bw, bh * .7);
-      }
-      ctx.globalAlpha = 1;
-      if (!still) requestAnimationFrame(draw);
-    }
-    size();
-    window.addEventListener('resize', size);
-    if (still) { for (var k = 0; k < 60; k++) draw(1200 + k * 16); } else requestAnimationFrame(draw);
-  })();
-
-  // The background lights travel with the scroll (--p = how far down the page, 0 to 1)
-  (function () {
-    var bg = document.querySelector('.bg');
-    if (!bg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var ticking = false;
-    function frame() {
-      var max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      bg.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / max)).toFixed(4));
-      ticking = false;
-    }
-    function kick() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', kick);
-    kick();
-  })();
-
-  // Contact details, socials, languages, schedule and contact form (all driven by SITE_CONFIG)
-  (function () {
-    var C = window.SITE_CONFIG || {};
-    var LIVE = /(^|\.)radioaapkiawaaz\.co\.uk$/.test(location.hostname);
-    function val(v) { v = v == null ? '' : String(v).trim(); return LIVE && /REPLACE/i.test(v) ? '' : v; }
-    function $(id) { return document.getElementById(id); }
-    function h(tag, props, kids) {
-      var n = document.createElement(tag);
-      for (var k in props || {}) {
-        if (k === 'text') n.textContent = props[k];
-        else if (k === 'html') n.innerHTML = props[k]; // only ever used with the fixed icon strings below
-        else if (k === 'class') n.className = props[k];
-        else if (props[k] != null) n.setAttribute(k, props[k]);
-      }
-      (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
-      return n;
-    }
-
-    // icons: brand marks from Simple Icons (CC0), line icons drawn here
-    var ICON = {
-      facebook: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z',
-      instagram: 'M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077',
-      youtube: 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z',
-      tiktok: 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z',
-      x: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z',
-      whatsapp: 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z'
-    };
-    function brand(key) { return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="' + ICON[key] + '"/></svg>'; }
-    var LINE = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
-    var MAIL = '<svg ' + LINE + '><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
-    var PHONE = '<svg ' + LINE + '><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
-
-    // ---- contact details ----
-    var email = val(C.CONTACT_EMAIL);
-    var wa = val(C.WHATSAPP_NUMBER);
-    function tel(n) { return 'tel:' + n.replace(/[^\d+]/g, '').replace(/^0/, '+44'); }
-    var phones = (C.CONTACT_PHONES || []).map(function (p) {
-      return typeof p === 'string' ? { label: '', number: val(p) } : { label: val(p.label), number: val(p.number) };
-    }).filter(function (p) { return p.number; });
-    var waHref = 'https://wa.me/' + wa.replace(/\D/g, '');
-
-    var direct = $('direct'), foot = $('foot-contact');
-    function item(href, icon, small, text, ext) {
-      return h('li', {}, [h('a', ext ? { href: href, target: '_blank', rel: 'noopener' } : { href: href }, [
-        h('span', { class: 'i', html: icon }),
-        h('span', {}, [h('small', { text: small }), text])
-      ])]);
-    }
-    var directEmail = null, footEmail = null;
-    if (email) {
-      // shown in "Reach the studio" and the footer only while the contact form is hidden (the form already sends to this inbox)
-      directEmail = direct.appendChild(item('mailto:' + email, MAIL, 'Email', email));
-      footEmail = foot.appendChild(h('li', {}, [h('a', { href: 'mailto:' + email, text: email })]));
-    }
-    phones.forEach(function (p) {
-      direct.appendChild(item(tel(p.number), PHONE, p.label || 'Call us', p.number));
-      foot.appendChild(h('li', {}, [p.label ? h('span', { class: 'lbl', text: p.label }) : null, h('a', { href: tel(p.number), text: p.number, 'aria-label': (p.label ? p.label + ': ' : '') + p.number })]));
-    });
-    if (wa) direct.appendChild(item(waHref, brand('whatsapp'), 'Live requests and dedications', 'WhatsApp the studio', true));
-
-    // ---- socials (open in a new tab so the live stream keeps playing) ----
-    var NETS = [['facebook', 'Facebook'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['x', 'X (formerly Twitter)'], ['whatsapp', 'our WhatsApp channel']];
-    var links = C.SOCIAL_LINKS || {};
-    ['socials-main', 'socials-foot'].forEach(function (id) {
-      var ul = $(id);
-      NETS.forEach(function (n) {
-        var url = val(links[n[0]]);
-        if (!/^https:\/\//i.test(url)) return;
-        var label = n[0] === 'whatsapp' ? 'Follow ' + n[1] : 'Radio Aapki Awaaz on ' + n[1];
-        ul.appendChild(h('li', {}, [h('a', { href: url, target: '_blank', rel: 'noopener', 'aria-label': label + ' (opens in a new tab)', title: n[1].replace(/^our /, ''), html: brand(n[0]) })]));
-      });
-    });
-    if (!$('socials-main').children.length) $('stay-connected').hidden = true;
-    if (!direct.children.length) direct.previousElementSibling.hidden = true;
-    if (!direct.children.length && !$('socials-main').children.length) document.querySelector('.reach').hidden = true;
-
-    // ---- languages ----
-    var tags = $('lang-tags');
-    (C.LANGUAGES || []).forEach(function (l) {
-      if (typeof l === 'string') l = { name: l };
-      if (!val(l.name)) return;
-      var bits = [l.name, l.native ? h('span', { class: 'native', lang: l.lang || null, dir: l.dir || null, text: l.native }) : null];
-      tags.appendChild(h('li', { 'data-lang': l.name }, bits));
-    });
-    if (!tags.children.length) $('languages').hidden = true;
-
-    // ---- awards ----
-    var awardList = $('award-list'), awardDlg = $('award-dlg');
-    (C.AWARDS || []).forEach(function (a) {
-      if (!val(a.image) || !val(a.title)) return;
-      var alt = 'Certificate from ' + a.title + (a.year ? ', ' + a.year : '');
-      var link = h('a', { href: a.image, target: '_blank', rel: 'noopener', 'aria-label': a.title + (a.year ? ', ' + a.year : '') + ': view certificate full size' }, [
-        h('span', { class: 'frame' }, [h('img', { src: a.image, alt: alt, width: a.w || null, height: a.h || null, loading: 'lazy', decoding: 'async' })]),
-        h('span', { class: 'cap' }, [
-          a.year ? h('span', { class: 'yr', text: a.year }) : null,
-          h('span', { class: 'ttl', text: a.title }),
-          a.what ? h('span', { class: 'what', text: a.what }) : null
-        ])
-      ]);
-      // open the certificate on the page (keeps the stream playing); falls back to the picture in a new tab
-      if (awardDlg && typeof awardDlg.showModal === 'function') link.addEventListener('click', function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault();
-        var img = $('award-img');
-        img.src = a.image; img.alt = alt; img.width = a.w || 0; img.height = a.h || 0;
-        var cap = $('award-cap'); cap.textContent = '';
-        cap.appendChild(h('b', { text: a.title + (a.year ? ' (' + a.year + ')' : '') }));
-        if (a.what) cap.appendChild(document.createTextNode('. ' + a.what.replace(/\.$/, '') + '.'));
-        awardDlg.showModal();
-      });
-      awardList.appendChild(h('li', { class: 'award' }, [link]));
-    });
-    if (awardDlg) awardDlg.addEventListener('click', function (e) { if (e.target === awardDlg) awardDlg.close(); });
-    if (!awardList.children.length) {
-      $('awards').hidden = true;
-      var awardsNav = document.querySelector('.nav a[href="#awards"]'); if (awardsNav) awardsNav.remove();
-    }
-
-    // ---- also on DAB+ (under Listen Live) ----
-    var alsoOn = val(C.ALSO_ON), alsoEl = $('also-on');
-    if (alsoOn && alsoEl) {
-      var m = alsoOn.match(/^(\S+)(.*)$/);
-      alsoEl.appendChild(h('span', { html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4"/><circle cx="12" cy="12" r="1.6"/></svg>' }).firstChild);
-      alsoEl.appendChild(h('span', {}, ['Also on ', h('b', { text: m[1] }), m[2]]));
-      alsoEl.hidden = false;
-      // same width as the Listen Live button (measured while it says "Listen Live", so it doesn't jump when playing)
-      var listenBtn = $('listen');
-      var fitAlso = function () { if (listenBtn && !/\b(on|wait)\b/.test(listenBtn.className)) alsoEl.style.width = listenBtn.offsetWidth + 'px'; };
-      fitAlso(); addEventListener('resize', fitAlso);
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAlso);
-    }
-
-    // ---- photo gallery ----
-    var photos = (C.PHOTOS || []).filter(function (p) { return val(p.image); });
-    var photoList = $('photo-list'), photoDlg = $('photo-dlg'), morePhotos = $('more-photos'), SHOW_FIRST = 16, cur = 0;
-    function photoAlt(p) { return val(p.caption) || val(p.alt) || 'Radio Aapki Awaaz out in the community'; }
-    function showPhoto(i) {
-      cur = (i + photos.length) % photos.length;
-      var p = photos[cur], img = $('photo-img');
-      img.src = p.image; img.alt = photoAlt(p); img.width = p.w || 0; img.height = p.h || 0;
-      var cap = $('photo-cap'); cap.textContent = '';
-      cap.appendChild(h('span', { class: 'p-num', text: (cur + 1) + ' / ' + photos.length }));
-      if (val(p.caption)) cap.appendChild(document.createTextNode(p.caption + ' '));
-      cap.appendChild(h('a', { href: p.image, target: '_blank', rel: 'noopener', text: 'Full size' }));
-    }
-    photos.forEach(function (p, i) {
-      var thumb = p.image.replace(/([^\/]+)\.\w+$/, 'sm/$1.webp');
-      var link = h('a', { href: p.image, target: '_blank', rel: 'noopener', 'aria-label': photoAlt(p) + ': view bigger' }, [
-        h('img', { src: thumb, alt: photoAlt(p), width: p.w, height: p.h, loading: 'lazy', decoding: 'async' })
-      ]);
-      // open it on the page (keeps the stream playing); falls back to the picture in a new tab
-      if (photoDlg && typeof photoDlg.showModal === 'function') link.addEventListener('click', function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault(); showPhoto(i); photoDlg.showModal();
-      });
-      var li = h('li', { class: 'photo', hidden: i >= SHOW_FIRST ? '' : null }, [link]);
-      li.style.setProperty('--ar', (p.w / p.h || 1).toFixed(4));
-      photoList.appendChild(li);
-    });
-    if (photos.length > SHOW_FIRST) {
-      morePhotos.textContent = 'Show all ' + photos.length + ' photos';
-      morePhotos.hidden = false;
-      morePhotos.addEventListener('click', function () {
-        var first = photoList.children[SHOW_FIRST];
-        Array.prototype.forEach.call(photoList.children, function (li) { li.hidden = false; });
-        morePhotos.hidden = true;
-        if (first) first.querySelector('a').focus({ preventScroll: true });
-      });
-    }
-    if (photoDlg) {
-      $('photo-prev').addEventListener('click', function () { showPhoto(cur - 1); });
-      $('photo-next').addEventListener('click', function () { showPhoto(cur + 1); });
-      photoDlg.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); showPhoto(cur - 1); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); showPhoto(cur + 1); }
-      });
-      var sx = null;
-      // one finger swipes to the next picture; pinching, or moving around while zoomed in, doesn't
-      photoDlg.addEventListener('touchstart', function (e) {
-        var zoomed = window.visualViewport && visualViewport.scale > 1.05;
-        sx = e.touches.length === 1 && !zoomed ? e.touches[0].clientX : null;
-      }, { passive: true });
-      photoDlg.addEventListener('touchend', function (e) {
-        if (sx == null) return; var dx = e.changedTouches[0].clientX - sx; sx = null;
-        if (Math.abs(dx) > 50) showPhoto(cur + (dx < 0 ? 1 : -1));
-      });
-      photoDlg.addEventListener('click', function (e) { if (e.target === photoDlg) photoDlg.close(); });
-    }
-    if (!photos.length) {
-      $('photos').hidden = true;
-      var photosNav = document.querySelector('.nav a[href="#photos"]'); if (photosNav) photosNav.remove();
-    }
-
-    // ---- station details for search engines (Google reads this; built from the settings above) ----
-    (function () {
-      var SITE = 'https://radioaapkiawaaz.co.uk/';
-      function intl(n) { return n.replace(/[^\d+]/g, '').replace(/^0/, '+44'); }
-      var spoken = (C.LANGUAGES || []).map(function (l) { return val(typeof l === 'string' ? l : l.name); }).filter(Boolean);
-      var sameAs = NETS.map(function (n) { return val(links[n[0]]); }).filter(function (u) { return /^https:\/\//i.test(u); });
-      var data = {
-        '@context': 'https://schema.org',
-        '@type': 'RadioStation',
-        name: 'Radio Aapki Awaaz',
-        slogan: 'The Voice of Our Community',
-        url: SITE,
-        logo: SITE + 'logo.webp',
-        image: SITE + 'og.jpg',
-        address: { '@type': 'PostalAddress', addressLocality: 'Birmingham', addressCountry: 'GB' },
-        areaServed: 'Birmingham'
-      };
-      if (alsoOn) data.description = 'Community radio from Birmingham. Listen live online, or on ' + alsoOn + '.';
-      if (email) data.email = email;
-      if (phones.length) {
-        data.telephone = intl(phones[0].number);
-        data.contactPoint = phones.map(function (p) {
-          var cp = { '@type': 'ContactPoint', contactType: (p.label || 'enquiries').toLowerCase(), telephone: intl(p.number), areaServed: 'GB' };
-          if (spoken.length) cp.availableLanguage = spoken;
-          return cp;
-        });
-      }
-      if (sameAs.length) data.sameAs = sameAs;
-      var awards = (C.AWARDS || []).filter(function (a) { return val(a.title) && val(a.image); }).map(function (a) { return a.title + (a.year ? ' (' + a.year + ')' : ''); });
-      if (awards.length) data.award = awards;
-      document.head.appendChild(h('script', { type: 'application/ld+json', text: JSON.stringify(data) }));
-    })();
-
-    // ---- schedule (UK time) ----
-    // the made-up sample line-up never appears on the live site: hide the section and its menu link
-    var hideSchedule = !!(C.SAMPLE_SCHEDULE && LIVE);
-    if (hideSchedule) {
-      $('schedule').hidden = true;
-      var navLink = document.querySelector('.nav a[href="#schedule"]');
-      if (navLink) navLink.remove();
-    }
-    var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    var FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
-    function days(d) {
-      if (Array.isArray(d)) return d.map(function (x) { return String(x).slice(0, 3); });
-      d = String(d || '').trim();
-      if (/^daily$/i.test(d)) return DAYS.slice();
-      var m = d.match(/^(\w{3})\w*\s*[-–]\s*(\w{3})\w*$/);
-      if (m) { var a = DAYS.indexOf(cap(m[1])), b = DAYS.indexOf(cap(m[2])); if (a > -1 && b > -1) return a <= b ? DAYS.slice(a, b + 1) : DAYS.slice(a).concat(DAYS.slice(0, b + 1)); }
-      return [cap(d.slice(0, 3))];
-    }
-    function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1, 3).toLowerCase(); }
-    function mins(t) { var p = String(t).split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
-    var ukFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-    function ukNow() {
-      var o = {}; ukFmt.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
-      return { day: o.weekday, m: (+o.hour % 24) * 60 + (+o.minute) };
-    }
-    function onAir(s, now) {
-      var a = mins(s.start), b = mins(s.end); if (b <= a) b += 1440;
-      if (s.day === now.day && now.m >= a && now.m < b) return true;
-      var prev = DAYS[(DAYS.indexOf(now.day) + 6) % 7];
-      return s.day === prev && now.m + 1440 < b;
-    }
-
-    var byDay = {}; DAYS.forEach(function (d) { byDay[d] = []; });
-    (C.SCHEDULE || []).forEach(function (s) {
-      var all = days(s.day).filter(function (d) { return byDay[d]; });
-      all.forEach(function (d) { byDay[d].push({ day: d, days: all, start: s.start, end: s.end, show: s.show, presenter: s.presenter, language: s.language }); });
-    });
-    DAYS.forEach(function (d) { byDay[d].sort(function (x, y) { return mins(x.start) - mins(y.start); }); });
-    if (C.SAMPLE_SCHEDULE) $('sample-note').hidden = false;
-
-    // ---- "remind me": weekly calendar event with a 10-minute alert ----
     var SITE = 'https://radioaapkiawaaz.co.uk/';
-    var BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
-    var CODE = { Mon: 'MO', Tue: 'TU', Wed: 'WE', Thu: 'TH', Fri: 'FR', Sat: 'SA', Sun: 'SU' };
-    var ukDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' });
-    function dayWords(ds) {
-      var k = ds.join();
-      if (ds.length === 7) return 'every day';
-      if (k === 'Mon,Tue,Wed,Thu,Fri') return 'weekdays';
-      if (k === 'Sat,Sun') return 'weekends';
-      return ds.map(function (d) { return FULL[d] + 's'; }).join(', ').replace(/, ([^,]*)$/, ' and $1');
-    }
-    function firstDate(ds) { // the next UK date that falls on one of these days
-      var o = {}; ukDate.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
-      var base = Date.UTC(+o.year, +o.month - 1, +o.day), wi = DAYS.indexOf(o.weekday);
-      for (var k = 0; k < 7; k++) if (ds.indexOf(DAYS[(wi + k) % 7]) > -1) return new Date(base + k * 864e5);
-      return new Date(base);
-    }
-    function stamp(d, hm) { var p = String(hm).split(':'); return d.toISOString().slice(0, 10).replace(/-/g, '') + 'T' + ('0' + (+p[0] || 0)).slice(-2) + ('0' + (+p[1] || 0)).slice(-2) + '00'; }
-    function eventOf(s) {
-      var d0 = firstDate(s.days), d1 = mins(s.end) <= mins(s.start) ? new Date(d0.getTime() + 864e5) : d0;
-      var slug = String(s.show || 'show').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-      return {
-        slug: slug, start: stamp(d0, s.start), end: stamp(d1, s.end),
-        rule: 'FREQ=WEEKLY;BYDAY=' + s.days.map(function (d) { return CODE[d]; }).join(','),
-        title: (s.show || 'Show') + ' on Radio Aapki Awaaz',
-        details: (s.presenter ? 'With ' + s.presenter + '. ' : '') + 'Listen live at ' + SITE
-      };
-    }
-    function icsText(t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
-    function fold(line) { var out = []; while (line.length > 74) { out.push(line.slice(0, 74)); line = ' ' + line.slice(74); } out.push(line); return out.join('\r\n'); }
-    function ics(s) {
-      var e = eventOf(s), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-      return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radio Aapki Awaaz//Schedule//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
-        'BEGIN:VTIMEZONE', 'TZID:Europe/London',
-        'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0000', 'TZOFFSETTO:+0100', 'TZNAME:BST', 'DTSTART:19700329T010000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
-        'BEGIN:STANDARD', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0000', 'TZNAME:GMT', 'DTSTART:19701025T020000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD',
-        'END:VTIMEZONE',
-        'BEGIN:VEVENT', 'UID:' + e.slug + '-' + s.days.join('').toLowerCase() + '@radioaapkiawaaz.co.uk', 'DTSTAMP:' + now,
-        'DTSTART;TZID=Europe/London:' + e.start, 'DTEND;TZID=Europe/London:' + e.end, 'RRULE:' + e.rule,
-        'SUMMARY:' + icsText(e.title), 'DESCRIPTION:' + icsText(e.details), 'URL:' + SITE,
-        'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText((s.show || 'Your show') + ' starts in 10 minutes'), 'TRIGGER:-PT10M', 'END:VALARM',
-        'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
-    }
-    function googleLink(s) {
-      var e = eventOf(s), q = encodeURIComponent;
-      return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + q(e.title) + '&dates=' + e.start + '/' + e.end +
-        '&ctz=Europe/London&details=' + q(e.details) + '&location=' + q(SITE) + '&recur=' + q('RRULE:' + e.rule);
-    }
-    function downloadIcs(s) {
-      var url = URL.createObjectURL(new Blob([ics(s)], { type: 'text/calendar;charset=utf-8' }));
-      var a = h('a', { href: url, download: eventOf(s).slug + '.ics' }); document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
-    }
-    var dlg = $('remind-dlg'), remindFor = null;
-    $('remind-ics').addEventListener('click', function () { if (remindFor) downloadIcs(remindFor); dlg.close(); });
-    $('remind-google').addEventListener('click', function () { setTimeout(function () { dlg.close(); }, 0); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // tap outside to close
-    function remindButton(s) {
-      if (C.SAMPLE_SCHEDULE && LIVE) return null; // no calendar events for made-up shows on the live site
-      var b = h('button', { type: 'button', class: 'remind', title: 'Remind me', 'aria-label': 'Remind me about ' + (s.show || 'this show'), html: BELL });
-      b.addEventListener('click', function () {
-        remindFor = s;
-        if (!dlg.showModal) { downloadIcs(s); return; }
-        $('remind-what').textContent = (s.show || 'This show') + ', ' + dayWords(s.days) + ' ' + s.start + '–' + s.end + ' UK time.';
-        $('remind-google').href = googleLink(s);
-        dlg.showModal();
+    function intl(n) { return n.replace(/[^\d+]/g, '').replace(/^0/, '+44'); }
+    var spoken = (C.LANGUAGES || []).map(function (l) { return val(typeof l === 'string' ? l : l.name); }).filter(Boolean);
+    var sameAs = NETS.map(function (n) { return val(links[n[0]]); }).filter(function (u) { return /^https:\/\//i.test(u); });
+    var data = {
+      '@context': 'https://schema.org',
+      '@type': 'RadioStation',
+      name: 'Radio Aapki Awaaz',
+      slogan: 'The Voice of Our Community',
+      url: SITE,
+      logo: SITE + 'logo.webp',
+      image: SITE + 'og.jpg',
+      address: { '@type': 'PostalAddress', addressLocality: 'Birmingham', addressCountry: 'GB' },
+      areaServed: 'Birmingham'
+    };
+    if (alsoOn) data.description = 'Community radio from Birmingham. Listen live online, or on ' + alsoOn + '.';
+    if (email) data.email = email;
+    if (phones.length) {
+      data.telephone = intl(phones[0].number);
+      data.contactPoint = phones.map(function (p) {
+        var cp = { '@type': 'ContactPoint', contactType: (p.label || 'enquiries').toLowerCase(), telephone: intl(p.number), areaServed: 'GB' };
+        if (spoken.length) cp.availableLanguage = spoken;
+        return cp;
       });
-      return b;
     }
+    if (sameAs.length) data.sameAs = sameAs;
+    var awards = (C.AWARDS || []).filter(function (a) { return val(a.title) && val(a.image); }).map(function (a) { return a.title + (a.year ? ' (' + a.year + ')' : ''); });
+    if (awards.length) data.award = awards;
+    document.head.appendChild(h('script', { type: 'application/ld+json', text: JSON.stringify(data) }));
+  })();
 
-    var now = ukNow(), selected = now.day;
-    var tabs = $('day-tabs'), week = $('week'), slotEls = [];
+  // ---- schedule (UK time) ----
+  // the made-up sample line-up never appears on the live site: hide the section and its menu link
+  var hideSchedule = !!(C.SAMPLE_SCHEDULE && LIVE);
+  if (hideSchedule) {
+    $('schedule').hidden = true;
+    document.querySelectorAll('.nav a[href="#schedule"]').forEach(function (a) { a.remove(); });
+  }
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var FULL = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
+  function days(d) {
+    if (Array.isArray(d)) return d.map(function (x) { return String(x).slice(0, 3); });
+    d = String(d || '').trim();
+    if (/^daily$/i.test(d)) return DAYS.slice();
+    var m = d.match(/^(\w{3})\w*\s*[-–]\s*(\w{3})\w*$/);
+    if (m) { var a = DAYS.indexOf(cap(m[1])), b = DAYS.indexOf(cap(m[2])); if (a > -1 && b > -1) return a <= b ? DAYS.slice(a, b + 1) : DAYS.slice(a).concat(DAYS.slice(0, b + 1)); }
+    return [cap(d.slice(0, 3))];
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1, 3).toLowerCase(); }
+  function mins(t) { var p = String(t).split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+  var ukFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  function ukNow() {
+    var o = {}; ukFmt.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+    return { day: o.weekday, m: (+o.hour % 24) * 60 + (+o.minute) };
+  }
+  function onAir(s, now) {
+    var a = mins(s.start), b = mins(s.end); if (b <= a) b += 1440;
+    if (s.day === now.day && now.m >= a && now.m < b) return true;
+    var prev = DAYS[(DAYS.indexOf(now.day) + 6) % 7];
+    return s.day === prev && now.m + 1440 < b;
+  }
+
+  var byDay = {}; DAYS.forEach(function (d) { byDay[d] = []; });
+  (C.SCHEDULE || []).forEach(function (s) {
+    var all = days(s.day).filter(function (d) { return byDay[d]; });
+    all.forEach(function (d) { byDay[d].push({ day: d, days: all, start: s.start, end: s.end, show: s.show, presenter: s.presenter, language: s.language }); });
+  });
+  DAYS.forEach(function (d) { byDay[d].sort(function (x, y) { return mins(x.start) - mins(y.start); }); });
+  if (C.SAMPLE_SCHEDULE) $('sample-note').hidden = false;
+
+  // ---- "remind me": weekly calendar event with a 10-minute alert ----
+  var SITE = 'https://radioaapkiawaaz.co.uk/';
+  var BELL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+  var CODE = { Mon: 'MO', Tue: 'TU', Wed: 'WE', Thu: 'TH', Fri: 'FR', Sat: 'SA', Sun: 'SU' };
+  var ukDate = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' });
+  function dayWords(ds) {
+    var k = ds.join();
+    if (ds.length === 7) return 'every day';
+    if (k === 'Mon,Tue,Wed,Thu,Fri') return 'weekdays';
+    if (k === 'Sat,Sun') return 'weekends';
+    return ds.map(function (d) { return FULL[d] + 's'; }).join(', ').replace(/, ([^,]*)$/, ' and $1');
+  }
+  function firstDate(ds) { // the next UK date that falls on one of these days
+    var o = {}; ukDate.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+    var base = Date.UTC(+o.year, +o.month - 1, +o.day), wi = DAYS.indexOf(o.weekday);
+    for (var k = 0; k < 7; k++) if (ds.indexOf(DAYS[(wi + k) % 7]) > -1) return new Date(base + k * 864e5);
+    return new Date(base);
+  }
+  function stamp(d, hm) { var p = String(hm).split(':'); return d.toISOString().slice(0, 10).replace(/-/g, '') + 'T' + ('0' + (+p[0] || 0)).slice(-2) + ('0' + (+p[1] || 0)).slice(-2) + '00'; }
+  function eventOf(s) {
+    var d0 = firstDate(s.days), d1 = mins(s.end) <= mins(s.start) ? new Date(d0.getTime() + 864e5) : d0;
+    var slug = String(s.show || 'show').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return {
+      slug: slug, start: stamp(d0, s.start), end: stamp(d1, s.end),
+      rule: 'FREQ=WEEKLY;BYDAY=' + s.days.map(function (d) { return CODE[d]; }).join(','),
+      title: (s.show || 'Show') + ' on Radio Aapki Awaaz',
+      details: (s.presenter ? 'With ' + s.presenter + '. ' : '') + 'Listen live at ' + SITE
+    };
+  }
+  function icsText(t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+  function fold(line) { var out = []; while (line.length > 74) { out.push(line.slice(0, 74)); line = ' ' + line.slice(74); } out.push(line); return out.join('\r\n'); }
+  function ics(s) {
+    var e = eventOf(s), now = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radio Aapki Awaaz//Schedule//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VTIMEZONE', 'TZID:Europe/London',
+      'BEGIN:DAYLIGHT', 'TZOFFSETFROM:+0000', 'TZOFFSETTO:+0100', 'TZNAME:BST', 'DTSTART:19700329T010000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU', 'END:DAYLIGHT',
+      'BEGIN:STANDARD', 'TZOFFSETFROM:+0100', 'TZOFFSETTO:+0000', 'TZNAME:GMT', 'DTSTART:19701025T020000', 'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU', 'END:STANDARD',
+      'END:VTIMEZONE',
+      'BEGIN:VEVENT', 'UID:' + e.slug + '-' + s.days.join('').toLowerCase() + '@radioaapkiawaaz.co.uk', 'DTSTAMP:' + now,
+      'DTSTART;TZID=Europe/London:' + e.start, 'DTEND;TZID=Europe/London:' + e.end, 'RRULE:' + e.rule,
+      'SUMMARY:' + icsText(e.title), 'DESCRIPTION:' + icsText(e.details), 'URL:' + SITE,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText((s.show || 'Your show') + ' starts in 10 minutes'), 'TRIGGER:-PT10M', 'END:VALARM',
+      'END:VEVENT', 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
+  }
+  function googleLink(s) {
+    var e = eventOf(s), q = encodeURIComponent;
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + q(e.title) + '&dates=' + e.start + '/' + e.end +
+      '&ctz=Europe/London&details=' + q(e.details) + '&location=' + q(SITE) + '&recur=' + q('RRULE:' + e.rule);
+  }
+  function downloadIcs(s) {
+    var url = URL.createObjectURL(new Blob([ics(s)], { type: 'text/calendar;charset=utf-8' }));
+    var a = h('a', { href: url, download: eventOf(s).slug + '.ics' }); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+  }
+  var dlg = $('remind-dlg'), remindFor = null;
+  $('remind-ics').addEventListener('click', function () { if (remindFor) downloadIcs(remindFor); dlg.close(); });
+  $('remind-google').addEventListener('click', function () { setTimeout(function () { dlg.close(); }, 0); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // tap outside to close
+  function remindButton(s) {
+    if (C.SAMPLE_SCHEDULE && LIVE) return null; // no calendar events for made-up shows on the live site
+    var b = h('button', { type: 'button', class: 'remind', title: 'Remind me', 'aria-label': 'Remind me about ' + (s.show || 'this show'), html: BELL });
+    b.addEventListener('click', function () {
+      remindFor = s;
+      if (!dlg.showModal) { downloadIcs(s); return; }
+      $('remind-what').textContent = (s.show || 'This show') + ', ' + dayWords(s.days) + ' ' + s.start + '–' + s.end + ' UK time.';
+      $('remind-google').href = googleLink(s);
+      dlg.showModal();
+    });
+    return b;
+  }
+
+  var now = ukNow(), selected = now.day;
+  var tabs = $('day-tabs'), week = $('week'), slotEls = [];
+  DAYS.forEach(function (d) {
+    var tab = h('button', { type: 'button', role: 'tab', id: 'tab-' + d, 'aria-controls': 'day-' + d }, [
+      h('span', { 'aria-hidden': 'true', text: d }), h('span', { class: 'sr-only', text: FULL[d] })
+    ]);
+    tab.addEventListener('click', function () { select(d); });
+    tabs.appendChild(tab);
+
+    var panel = h('div', { class: 'day', id: 'day-' + d }, [h('h3', { text: FULL[d] })]);
+    if (!byDay[d].length) panel.appendChild(h('p', { class: 'empty', text: 'No shows listed yet.' }));
+    else {
+      var ol = h('ol', { class: 'slots' });
+      byDay[d].forEach(function (s) {
+        var li = h('li', { class: 'slot' }, [
+          h('div', { class: 'when', text: s.start + ' – ' + s.end }),
+          h('div', { class: 'show', text: s.show || 'Show TBC' }),
+          s.presenter ? h('div', { class: 'who', text: 'with ' + s.presenter }) : null,
+          h('div', { class: 'slot-foot' }, [
+            s.language ? h('span', { class: 'lang', text: s.language }) : null,
+            remindButton(s)
+          ])
+        ]);
+        slotEls.push({ el: li, s: s });
+        ol.appendChild(li);
+      });
+      panel.appendChild(ol);
+    }
+    week.appendChild(panel);
+  });
+  tabs.addEventListener('keydown', function (e) {
+    var i = DAYS.indexOf(selected), k = e.key;
+    if (k === 'ArrowRight') i = (i + 1) % 7; else if (k === 'ArrowLeft') i = (i + 6) % 7;
+    else if (k === 'Home') i = 0; else if (k === 'End') i = 6; else return;
+    e.preventDefault(); select(DAYS[i]); $('tab-' + DAYS[i]).focus();
+  });
+  function select(d) {
+    selected = d;
+    DAYS.forEach(function (x) {
+      var t = $('tab-' + x), p = $('day-' + x), on = x === d;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      p.hidden = !on; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'tab-' + x); p.tabIndex = 0;
+    });
+    var t = $('tab-' + d); if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = t.offsetLeft - tabs.clientWidth / 2 + t.offsetWidth / 2;
+  }
+
+  // the next show to start after now (today later, or the next day that has one)
+  function upNext(now) {
+    var di = DAYS.indexOf(now.day);
+    for (var o = 0; o < 8; o++) {
+      var d = DAYS[(di + o) % 7];
+      for (var i = 0; i < byDay[d].length; i++) {
+        var s = byDay[d][i];
+        if (o > 0 || mins(s.start) > now.m) return { s: s, when: o === 0 ? s.start : o === 1 ? 'Tomorrow ' + s.start : d + ' ' + s.start };
+      }
+    }
+    return null;
+  }
+  // a sample line-up never claims to be "on air" on the live site
+  var showNames = !(C.SAMPLE_SCHEDULE && LIVE);
+
+  function refresh() {
+    now = ukNow();
+    var current = null;
+    slotEls.forEach(function (x) {
+      var live = onAir(x.s, now), badge = x.el.querySelector('.onair');
+      x.el.classList.toggle('now', live);
+      if (live && !badge) x.el.insertBefore(h('span', { class: 'onair', text: 'On air' }), x.el.firstChild);
+      if (!live && badge) badge.remove();
+      if (live) current = x.s;
+    });
+    DAYS.forEach(function (d) { var on = d === now.day; $('tab-' + d).classList.toggle('today', on); $('day-' + d).classList.toggle('today', on); });
+    var line = $('on-now'); line.textContent = '';
+    if (current) { line.appendChild(document.createTextNode('On air now: ')); line.appendChild(h('strong', { text: current.show + (current.presenter ? ' with ' + current.presenter : '') })); line.appendChild(document.createTextNode('.')); }
+
+    var next = upNext(now), nn = $('now-next');
+    nn.textContent = '';
+    if (showNames && current) nn.appendChild(h('span', { class: 'air' }, ['On air ', h('b', { text: current.show })]));
+    if (showNames && next) nn.appendChild(h('span', {}, ['Next ' + next.when + ' ', h('b', { text: next.s.show })]));
+    nn.hidden = !nn.children.length;
+    nn.setAttribute('aria-label', (current ? 'On air now: ' + current.show + '. ' : '') + (next ? 'Next at ' + next.when + ': ' + next.s.show + '. ' : '') + 'See the full schedule');
+    window.RAA_ONAIR = { current: showNames ? current : null, next: showNames ? next : null };
+    document.dispatchEvent(new CustomEvent('raa:onair', { detail: window.RAA_ONAIR }));
+  }
+  select(selected);
+  refresh();
+  setInterval(refresh, 60000);
+
+  // ---- filter the schedule by language ----
+  function esc(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function speaks(s, lang) { return new RegExp('\\b' + esc(lang) + '\\b', 'i').test(s.language || ''); }
+  var langs = (C.LANGUAGES || []).map(function (l) { return val(typeof l === 'string' ? l : l.name); })
+    .filter(function (n) { return n && slotEls.some(function (x) { return speaks(x.s, n); }); });
+  var fbox = $('lang-filter'), fbtns = {};
+  function setFilter(lang) {
+    Object.keys(fbtns).forEach(function (k) { fbtns[k].setAttribute('aria-pressed', k === (lang || '') ? 'true' : 'false'); });
+    slotEls.forEach(function (x) { x.el.hidden = !!lang && !speaks(x.s, lang); });
     DAYS.forEach(function (d) {
-      var tab = h('button', { type: 'button', role: 'tab', id: 'tab-' + d, 'aria-controls': 'day-' + d }, [
-        h('span', { 'aria-hidden': 'true', text: d }), h('span', { class: 'sr-only', text: FULL[d] })
-      ]);
-      tab.addEventListener('click', function () { select(d); });
-      tabs.appendChild(tab);
-
-      var panel = h('div', { class: 'day', id: 'day-' + d }, [h('h3', { text: FULL[d] })]);
-      if (!byDay[d].length) panel.appendChild(h('p', { class: 'empty', text: 'No shows listed yet.' }));
-      else {
-        var ol = h('ol', { class: 'slots' });
-        byDay[d].forEach(function (s) {
-          var li = h('li', { class: 'slot' }, [
-            h('div', { class: 'when', text: s.start + ' – ' + s.end }),
-            h('div', { class: 'show', text: s.show || 'Show TBC' }),
-            s.presenter ? h('div', { class: 'who', text: 'with ' + s.presenter }) : null,
-            h('div', { class: 'slot-foot' }, [
-              s.language ? h('span', { class: 'lang', text: s.language }) : null,
-              remindButton(s)
-            ])
-          ]);
-          slotEls.push({ el: li, s: s });
-          ol.appendChild(li);
-        });
-        panel.appendChild(ol);
-      }
-      week.appendChild(panel);
+      var p = $('day-' + d), note = p.querySelector('.empty.filtered');
+      var none = lang && byDay[d].length && !p.querySelector('.slot:not([hidden])');
+      if (none && !note) { note = h('p', { class: 'empty filtered' }); p.appendChild(note); }
+      if (note) { note.hidden = !none; if (none) note.textContent = 'No ' + lang + ' shows on ' + FULL[d] + '.'; }
     });
-    tabs.addEventListener('keydown', function (e) {
-      var i = DAYS.indexOf(selected), k = e.key;
-      if (k === 'ArrowRight') i = (i + 1) % 7; else if (k === 'ArrowLeft') i = (i + 6) % 7;
-      else if (k === 'Home') i = 0; else if (k === 'End') i = 6; else return;
-      e.preventDefault(); select(DAYS[i]); $('tab-' + DAYS[i]).focus();
+    $('filter-status').textContent = lang ? 'Showing ' + lang + ' shows only.' : 'Showing all shows.';
+  }
+  if (langs.length > 1 && !hideSchedule) {
+    [''].concat(langs).forEach(function (n) {
+      var b = h('button', { type: 'button', 'aria-pressed': n ? 'false' : 'true', text: n || 'All' });
+      b.addEventListener('click', function () { setFilter(n); });
+      fbtns[n] = b; fbox.appendChild(b);
     });
-    var wide = window.matchMedia('(min-width: 1000px)');
-    function select(d) {
-      selected = d;
-      DAYS.forEach(function (x) {
-        var t = $('tab-' + x), p = $('day-' + x), on = x === d;
-        t.setAttribute('aria-selected', on ? 'true' : 'false');
-        t.tabIndex = on ? 0 : -1;
-        if (wide.matches) { p.hidden = false; p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); p.removeAttribute('tabindex'); }
-        else { p.hidden = !on; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'tab-' + x); p.tabIndex = 0; }
-      });
-      if (!wide.matches) { var t = $('tab-' + d); if (t.scrollIntoView && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = t.offsetLeft - tabs.clientWidth / 2 + t.offsetWidth / 2; }
-    }
-    if (wide.addEventListener) wide.addEventListener('change', function () { select(selected); }); else if (wide.addListener) wide.addListener(function () { select(selected); });
-
-    // the next show to start after now (today later, or the next day that has one)
-    function upNext(now) {
-      var di = DAYS.indexOf(now.day);
-      for (var o = 0; o < 8; o++) {
-        var d = DAYS[(di + o) % 7];
-        for (var i = 0; i < byDay[d].length; i++) {
-          var s = byDay[d][i];
-          if (o > 0 || mins(s.start) > now.m) return { s: s, when: o === 0 ? s.start : o === 1 ? 'Tomorrow ' + s.start : d + ' ' + s.start };
-        }
-      }
-      return null;
-    }
-    // a sample line-up never claims to be "on air" on the live site
-    var showNames = !(C.SAMPLE_SCHEDULE && LIVE);
-
-    function refresh() {
-      now = ukNow();
-      var current = null;
-      slotEls.forEach(function (x) {
-        var live = onAir(x.s, now), badge = x.el.querySelector('.onair');
-        x.el.classList.toggle('now', live);
-        if (live && !badge) x.el.insertBefore(h('span', { class: 'onair', text: 'On air' }), x.el.firstChild);
-        if (!live && badge) badge.remove();
-        if (live) current = x.s;
-      });
-      DAYS.forEach(function (d) { var on = d === now.day; $('tab-' + d).classList.toggle('today', on); $('day-' + d).classList.toggle('today', on); });
-      var line = $('on-now'); line.textContent = '';
-      if (current) { line.appendChild(document.createTextNode('On air now: ')); line.appendChild(h('strong', { text: current.show + (current.presenter ? ' with ' + current.presenter : '') })); line.appendChild(document.createTextNode('.')); }
-
-      var next = upNext(now), nn = $('now-next');
-      nn.textContent = '';
-      if (showNames && current) nn.appendChild(h('span', { class: 'air' }, ['On air ', h('b', { text: current.show })]));
-      if (showNames && next) nn.appendChild(h('span', {}, ['Next ' + next.when + ' ', h('b', { text: next.s.show })]));
-      nn.hidden = !nn.children.length;
-      nn.setAttribute('aria-label', (current ? 'On air now: ' + current.show + '. ' : '') + (next ? 'Next at ' + next.when + ': ' + next.s.show + '. ' : '') + 'See the full schedule');
-      window.RAA_ONAIR = { current: showNames ? current : null, next: showNames ? next : null };
-      document.dispatchEvent(new CustomEvent('raa:onair', { detail: window.RAA_ONAIR }));
-    }
-    select(selected);
-    refresh();
-    setInterval(refresh, 60000);
-
-    // ---- filter the schedule by language ----
-    function esc(t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-    function speaks(s, lang) { return new RegExp('\\b' + esc(lang) + '\\b', 'i').test(s.language || ''); }
-    var langs = (C.LANGUAGES || []).map(function (l) { return val(typeof l === 'string' ? l : l.name); })
-      .filter(function (n) { return n && slotEls.some(function (x) { return speaks(x.s, n); }); });
-    var fbox = $('lang-filter'), fbtns = {};
-    function setFilter(lang) {
-      Object.keys(fbtns).forEach(function (k) { fbtns[k].setAttribute('aria-pressed', k === (lang || '') ? 'true' : 'false'); });
-      slotEls.forEach(function (x) { x.el.hidden = !!lang && !speaks(x.s, lang); });
-      DAYS.forEach(function (d) {
-        var p = $('day-' + d), note = p.querySelector('.empty.filtered');
-        var none = lang && byDay[d].length && !p.querySelector('.slot:not([hidden])');
-        if (none && !note) { note = h('p', { class: 'empty filtered' }); p.appendChild(note); }
-        if (note) { note.hidden = !none; if (none) note.textContent = 'No ' + lang + ' shows on ' + FULL[d] + '.'; }
-      });
-      $('filter-status').textContent = lang ? 'Showing ' + lang + ' shows only.' : 'Showing all shows.';
-    }
-    if (langs.length > 1 && !hideSchedule) {
-      [''].concat(langs).forEach(function (n) {
-        var b = h('button', { type: 'button', 'aria-pressed': n ? 'false' : 'true', text: n || 'All' });
-        b.addEventListener('click', function () { setFilter(n); });
-        fbtns[n] = b; fbox.appendChild(b);
-      });
-      fbox.hidden = false;
-      // tapping a language in "One station, many voices" jumps to its shows
-      Array.prototype.forEach.call(tags.children, function (li) {
-        var n = li.getAttribute('data-lang');
-        if (langs.indexOf(n) < 0) return;
-        var a = h('a', { href: '#schedule' });
-        while (li.firstChild) a.appendChild(li.firstChild);
-        a.appendChild(h('span', { class: 'sr-only', text: ': see these shows in the schedule' }));
-        a.addEventListener('click', function () { setFilter(n); });
-        li.appendChild(a);
-      });
-    }
-
-    // ---- contact form ----
-    var form = $('contact-form'), status = $('form-status'), send = $('send'), wrap = $('form-wrap');
-    // while the form shows, it takes the place of the email address (in "Reach the studio" and the footer)
-    function showForm() { wrap.hidden = false; if (directEmail) directEmail.hidden = true; if (footEmail) footEmail.hidden = true; }
-    // On the live site, keep the form hidden until this site's email sending is set up in Vercel,
-    // so visitors never fill in a form that can't send. Email and phone links still show.
-    if (LIVE && val(C.FORM_ENDPOINT) === '/api/contact') {
-      wrap.hidden = true;
-      fetch('/api/contact', { headers: { Accept: 'application/json' }, cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : {}; })
-        .then(function (d) { if (d && d.ready === true) showForm(); })
-        .catch(function () {});
-    } else showForm();
-    var opened = Date.now(), tried = false;
-    var ORDER = ['name', 'email', 'phone', 'subject', 'message'];
-    var F = {}; ORDER.forEach(function (n) { F[n] = form.elements[n]; });
-    var RULES = {
-      name: function (v) { return v ? '' : 'Please enter your name.'; },
-      email: function (v) { return !v ? 'Please enter your email address so we can reply.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'That email address doesn\'t look right. Please check it.'; },
-      phone: function (v) { return !v || /^[+()\d\s-]{7,20}$/.test(v) ? '' : 'Please use numbers only, for example 07700 900123.'; },
-      subject: function (v) { return v ? '' : 'Please choose a subject.'; },
-      message: function (v) { return !v ? 'Please write a message.' : v.length < 10 ? 'Please add a little more detail.' : ''; }
-    };
-    function check(n) {
-      var msg = RULES[n](F[n].value.trim());
-      $('f-' + n + '-err').textContent = msg;
-      F[n].setAttribute('aria-invalid', msg ? 'true' : 'false');
-      return !msg;
-    }
-    ORDER.forEach(function (n) {
-      // check on blur only after a first submit attempt, and never when moving to the send button:
-      // a message appearing mid-click would shift the button away from the pointer
-      F[n].addEventListener('blur', function (e) { if (tried && e.relatedTarget !== send) check(n); });
-      F[n].addEventListener(n === 'subject' ? 'change' : 'input', function () { if (F[n].getAttribute('aria-invalid') === 'true') check(n); });
+    fbox.hidden = false;
+    // tapping a language in "One station, many voices" jumps to its shows
+    Array.prototype.forEach.call(tags.children, function (li) {
+      var n = li.getAttribute('data-lang');
+      if (langs.indexOf(n) < 0) return;
+      var a = h('a', { href: '#schedule' });
+      while (li.firstChild) a.appendChild(li.firstChild);
+      a.appendChild(h('span', { class: 'sr-only', text: ': see these shows in the schedule' }));
+      a.addEventListener('click', function () { setFilter(n); });
+      li.appendChild(a);
     });
+  }
 
-    var adLine = phones.filter(function (p) { return /advert/i.test(p.label); })[0];
-    var HINTS = {
-      'Song request': wa ? 'Want it played while we\'re on air? Message the studio on WhatsApp for live requests.' : 'Tell us the song, the artist and who it\'s for.',
-      'Volunteering': 'Tell us what you\'d like to help with: presenting, production, events, social media or something else.',
-      'Advertising/Sponsorship': 'Tell us a little about your business and what you have in mind.'
-    };
-    F.subject.addEventListener('change', function () {
-      var hint = $('f-subject-hint'); hint.textContent = '';
-      var t = HINTS[F.subject.value]; if (!t) return;
-      if (F.subject.value === 'Song request' && wa) { hint.appendChild(document.createTextNode('Want it played while we\'re on air? ')); hint.appendChild(h('a', { href: waHref, target: '_blank', rel: 'noopener', text: 'WhatsApp the studio' })); hint.appendChild(document.createTextNode(' for live requests.')); }
-      else if (F.subject.value === 'Advertising/Sponsorship' && adLine) { hint.appendChild(document.createTextNode(t + ' Or call our advertising line on ')); hint.appendChild(h('a', { href: tel(adLine.number), text: adLine.number })); hint.appendChild(document.createTextNode('.')); }
-      else hint.textContent = t;
-    });
+  // ---- contact form ----
+  var form = $('contact-form'), status = $('form-status'), send = $('send'), wrap = $('form-wrap');
+  // while the form shows, it takes the place of the email address (in "Reach the studio" and the footer)
+  function showForm() { wrap.hidden = false; if (directEmail) directEmail.hidden = true; if (footEmail) footEmail.hidden = true; }
+  // On the live site, keep the form hidden until this site's email sending is set up in Vercel,
+  // so visitors never fill in a form that can't send. Email and phone links still show.
+  if (LIVE && val(C.FORM_ENDPOINT) === '/api/contact') {
+    wrap.hidden = true;
+    fetch('/api/contact', { headers: { Accept: 'application/json' }, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { if (d && d.ready === true) showForm(); })
+      .catch(function () {});
+  } else showForm();
+  var opened = Date.now(), tried = false;
+  var ORDER = ['name', 'email', 'phone', 'subject', 'message'];
+  var F = {}; ORDER.forEach(function (n) { F[n] = form.elements[n]; });
+  var RULES = {
+    name: function (v) { return v ? '' : 'Please enter your name.'; },
+    email: function (v) { return !v ? 'Please enter your email address so we can reply.' : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'That email address doesn\'t look right. Please check it.'; },
+    phone: function (v) { return !v || /^[+()\d\s-]{7,20}$/.test(v) ? '' : 'Please use numbers only, for example 07700 900123.'; },
+    subject: function (v) { return v ? '' : 'Please choose a subject.'; },
+    message: function (v) { return !v ? 'Please write a message.' : v.length < 10 ? 'Please add a little more detail.' : ''; }
+  };
+  function check(n) {
+    var msg = RULES[n](F[n].value.trim());
+    $('f-' + n + '-err').textContent = msg;
+    F[n].setAttribute('aria-invalid', msg ? 'true' : 'false');
+    return !msg;
+  }
+  ORDER.forEach(function (n) {
+    // check on blur only after a first submit attempt, and never when moving to the send button:
+    // a message appearing mid-click would shift the button away from the pointer
+    F[n].addEventListener('blur', function (e) { if (tried && e.relatedTarget !== send) check(n); });
+    F[n].addEventListener(n === 'subject' ? 'change' : 'input', function () { if (F[n].getAttribute('aria-invalid') === 'true') check(n); });
+  });
 
-    var privacy = val(C.PRIVACY_URL);
-    if (privacy) { var pv = $('privacy'); pv.appendChild(document.createTextNode(' ')); pv.appendChild(h('a', { href: privacy, text: 'Read our privacy notice.' })); }
+  var adLine = phones.filter(function (p) { return /advert/i.test(p.label); })[0];
+  var HINTS = {
+    'Song request': wa ? 'Want it played while we\'re on air? Message the studio on WhatsApp for live requests.' : 'Tell us the song, the artist and who it\'s for.',
+    'Volunteering': 'Tell us what you\'d like to help with: presenting, production, events, social media or something else.',
+    'Advertising/Sponsorship': 'Tell us a little about your business and what you have in mind.'
+  };
+  F.subject.addEventListener('change', function () {
+    var hint = $('f-subject-hint'); hint.textContent = '';
+    var t = HINTS[F.subject.value]; if (!t) return;
+    if (F.subject.value === 'Song request' && wa) { hint.appendChild(document.createTextNode('Want it played while we\'re on air? ')); hint.appendChild(h('a', { href: waHref, target: '_blank', rel: 'noopener', text: 'WhatsApp the studio' })); hint.appendChild(document.createTextNode(' for live requests.')); }
+    else if (F.subject.value === 'Advertising/Sponsorship' && adLine) { hint.appendChild(document.createTextNode(t + ' Or call our advertising line on ')); hint.appendChild(h('a', { href: tel(adLine.number), text: adLine.number })); hint.appendChild(document.createTextNode('.')); }
+    else hint.textContent = t;
+  });
 
-    function fail(msg) {
-      status.className = 'status bad'; status.textContent = '';
-      status.appendChild(document.createTextNode((msg || 'Sorry, your message didn\'t send.') + ' '));
-      if (email) { status.appendChild(document.createTextNode('Please try again, or email us at ')); status.appendChild(h('a', { href: 'mailto:' + email, text: email })); status.appendChild(document.createTextNode('.')); }
-      else status.appendChild(document.createTextNode('Please try again in a moment.'));
+  var privacy = val(C.PRIVACY_URL);
+  if (privacy) { var pv = $('privacy'); pv.appendChild(document.createTextNode(' ')); pv.appendChild(h('a', { href: privacy, text: 'Read our privacy notice.' })); }
+
+  function fail(msg) {
+    status.className = 'status bad'; status.textContent = '';
+    status.appendChild(document.createTextNode((msg || 'Sorry, your message didn\'t send.') + ' '));
+    if (email) { status.appendChild(document.createTextNode('Please try again, or email us at ')); status.appendChild(h('a', { href: 'mailto:' + email, text: email })); status.appendChild(document.createTextNode('.')); }
+    else status.appendChild(document.createTextNode('Please try again in a moment.'));
+  }
+  function done(name, addr) {
+    form.hidden = true;
+    var box = h('div', { class: 'done', tabindex: '-1', role: 'status' }, [
+      h('h3', { text: 'Message sent' }),
+      h('p', { text: 'Thanks' + (name ? ', ' + name.split(' ')[0] : '') + '. We\'ve got your message and will reply to ' + (addr || 'you') + ' soon.' })
+    ]);
+    var again = h('button', { type: 'button', text: 'Send another message' });
+    again.addEventListener('click', function () { box.remove(); form.reset(); $('f-subject-hint').textContent = ''; tried = false; opened = Date.now(); form.hidden = false; F.name.focus(); });
+    box.appendChild(again);
+    wrap.appendChild(box);
+    box.focus();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    tried = true; status.textContent = ''; status.className = 'status';
+    var first = null;
+    ORDER.forEach(function (n) { if (!check(n) && !first) first = F[n]; });
+    if (first) { first.focus(); return; }
+
+    var data = { name: F.name.value.trim(), email: F.email.value.trim(), phone: F.phone.value.trim(), subject: F.subject.value, message: F.message.value.trim() };
+    if (form.elements._gotcha.value) { done(data.name, data.email); return; } // bot: pretend it worked
+
+    var endpoint = val(C.FORM_ENDPOINT);
+    if (!endpoint) { fail('The form isn\'t connected yet.'); return; }
+    var body = { name: data.name, email: data.email, phone: data.phone, subject: data.subject, message: data.message, _gotcha: '', elapsed: Date.now() - opened };
+    if (/formspree\.io/.test(endpoint)) body._subject = 'Website: ' + data.subject + ' from ' + data.name;
+
+    send.disabled = true; send.textContent = 'Sending…'; form.setAttribute('aria-busy', 'true');
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok && j.ok !== false) done(data.name, data.email);
+        else fail(typeof j.error === 'string' && j.error.length < 160 ? j.error : null);
+      }); })
+      .catch(function () { fail(); })
+      .then(function () { clearTimeout(timer); send.disabled = false; send.textContent = 'Send message'; form.removeAttribute('aria-busy'); });
+  });
+
+  $('year').textContent = new Date().getFullYear();
+})();
+
+// Mini player: mirrors the main Listen live button (the player itself is unchanged)
+(function () {
+  var main = document.getElementById('listen'), mini = document.getElementById('mini');
+  var btn = document.getElementById('mini-btn'), show = document.getElementById('mini-show');
+  if (!main || !mini || !('IntersectionObserver' in window)) return;
+  btn.addEventListener('click', function () { main.click(); });
+  function sync() {
+    var on = main.classList.contains('on'), wait = main.classList.contains('wait');
+    mini.classList.toggle('on', on); mini.classList.toggle('wait', wait);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Pause' : wait ? 'Connecting' : 'Listen live');
+  }
+  new MutationObserver(sync).observe(main, { attributes: true, attributeFilter: ['class'] });
+  sync();
+  function label(d) {
+    d = d || {};
+    show.textContent = d.current ? 'On air: ' + d.current.show + (d.current.presenter ? ' with ' + d.current.presenter : '')
+      : d.next ? 'Next: ' + d.next.s.show + ', ' + d.next.when : 'Listen live from Birmingham';
+  }
+  label(window.RAA_ONAIR);
+  document.addEventListener('raa:onair', function (e) { label(e.detail); });
+  // show once the main button has scrolled up out of view
+  new IntersectionObserver(function (entries) {
+    var e = entries[0];
+    mini.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+  }).observe(main);
+})();
+
+// Install as an app: Chrome, Edge and Samsung Internet offer a real install prompt;
+// iPhone and iPad have no prompt, so the button shows how to add it from the Share menu.
+(function () {
+  var box = document.getElementById('install'), btn = document.getElementById('install-btn');
+  var hint = document.getElementById('install-hint'), label = document.getElementById('install-label');
+  if (!box) return;
+  var installed = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (installed) return;
+  var prompt = null;
+  var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios) { label.textContent = 'Add to Home Screen'; box.hidden = false; }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    prompt = e;
+    label.textContent = 'Install the app';
+    btn.removeAttribute('aria-expanded');
+    hint.hidden = true;
+    box.hidden = false;
+  });
+  btn.addEventListener('click', function () {
+    if (prompt) {
+      prompt.prompt();
+      prompt.userChoice.then(function (r) { if (r.outcome === 'accepted') box.hidden = true; prompt = null; });
+      return;
     }
-    function done(name, addr) {
-      form.hidden = true;
-      var box = h('div', { class: 'done', tabindex: '-1', role: 'status' }, [
-        h('h3', { text: 'Message sent' }),
-        h('p', { text: 'Thanks' + (name ? ', ' + name.split(' ')[0] : '') + '. We\'ve got your message and will reply to ' + (addr || 'you') + ' soon.' })
-      ]);
-      var again = h('button', { type: 'button', text: 'Send another message' });
-      again.addEventListener('click', function () { box.remove(); form.reset(); $('f-subject-hint').textContent = ''; tried = false; opened = Date.now(); form.hidden = false; F.name.focus(); });
-      box.appendChild(again);
-      wrap.appendChild(box);
-      box.focus();
-    }
+    hint.hidden = !hint.hidden;
+    btn.setAttribute('aria-expanded', hint.hidden ? 'false' : 'true');
+  });
+  window.addEventListener('appinstalled', function () { box.hidden = true; });
+})();
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      tried = true; status.textContent = ''; status.className = 'status';
-      var first = null;
-      ORDER.forEach(function (n) { if (!check(n) && !first) first = F[n]; });
-      if (first) { first.focus(); return; }
+// Arrows for the sliding row
+(function () {
+  document.querySelectorAll('.arrows').forEach(function (box) {
+    var row = document.getElementById(box.getAttribute('data-for')), b = box.querySelectorAll('button');
+    if (!row) return;
+    function step(d) { row.scrollBy({ left: d * row.clientWidth * .8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    function ends() { b[0].disabled = row.scrollLeft < 8; b[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8; }
+    b[0].addEventListener('click', function () { step(-1); });
+    b[1].addEventListener('click', function () { step(1); });
+    row.addEventListener('scroll', ends, { passive: true }); new ResizeObserver(ends).observe(row); ends();
+  });
+})();
 
-      var data = { name: F.name.value.trim(), email: F.email.value.trim(), phone: F.phone.value.trim(), subject: F.subject.value, message: F.message.value.trim() };
-      if (form.elements._gotcha.value) { done(data.name, data.email); return; } // bot: pretend it worked
-
-      var endpoint = val(C.FORM_ENDPOINT);
-      if (!endpoint) { fail('The form isn\'t connected yet.'); return; }
-      var body = { name: data.name, email: data.email, phone: data.phone, subject: data.subject, message: data.message, _gotcha: '', elapsed: Date.now() - opened };
-      if (/formspree\.io/.test(endpoint)) body._subject = 'Website: ' + data.subject + ' from ' + data.name;
-
-      send.disabled = true; send.textContent = 'Sending…'; form.setAttribute('aria-busy', 'true');
-      var ctrl = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
-          if (r.ok && j.ok !== false) done(data.name, data.email);
-          else fail(typeof j.error === 'string' && j.error.length < 160 ? j.error : null);
-        }); })
-        .catch(function () { fail(); })
-        .then(function () { clearTimeout(timer); send.disabled = false; send.textContent = 'Send message'; form.removeAttribute('aria-busy'); });
-    });
-
-    $('year').textContent = new Date().getFullYear();
-  })();
-
-  // Mini player: mirrors the main Listen Live button (the player itself is unchanged)
-  (function () {
-    var main = document.getElementById('listen'), mini = document.getElementById('mini');
-    var btn = document.getElementById('mini-btn'), show = document.getElementById('mini-show');
-    if (!main || !mini || !('IntersectionObserver' in window)) return;
-    btn.addEventListener('click', function () { main.click(); });
-    function sync() {
-      var on = main.classList.contains('on'), wait = main.classList.contains('wait');
-      mini.classList.toggle('on', on); mini.classList.toggle('wait', wait);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.setAttribute('aria-label', on ? 'Pause' : wait ? 'Connecting' : 'Listen live');
-    }
-    new MutationObserver(sync).observe(main, { attributes: true, attributeFilter: ['class'] });
-    sync();
-    function label(d) {
-      d = d || {};
-      show.textContent = d.current ? 'On air: ' + d.current.show + (d.current.presenter ? ' with ' + d.current.presenter : '')
-        : d.next ? 'Next: ' + d.next.s.show + ', ' + d.next.when : 'Listen live from Birmingham';
-    }
-    label(window.RAA_ONAIR);
-    document.addEventListener('raa:onair', function (e) { label(e.detail); });
-    // show once the main button has scrolled up out of view
-    new IntersectionObserver(function (entries) {
-      var e = entries[0];
-      mini.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
-    }).observe(main);
-  })();
-
-  // Install as an app: Chrome, Edge and Samsung Internet offer a real install prompt;
-  // iPhone and iPad have no prompt, so the button shows how to add it from the Share menu.
-  (function () {
-    var box = document.getElementById('install'), btn = document.getElementById('install-btn');
-    var hint = document.getElementById('install-hint'), label = document.getElementById('install-label');
-    if (!box) return;
-    var installed = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
-    if (installed) return;
-    var prompt = null;
-    var ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    if (ios) { label.textContent = 'Add to Home Screen'; box.hidden = false; }
-    window.addEventListener('beforeinstallprompt', function (e) {
-      e.preventDefault();
-      prompt = e;
-      label.textContent = 'Install the app';
-      btn.removeAttribute('aria-expanded');
-      hint.hidden = true;
-      box.hidden = false;
-    });
-    btn.addEventListener('click', function () {
-      if (prompt) {
-        prompt.prompt();
-        prompt.userChoice.then(function (r) { if (r.outcome === 'accepted') box.hidden = true; prompt = null; });
-        return;
-      }
-      hint.hidden = !hint.hidden;
-      btn.setAttribute('aria-expanded', hint.hidden ? 'false' : 'true');
-    });
-    window.addEventListener('appinstalled', function () { box.hidden = true; });
-  })();
+// The phone menu closes when a link is chosen
+(function () {
+  var menu = document.getElementById('menu');
+  if (menu && menu.hidePopover) menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.hidePopover(); });
+})();
 </script>
 </body>
 </html>
