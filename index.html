@@ -417,7 +417,7 @@
 <dialog class="remind-dlg award-dlg photo-dlg" id="photo-dlg" aria-label="Photo">
   <form method="dialog">
     <img id="photo-img" src="data:," alt="">
-    <p id="photo-cap"></p>
+    <p id="photo-cap"><span class="p-num" id="photo-num"></span><span id="photo-text"></span> <a id="photo-full" target="_blank" rel="noopener">Full size</a></p>
     <button class="p-nav p-prev" id="photo-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button class="p-nav p-next" id="photo-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     <button class="r-close" value="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -861,10 +861,10 @@ void main() {
     cur = (i + photos.length) % photos.length;
     var p = photos[cur], img = $('photo-img');
     img.src = p.image; img.alt = photoAlt(p); img.width = p.w || 0; img.height = p.h || 0;
-    var cap = $('photo-cap'); cap.textContent = '';
-    cap.appendChild(h('span', { class: 'p-num', text: (cur + 1) + ' / ' + photos.length }));
-    if (val(p.caption)) cap.appendChild(document.createTextNode(p.caption + ' '));
-    cap.appendChild(h('a', { href: p.image, target: '_blank', rel: 'noopener', text: 'Full size' }));
+    // change these in place: replacing the link while it has the focus would stop the arrow keys
+    $('photo-num').textContent = (cur + 1) + ' / ' + photos.length;
+    $('photo-text').textContent = val(p.caption);
+    $('photo-full').href = p.image;
   }
   photos.forEach(function (p, i) {
     var thumb = p.image.replace(/([^\/]+)\.\w+$/, 'sm/$1.webp');
